@@ -1,2 +1,7 @@
-# actieradar
-Actieradar: boodschappenlijst en aanbiedingen vergelijken
+# Actieradar
+
+Boodschappenlijst en aanbiedingen van supermarkten en drogisterijen vergelijken.
+
+Website: https://actieradar.online
+
+`bonus.json` wordt dagelijks bijgewerkt met de aanbiedingen van die dag, uit de officiële folders en aanbiedingenpagina's van de winkels.
