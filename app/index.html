@@ -140,6 +140,7 @@ svg.goud{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08)}svg.di
 .dtip{display:block;font-size:12.5px;font-weight:700;color:#d9622b;margin-top:2px}.dtip.ok{color:var(--save)}
 .ico{font-size:1.15em;margin-right:6px;flex:none}html.noico .ico{display:none}.it>.alw{flex-basis:100%;padding-left:60px;margin-top:-6px;font-size:12.5px;font-weight:800;color:#b5462a}html.dark .it>.alw{color:#ff9f7f}.algs{display:flex;flex-wrap:wrap;gap:6px;padding:6px 4px 10px}.algs .chip[aria-pressed=true]{background:#f2754a;color:#fff;border-color:#f2754a}#voorl{border-style:solid}
 html.site #samen,html.site #scr,html.site #efoto,html.site:not(.ai) #ktab,html.site:not(.ai) [data-bschrijf],html.site:not(.ai) .kkr:has(#kbasis),html.site:not(.ai) .kkr:has(#kgerecht),html.site:not(.ai) #kgo,html.site #plint,html.site #fbf{display:none!important}
+html.slot #plopen,html.slot #iplus,html.slot #idon,html.slot #idonp,html.slot #plus{display:none!important}
 .advl{display:block;margin:14px auto 4px;border:1px dashed var(--line);background:none;border-radius:999px;padding:8px 16px;color:var(--soft);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 #planv.dicht{display:flex;flex-wrap:wrap;align-items:center;border:0;background:none;padding:0 2px;margin-top:8px}#planv.dicht>.plnu{flex-basis:100%}
 #planv.dicht .dagbar{flex:1;margin:0;gap:4px}#planv.dicht .dagbar>button{width:30px;height:30px;font-size:18px;border-radius:9px}#planv.dicht .dgt b{font-size:15px}#planv.dicht .dgt small{display:none}
@@ -725,7 +726,7 @@ aside.radar.open{transform:none}
 <h3 id="vw9">Artikel 9 · Links naar andere websites</h3>
 <p>De app bevat links naar websites van derden, zoals supermarkten, hulporganisaties en kaartdiensten. Wij hebben geen invloed op de inhoud of het privacybeleid van die websites en zijn daarvoor niet verantwoordelijk.</p>
 <h3 id="vw9b">Artikel 9a · Betaalde functies</h3>
-<p><b>Privacy en contact.</b> Lees de <a href="https://actieradar.online/privacy.html" target="_blank" rel="noopener">privacyverklaring</a>. Vragen of opmerkingen? Mail naar <a href="mailto:SolissaWorks@proton.me">SolissaWorks@proton.me</a>.</p>
+<p><b>Privacy en contact.</b> Lees de <a href="https://actieradar.online/privacy.html" target="_blank" rel="noopener">privacyverklaring</a>. Vragen of opmerkingen? Mail naar <a class="gnrmail" href="mailto:SolissaWorks@proton.me">SolissaWorks@proton.me</a>, en noem je gebruikersnummer (onder het tandwiel).</p>
 <p>De basisfuncties van Actieradar zijn gratis. Mogelijk komen er later betaalde extra functies (Actieradar Plus). Voor betaalde functies gelden dan aanvullende voorwaarden, waaronder de prijs, de looptijd en het herroepingsrecht, die vooraf worden getoond. Betalen gebeurt uitsluitend via de officiële app-winkel.</p>
 <h3 id="vw10">Artikel 10 · Beschikbaarheid</h3>
 <p>Wij spannen ons in om de app goed te laten werken, maar garanderen niet dat de app altijd, foutloos of zonder onderbreking beschikbaar is. Wij mogen functies wijzigen, tijdelijk uitzetten of beëindigen.</p>
@@ -777,6 +778,7 @@ aside.radar.open{transform:none}
 </section>
 <section><h3>Radar aankleden</h3><div id="iradar"></div></section>
 <section><h3>Radar</h3>
+ <div class="irow" style="display:block;cursor:default"><span>Jouw gebruikersnummer<small style="display:block;font-weight:600;color:var(--soft);font-size:13px">Noem dit nummer als je een vraag stelt. Het staat alleen op dit toestel en zegt niets over wie je bent.</small></span><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><b id="gnr" style="font-size:20px;letter-spacing:1px"></b><button type="button" class="chip" id="gnrcopy">Kopieer</button></div></div>
  <button type="button" class="irow" role="switch" id="sw-ico"><span>Plaatjes bij producten<small style="display:block;font-weight:600;color:var(--soft);font-size:13px">Een klein plaatje voor elk product, dan lees je de lijst makkelijker</small></span><i class="tg"></i></button>
  <div class="irow" style="display:block;cursor:default"><span>Allergieën en dieet<small style="display:block;font-weight:600;color:var(--soft);font-size:13px">Radar waarschuwt bij producten op je lijst en houdt er rekening mee in recepten. Radar weet niet alles: lees altijd het etiket.</small></span><div class="algs" id="algs"></div></div>
  <button type="button" class="irow" role="switch" id="sw-spk"><span>Radar praat hardop<small style="display:block;font-weight:600;color:var(--soft);font-size:13px">Radar leest zijn antwoorden voor, en alles waar je op tikt</small></span><i class="tg"></i></button>
@@ -1150,6 +1152,12 @@ function leesVoor(){const b=$('#voorl');const klaar=()=>{leesBezig=false;if(b)b.
  if(leesBezig){stopSpreken();klaar();return}
  const t=voorleesTekst();leesBezig=true;if(b)b.textContent='⏹ Stop met voorlezen';
  spreekNu(t,klaar)}
+
+const SLOT_BETAALD=true;if(SLOT_BETAALD)document.documentElement.classList.add('slot');
+function gebruikersnr(){let n=ls.get('br-gnr','');if(typeof n==='string'&&/^AR-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(n))return n;const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint32Array(8);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<8;i++)r[i]=Math.floor(Math.random()*1e9)}let c='';for(let i=0;i<8;i++)c+=a[r[i]%a.length];n='AR-'+c.slice(0,4)+'-'+c.slice(4);ls.set('br-gnr',n);return n}
+function toonGnr(){const n=gebruikersnr();const b=$('#gnr');if(b)b.textContent=n;document.querySelectorAll('a.gnrmail').forEach(a=>a.href='mailto:SolissaWorks@proton.me?subject='+encodeURIComponent('Actieradar · '+n))}
+try{setTimeout(toonGnr,0)}catch(e){}
+document.addEventListener('click',e=>{if(!e.target.closest('#gnrcopy'))return;const n=gebruikersnr();try{navigator.clipboard.writeText(n).then(()=>scrToast('Gebruikersnummer gekopieerd'),()=>scrToast(n))}catch(x){scrToast(n)}});
 function renderList(){
  const open=items.filter(i=>!i.done), done=items.filter(i=>i.done);{const v=$('#voorl');if(v)v.hidden=!open.length}
  $('#sub').textContent=(naam?'Hoi '+naam+'! ':'')+(open.length?open.length+(open.length===1?' item':' items')+' op je lijst':(items.length?'Alles is afgevinkt!':'Je lijst is leeg'));
@@ -1965,7 +1973,7 @@ function renderInst(){renderRadarKleding();renderNm();$('#ipc').value=ls.get('br
  const sw=(id,on)=>$(id).setAttribute('aria-checked',on?'true':'false');
  sw('#sw-dark',document.documentElement.classList.contains('dark'));sw('#sw-adv',!document.documentElement.classList.contains('basis'));
  sw('#sw-zon',ls.get('br-zondark',false));try{const z=zonVandaag();$('#zontxt').textContent='Vandaag donker van '+tijdTxt(z.onder)+' tot '+tijdTxt(z.opMorgen)}catch(e){}
- sw('#sw-koop',koopOn);sw('#sw-ico',!document.documentElement.classList.contains('noico'));renderAlg();sw('#sw-spk',!!speakOn);{const e=$('#sw-spk');if(e)e.hidden=$('#spk').hidden}sw('#sw-tips',typeof tipsOn==='undefined'?true:tipsOn);sw('#sw-beep',typeof beepOn==='undefined'?true:beepOn)}
+ sw('#sw-koop',koopOn);toonGnr();sw('#sw-ico',!document.documentElement.classList.contains('noico'));renderAlg();sw('#sw-spk',!!speakOn);{const e=$('#sw-spk');if(e)e.hidden=$('#spk').hidden}sw('#sw-tips',typeof tipsOn==='undefined'?true:tipsOn);sw('#sw-beep',typeof beepOn==='undefined'?true:beepOn)}
 $('#gear').addEventListener('click',openInst);$('#instx').addEventListener('click',closeInst);
 $('#inst').addEventListener('click',e=>{if(e.target.id==='inst')closeInst()});
 $('#ipcf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ipc').value.trim().slice(0,10);try{$('#pc').value=v;$('#pc').dispatchEvent(new Event('input'))}catch(_){ls.set('br-pc',v)}$('#ipcf .nmb').textContent='Opgeslagen ✓';setTimeout(()=>{$('#ipcf .nmb').textContent='Opslaan'},1500)});
@@ -2326,7 +2334,7 @@ async function ask(t){
  const nk=NAV[norm(t).replace(/[.!?]/g,'').trim()];
  if(nk){bubble('u',t);show(nk);history.replaceState(null,'','#'+nk);if(!matchMedia('(min-width:1000px)').matches)closeR();return}
  {const l=norm(t);if(/\b(bonussen|aanbiedingen)\b/.test(l)&&/(vandaag|alle|zien|laat|toon|overzicht|lijst|deze week)/.test(l)){bubble('u',t);bubble('r','Hier zijn de bonussen van vandaag! Tik op + om iets op je lijst te zetten.');openBon();return}}
- if(/\b(plus|betaalde versie|premium|abonnement)\b/i.test(t)&&!/\bplus\b.*\b(bonus|aanbieding|winkel)/i.test(t)&&!/supermarkt plus|bij plus|de plus/i.test(t)){openR();bubble('u',t);const m=bubble('r','Alles wat geld bespaart blijft gratis. Actieradar Plus komt binnenkort, met extra gemak zoals een weekmenu en prijsalarmen.');const box=document.createElement('div');box.className='ta';const b=document.createElement('button');b.type='button';b.textContent='Bekijk Plus';b.addEventListener('click',openPlus);box.appendChild(b);m.appendChild(box);return}
+ if(/\b(plus|betaalde versie|premium|abonnement)\b/i.test(t)&&!/\bplus\b.*\b(bonus|aanbieding|winkel)/i.test(t)&&!/supermarkt plus|bij plus|de plus/i.test(t)){openR();bubble('u',t);if(SLOT_BETAALD){bubble('r','Actieradar is gratis. Er is geen betaalde versie.');return}const m=bubble('r','Alles wat geld bespaart blijft gratis. Actieradar Plus komt binnenkort, met extra gemak zoals een weekmenu en prijsalarmen.');const box=document.createElement('div');box.className='ta';const b=document.createElement('button');b.type='button';b.textContent='Bekijk Plus';b.addEventListener('click',openPlus);box.appendChild(b);m.appendChild(box);return}
  if(/^\s*(feedback|feedback geven|ik wil feedback geven|idee|ik mis iets)\s*$/i.test(t)){openR();bubble('u',t);bubble('r','Leuk dat je meedenkt! Schrijf het hier op, dan komt het bij de maker terecht.');setTimeout(openFb,400);return}
  if(/voorwaarden|privacy|aansprakelijk|disclaimer|regels van de app/i.test(t)){openR();bubble('u',t);const m=bubble('r','Actieradar is een hulpmiddel: prijzen kunnen afwijken en wat in de winkel staat telt. Je gebruikt de app op eigen risico. Alles staat in de voorwaarden.');const box=document.createElement('div');box.className='ta';const b=document.createElement('button');b.type='button';b.textContent='Lees de voorwaarden';b.addEventListener('click',openVw);box.appendChild(b);m.appendChild(box);return}
  if(/regelingen en hulp|hulp bij weinig geld|voedselbank|geldzorgen|schulden|krap bij kas|minima|toeslag|leergeld|jeugdfonds/i.test(t)){openR();bubble('u',t);const m=bubble('r','Je staat er niet alleen voor. Er is gratis hulp, zoals de voedselbank, Geldfit (gratis en anoniem: 0800-8115) en regelingen van je gemeente. Ik heb alles voor je op een rij gezet.');const box=document.createElement('div');box.className='ta';const b=document.createElement('button');b.type='button';b.textContent='Bekijk gratis hulp';b.addEventListener('click',openHulp);box.appendChild(b);m.appendChild(box);return}
