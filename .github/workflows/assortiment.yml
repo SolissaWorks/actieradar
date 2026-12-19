@@ -1,0 +1,21 @@
+name: Assortiment bijwerken
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/assort.py app/assort
+      - run: |
+          git config user.name "SolissaWorks"
+          git config user.email "SolissaWorks@users.noreply.github.com"
+          git add app/assort
+          git diff --cached --quiet || (git commit -m "Assortiment bijgewerkt" && git pull --rebase && git push)
