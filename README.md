@@ -2,6 +2,6 @@
 
 Boodschappenlijst en aanbiedingen van supermarkten en drogisterijen vergelijken.
 
-Website: https://actieradar.online
+Website: https://actieradar.online · App: https://actieradar.online/app/
 
-`bonus.json` wordt dagelijks bijgewerkt met de aanbiedingen van die dag, uit de officiële folders en aanbiedingenpagina's van de winkels.
+`app/bonus.json` wordt dagelijks bijgewerkt met de aanbiedingen van die dag, uit de officiële folders en aanbiedingenpagina's van de winkels.
