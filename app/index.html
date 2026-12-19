@@ -2512,7 +2512,7 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
  const siteModus=()=>{document.documentElement.classList.add('site');
   try{const fb=$('#fbf');if(fb&&!$('#fbsite')){const p=document.createElement('p');p.className='note';p.id='fbsite';p.textContent='Feedback geven via de website komt binnenkort.';fb.after(p)}}catch(e){}
   try{if(!document.documentElement.classList.contains('ai')){kView='eigen';renderKview();if(!$('#v-koken').hidden)renderKoken()}}catch(e){}};
- if(!window.claude||!claude.use){siteModus();
+ if(!window.claude||!claude.use){siteModus();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
   try{const cr=await fetch('config.json',{cache:'no-cache'});const c=cr.ok?await cr.json():null;const U=c&&c.receptenUrl;
    if(typeof U==='string'&&/^https:\/\/[^\s"'<>]+$/.test(U)){
     const roep=async(prompt,o)=>{if(o&&(o.images||o.image||o.files))throw new Error('Afbeeldingen lezen kan op de website nog niet.');
