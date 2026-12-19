@@ -1213,27 +1213,40 @@ function scrToast(t){const el=$('#toast');el.className='toast';el.hidden=false;e
 let OCRW=null;
 function laadScript(u){return new Promise((ok,nee)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=nee;document.head.appendChild(s)})}
 async function ocrLees(fs){if(!window.Tesseract)await laadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
- if(!OCRW)OCRW=await Tesseract.createWorker('nld');let t='';for(const f of fs){const r=await OCRW.recognize(await ocrVoor(f));t+=r.data.text+'\n'}return t}
+ return (await ocrLos(fs)).map(x=>x.t).join('\n')}
+async function ocrLos(fs){if(!window.Tesseract)await laadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+ if(!OCRW)OCRW=await Tesseract.createWorker('nld');const uit=[];for(const f of fs){const r=await OCRW.recognize(await ocrVoor(f));const t=r.data.text||'';uit.push({f,t,n:(t.match(/[a-zà-ü]{3,}/gi)||[]).length})}return uit}
+// waar staat de foto op een screenshot? zwarte balken en de statusbalk overslaan
+function fotoVak(f){return new Promise(ok=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const W=60,H=Math.max(40,Math.round(im.height*W/im.width)),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+ const goed=[];for(let y=0;y<H;y++){let s=0,s2=0;for(let i=0;i<W;i++){const k=(y*W+i)*4,l=.3*d[k]+.59*d[k+1]+.11*d[k+2];s+=l;s2+=l*l}const m=s/W,sd=Math.sqrt(Math.max(0,s2/W-m*m));goed.push(y>H*.06&&y<H*.93&&m>28&&sd>12)}
+ let best=[0,0],st=-1,gat=0;for(let y=0;y<=H;y++){if(y<H&&goed[y]){if(st<0)st=y;gat=0}else if(st>=0){if(y<H&&++gat<=2)continue;const e=y-gat;if(e-st>best[1]-best[0])best=[st,e];st=-1;gat=0}}
+ const h=(best[1]-best[0])/H;ok(h>.2?{x:0,y:best[0]/H,w:1,h}:null)};im.onerror=()=>{URL.revokeObjectURL(u);ok(null)};im.src=u})}
 async function ocrVoor(f){try{const b=await createImageBitmap(f);const k=b.width<1400?Math.min(3,1400/b.width):1;const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){return f}}
 // recept uit losse regels: kopjes 'Ingrediënten' en 'Bereiding' gebruiken, afgebroken zinnen weer aan elkaar
 function ocrRecept(t){
  const ruw=t.split(/\n/).map(x=>x.replace(/^[\s•·*▪●◦☐□○\-–—>]+/,'').replace(/[|_~^`"“”]+/g,'').replace(/\s+/g,' ').trim());
  const isIng=x=>/^(\d|½|¼|¾|⅓|een |halve |snufje|scheut|handje|beetje|zout|peper|olie|olijfolie|boter)/i.test(x)||/\b\d+([.,]\d+)?\s*(g|gr|gram|kg|ml|l|dl|cl|el|tl|eetlepels?|theelepels?|stuks?|blik(je|jes)?|pak(je|jes)?|zak(je|jes)?|tenen|teentjes?|plakjes?|takjes?|bosje)\b/i.test(x);
- const kIng=/^(ingredi[eë]nten|benodigdheden|wat heb je nodig|boodschappen)\b/i,kStap=/^(bereiding(swijze)?|werkwijze|zo maak je( het)?|instructies|aan de slag|stappen)\b/i;
- let titel='',pers=2,tijd='',modus='',ings=[],stap=[],buf='';
- const zet=()=>{if(buf){stap.push(buf.replace(/^\d+[.)]\s*/,''));buf=''}};
- for(const x of ruw){if(!x){if(modus==='stap')zet();continue}
+ const kIng=/^(ingredi[eë]nten|benodigdheden|wat heb je nodig|boodschappen)\s*:?$/i,kStap=/^(bereiding(swijze)?|werkwijze|zo maak je( het)?|instructies|aan de slag|stappen)\s*:?$/i,
+  kWeg=/^(categorie[eë]n|notities|voedingswaarde[n]?|tips?|reacties|beoordelingen)\s*:?$/i,
+  ruis=/^(delen|bewaar|opslaan|print|categorie[eë]n toewijzen|ingredi[eë]nten beheren|instructies toevoegen|plan deze maaltijd|meer info toevoegen.*|porties|voorbereiding|bereidingstijd|kooktijd|lees meer|bekijk.*|.*\.(com|nl|be)\b.*)$/i;
+ let titel='',pers=2,tijd='',modus='',ings=[],stap=[],los=[],buf='',lb='';
+ const zet=()=>{if(buf){stap.push(buf.replace(/^\d+[.)]\s*/,''));buf=''}},zetLos=()=>{if(lb){los.push(lb);lb=''}};
+ for(const x of ruw){if(!x){if(modus==='stap')zet();if(!modus)zetLos();continue}
+  if(ruis.test(x))continue;
+  const tu=x.match(/(\d+)\s*u(ur)?\s*(en\s*)?(\d+)\s*min/i);if(tu&&x.length<30){if(!tijd)tijd=tu[1]+' u '+tu[4]+' min';continue}
   const p=x.match(/(\d+)\s*(personen|pers\b|porties)/i);if(p){pers=+p[1];if(x.length<30)continue}
-  const tm=x.match(/(\d+)\s*(min(uten)?|minuten|uur)\b/i);if(tm&&!tijd&&x.length<30){tijd=tm[1]+(/uur/i.test(tm[2])?' uur':' min');continue}
-  if(kIng.test(x)){modus='ing';continue}if(kStap.test(x)){zet();modus='stap';continue}
-  if(!/[a-zà-ü]{2,}/i.test(x)||x.replace(/[^a-zà-ü0-9 ½¼¾]/gi,'').length/x.length<0.6)continue;
-  if(modus==='ing'){if(x.length<=60)ings.push(x);continue}
+  const tm=x.match(/^(\d+)\s*(min(uten)?|uur|u)\b/i);if(tm&&x.length<30){if(!tijd)tijd=tm[1]+(/^u/i.test(tm[2])?' uur':' min');continue}
+  if(kIng.test(x)){zetLos();modus='ing';continue}if(kStap.test(x)){zetLos();zet();modus='stap';continue}if(kWeg.test(x)){zet();modus='weg';continue}
+  if(!/[a-zà-ü]{2,}/i.test(x)||x.replace(/[^a-zà-ü0-9 ½¼¾:.,()]/gi,'').length/x.length<0.7)continue;
+  if(modus==='weg')continue;
+  if(modus==='ing'){if(x.length<=60)ings.push(x.replace(/^([^:]{2,40}):\s*(.+)$/,'$2 $1'));continue}
   if(modus==='stap'){if(/^\d+[.)]\s/.test(x)||/[.!]$/.test(buf))zet();buf=buf?buf+' '+x:x;continue}
-  if(isIng(x)&&x.length<=60){ings.push(x);continue}
-  if(!titel&&x.length>=3&&x.length<=50){titel=x;continue}
-  if(x.length>25){stap.push(x)}}
- zet();
- return{titel:titel||'Recept',personen:[1,2,3,4,5,6,8].includes(pers)?pers:2,tijd,ingredienten:ings,stappen:stap.filter(x=>x.length>8)}}
+  if(isIng(x)&&x.length<=40&&!/[.!]$/.test(x)){zetLos();ings.push(x);continue}
+  {const xt=x.replace(/\s*(\.{2,}|…)$/,'');if(!titel&&!lb&&xt.length>=3&&xt.length<=50&&!/[.!]$/.test(xt)){titel=xt;continue}}
+  if(/[.!?]$/.test(lb))zetLos();lb=lb?lb+' '+x:x}
+ zet();zetLos();
+ if(!stap.length)stap=los;
+ return{titel:titel||'Recept',personen:[1,2,3,4,5,6,8,10,12].includes(pers)?pers:2,tijd,ingredienten:ings,stappen:stap.filter(x=>x.length>8)}}
 function ocrRegels(t){return t.split(/\n+/).map(x=>x.replace(/^[\s•·*▪●◦☐□○\-–—>\[\]()]+/,'').replace(/€\s*\d+[.,]\d{2}/g,'').replace(/[|_~^`"“”]+/g,'').replace(/\s+/g,' ').trim()).filter(x=>x.length>=2&&x.length<=60&&/[a-zà-ü]{2,}/i.test(x)&&x.replace(/[^a-zà-ü ]/gi,'').length/x.length>0.6)}
 $('#scr').addEventListener('click',()=>$('#scrf').click());
 $('#scrst').addEventListener('click',e=>{const st=$('#scrst');if(e.target.closest('#ocrno')){st.hidden=true;return}
@@ -1709,9 +1722,11 @@ $('#estop').addEventListener('click',()=>{eStage.forEach(x=>URL.revokeObjectURL(
 $('#elees').addEventListener('click',async()=>{const fs=eStage.map(x=>x.f);if(!fs.length)return;
  eForm(false);$('#efoto').disabled=true;$('#elees').disabled=true;
  if(!sampleF){eStat('Tekst lezen op je toestel. De eerste keer duurt dit even',true);
-  try{const rc=ocrRecept(await ocrLees(fs));const ings=rc.ingredienten.filter(x=>!isNogo(x)).slice(0,40);
+  try{const los=await ocrLos(fs);const tekst=los.filter(x=>x.n>=12),fotos=los.filter(x=>x.n<12);
+   const rc=ocrRecept(tekst.map(x=>x.t).join('\n\n'));const ings=rc.ingredienten.filter(x=>!isNogo(x)).slice(0,40);
+   let foto=null;for(const x of fotos){const b=await fotoVak(x.f);if(b){try{foto=await uitsnede(x.f,b)}catch(e){}if(foto)break}}
    if(!ings.length){eStat('Ik kon geen ingrediënten herkennen. Probeer een scherpere screenshot, of typ het recept zelf in via "+ Eigen recept".');return}
-   eForm(true,{titel:rc.titel.slice(0,80),personen:rc.personen,tijd:rc.tijd,ingredienten:ings.map(n=>({naam:n})),stappen:rc.stappen.slice(0,30)},null);eBew=null;eStage.forEach(x=>URL.revokeObjectURL(x.u));eStage=[];renderStage();$('#eft').textContent='Gelezen van je '+(fs.length>1?'afbeeldingen':'afbeelding');
+   eFoto=foto;eForm(true,{titel:rc.titel.slice(0,80),personen:rc.personen,tijd:rc.tijd,ingredienten:ings.map(n=>({naam:n})),stappen:rc.stappen.slice(0,30)},foto);eBew=null;eStage.forEach(x=>URL.revokeObjectURL(x.u));eStage=[];renderStage();$('#eft').textContent='Gelezen van je '+(fs.length>1?'afbeeldingen':'afbeelding');
    eStat('Gelezen! Controleer het recept goed, want tekst herkennen gaat niet altijd foutloos. Tik daarna op "Recept opslaan".')}
   catch(e){eStat('Het lezen lukte niet. Controleer je internet en probeer het opnieuw, of typ het recept zelf in.')}
   finally{$('#efoto').disabled=false;$('#elees').disabled=false}
