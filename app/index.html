@@ -1224,21 +1224,23 @@ function fotoVak(f){return new Promise(ok=>{const u=URL.createObjectURL(f),im=ne
 async function ocrVoor(f){try{const b=await createImageBitmap(f);const k=b.width<1400?Math.min(3,1400/b.width):1;const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){return f}}
 // recept uit losse regels: kopjes 'Ingrediënten' en 'Bereiding' gebruiken, afgebroken zinnen weer aan elkaar
 function ocrRecept(t){
- const ruw=t.split(/\n/).map(x=>x.replace(/^[\s•·*▪●◦☐□○\-–—>]+/,'').replace(/[|_~^`"“”]+/g,'').replace(/\s+/g,' ').trim());
+ const ruw=t.split(/\n/).map(x=>{x=x.replace(/[|_~^`"“”]+/g,' ').replace(/\s+/g,' ').trim();if(/^\d{1,2}[:.]\d{2}\b/.test(x))return '';
+  x=x.replace(/^[^\p{L}\p{N}(½¼¾]+/u,'').replace(/^([eoEO°«»]|[A-ZÀ-Ý][a-zà-ü]?|\p{L}\S?[)\]])\s+(?=\S)/u,m=>/^(een|ei|ui|E[ln]|O[fm])\s/i.test(m)?m:'').replace(/[^\p{L}\p{N}.!?)…%]+$/u,'').replace(/(\d)\s*q\b/g,'$1 g').replace(/^(\d+)\s*(el|tl|g|ml)(?=[a-zà-ü]{3})/i,'$1 $2 ').trim();return x});
  const isIng=x=>/^(\d|½|¼|¾|⅓|een |halve |snufje|scheut|handje|beetje|zout|peper|olie|olijfolie|boter)/i.test(x)||/\b\d+([.,]\d+)?\s*(g|gr|gram|kg|ml|l|dl|cl|el|tl|eetlepels?|theelepels?|stuks?|blik(je|jes)?|pak(je|jes)?|zak(je|jes)?|tenen|teentjes?|plakjes?|takjes?|bosje)\b/i.test(x);
  const kIng=/^(ingredi[eë]nten|benodigdheden|wat heb je nodig|boodschappen)\s*:?$/i,kStap=/^(bereiding(swijze)?|werkwijze|zo maak je( het)?|instructies|aan de slag|stappen)\s*:?$/i,
   kWeg=/^(categorie[eë]n|notities|voedingswaarde[n]?|tips?|reacties|beoordelingen)\s*:?$/i,
-  ruis=/^(delen|bewaar|opslaan|print|categorie[eë]n toewijzen|ingredi[eë]nten beheren|instructies toevoegen|plan deze maaltijd|meer info toevoegen.*|porties|voorbereiding|bereidingstijd|kooktijd|lees meer|bekijk.*|.*\.(com|nl|be)\b.*)$/i;
+  ruis=/^(\S{1,3}\s)?(delen|bewaar|opslaan|print|categorie[eë]n toewijzen|ingredi[eë]nten beheren|instructies toevoegen|plan deze maaltijd|meer info toevoegen.*|((porties|voorbereiding|bereidingstijd|kooktijd)\s?)+|lees meer|bekijk.*|.*\.(com|nl|be)\b.*)$/i;
  let titel='',pers=2,tijd='',modus='',ings=[],stap=[],los=[],buf='',lb='';
  const zet=()=>{if(buf){stap.push(buf.replace(/^\d+[.)]\s*/,''));buf=''}},zetLos=()=>{if(lb){los.push(lb);lb=''}};
  for(const x of ruw){if(!x){if(modus==='stap')zet();if(!modus)zetLos();continue}
   if(ruis.test(x))continue;
-  const tu=x.match(/(\d+)\s*u(ur)?\s*(en\s*)?(\d+)\s*min/i);if(tu&&x.length<30){if(!tijd)tijd=tu[1]+' u '+tu[4]+' min';continue}
+  const tu=x.match(/(\d+)\s*u(ur)?\s*(en\s*)?(\d+)\s*min/i);if(tu&&x.length<30){const p0=x.match(/(\d+)\s*(personen|pers\b|porties)/i);if(p0)pers=+p0[1];if(!tijd)tijd=tu[1]+' u '+tu[4]+' min';continue}
   const p=x.match(/(\d+)\s*(personen|pers\b|porties)/i);if(p){pers=+p[1];if(x.length<30)continue}
   const tm=x.match(/^(\d+)\s*(min(uten)?|uur|u)\b/i);if(tm&&x.length<30){if(!tijd)tijd=tm[1]+(/^u/i.test(tm[2])?' uur':' min');continue}
   if(kIng.test(x)){zetLos();modus='ing';continue}if(kStap.test(x)){zetLos();zet();modus='stap';continue}if(kWeg.test(x)){zet();modus='weg';continue}
   if(!/[a-zà-ü]{2,}/i.test(x)||x.replace(/[^a-zà-ü0-9 ½¼¾:.,()]/gi,'').length/x.length<0.7)continue;
   if(modus==='weg')continue;
+  if(modus==='ing'&&(x.length>45||/[.!]$/.test(x))&&!/:\s*\d/.test(x)){modus='stap'}
   if(modus==='ing'){if(x.length<=60)ings.push(x.replace(/^([^:]{2,40}):\s*(.+)$/,'$2 $1'));continue}
   if(modus==='stap'){if(/^\d+[.)]\s/.test(x)||/[.!]$/.test(buf))zet();buf=buf?buf+' '+x:x;continue}
   if(isIng(x)&&x.length<=40&&!/[.!]$/.test(x)){zetLos();ings.push(x);continue}
