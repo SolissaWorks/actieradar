@@ -85,6 +85,7 @@ header .wrap{flex-wrap:wrap}
 .np{font-size:12px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap}
 .ac .ap{font-size:12px;color:var(--soft);white-space:nowrap;text-align:right}
 .ac .ah{font-size:12px;font-weight:800;color:var(--soft);padding:8px 14px 4px;background:var(--bg)}
+.ocrr{display:flex;gap:10px;align-items:center;padding:8px 2px;font-size:16px;border-bottom:1px solid var(--line,#ddd)}.ocrr input{width:22px;height:22px}
 .hint{font-size:13px;color:var(--soft);margin:8px 2px 0}
 .toast{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:10px}
 .add .scr{width:36px!important;height:36px!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--soft)!important;padding:4px!important}.add .scr svg{width:24px;height:24px;display:block}.add .scr:active{transform:none!important}
@@ -140,7 +141,7 @@ svg.goud{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08)}svg.di
 .kbon .ka{font-size:.86em;color:#2e8a57}.it{flex-wrap:wrap}.it>.meta{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 12px;padding-left:60px;margin-top:-8px}.meta .pst,.meta .dtip{display:inline;margin:0;font-size:12.5px;line-height:1.3}.pst{display:block;font-size:12.5px;font-weight:700;color:var(--skyd);margin-top:2px}.cmr .pst{display:inline;font-size:11.5px}
 .dtip{display:block;font-size:12.5px;font-weight:700;color:#d9622b;margin-top:2px}.dtip.ok{color:var(--save)}
 .ico{font-size:1.15em;margin-right:6px;flex:none}html.noico .ico{display:none}.it>.alw{flex-basis:100%;padding-left:60px;margin-top:-6px;font-size:12.5px;font-weight:800;color:#b5462a}html.dark .it>.alw{color:#ff9f7f}.algs{display:flex;flex-wrap:wrap;gap:6px;padding:6px 4px 10px}.algs .chip[aria-pressed=true]{background:#f2754a;color:#fff;border-color:#f2754a}#voorl{border-style:solid}
-html.site #samen,html.site #scr,html.site #efoto,html.site:not(.ai) #ktab,html.site:not(.ai) [data-bschrijf],html.site:not(.ai) .kkr:has(#kbasis),html.site:not(.ai) .kkr:has(#kgerecht),html.site:not(.ai) #kgo,html.site #plint,html.site #fbf{display:none!important}
+html.site #samen,html.site:not(.ai) #ktab,html.site:not(.ai) [data-bschrijf],html.site:not(.ai) .kkr:has(#kbasis),html.site:not(.ai) .kkr:has(#kgerecht),html.site:not(.ai) #kgo,html.site #plint,html.site #fbf{display:none!important}
 html.slot #plopen,html.slot #iplus,html.slot #idon,html.slot #idonp,html.slot #plus{display:none!important}
 .advl{display:block;margin:14px auto 4px;border:1px dashed var(--line);background:none;border-radius:999px;padding:8px 16px;color:var(--soft);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 #planv.dicht{display:flex;flex-wrap:wrap;align-items:center;border:0;background:none;padding:0 2px;margin-top:8px}#planv.dicht>.plnu{flex-basis:100%}
@@ -1208,8 +1209,23 @@ document.addEventListener('click',e=>{const t=e.target;if(t.closest('#wa,#delen'
 
 function scrToast(t){const el=$('#toast');el.className='toast';el.hidden=false;el.textContent=t;setTimeout(()=>{el.hidden=true},4500)}
 // ---- items uit een screenshot of foto (WhatsApp-bericht, briefje, recept, folder)
-$('#scr').addEventListener('click',()=>{if(!sampleF){scrToast('Dit werkt alleen als Radar Claude mag gebruiken. Open de app in de Claude-app.');return}$('#scrf').click()});
-$('#scrf').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,4);e.target.value='';if(!fs.length)return;const st=$('#scrst');st.hidden=false;st.innerHTML=werkHTML('Radar leest je boodschappen');
+// tekst lezen op het toestel zelf (tesseract.js), zonder AI
+let OCRW=null;
+function laadScript(u){return new Promise((ok,nee)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=nee;document.head.appendChild(s)})}
+async function ocrLees(fs){if(!window.Tesseract)await laadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+ if(!OCRW)OCRW=await Tesseract.createWorker('nld');let t='';for(const f of fs){const r=await OCRW.recognize(f);t+=r.data.text+'\n'}return t}
+function ocrRegels(t){return t.split(/\n+/).map(x=>x.replace(/^[\s•·*▪●◦☐□○\-–—>\[\]()]+/,'').replace(/€\s*\d+[.,]\d{2}/g,'').replace(/[|_~^`"“”]+/g,'').replace(/\s+/g,' ').trim()).filter(x=>x.length>=2&&x.length<=60&&/[a-zà-ü]{2,}/i.test(x)&&x.replace(/[^a-zà-ü ]/gi,'').length/x.length>0.6)}
+$('#scr').addEventListener('click',()=>$('#scrf').click());
+$('#scrst').addEventListener('click',e=>{const st=$('#scrst');if(e.target.closest('#ocrno')){st.hidden=true;return}
+ if(e.target.closest('#ocrok')){const L=[...st.querySelectorAll('[data-ocr]')].filter(c=>c.checked).map(c=>st._L[+c.dataset.ocr]);L.forEach(x=>{if(dagToek())planVoeg(dagSel(),x);else addText(x)});st.hidden=true;if(L.length){eerste('foto');scrToast(L.length+(L.length===1?' item':' items')+' toegevoegd')}}});
+$('#scrf').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,4);e.target.value='';if(!fs.length)return;const st=$('#scrst');st.hidden=false;
+ if(!sampleF){st.innerHTML=werkHTML('Tekst lezen op je toestel. De eerste keer duurt dit even');
+  try{const L=ocrRegels(await ocrLees(fs)).filter(x=>!isNogo(x)).slice(0,40);st._L=L;
+   if(!L.length){st.innerHTML='<p class="note">Ik vond geen tekst op de afbeelding. Probeer een scherpere screenshot.</p>';setTimeout(()=>st.hidden=true,5000);return}
+   st.innerHTML='<p class="note">Dit las ik op je afbeelding. Vink uit wat geen boodschap is.</p>'+L.map((x,i)=>`<label class="ocrr"><input type="checkbox" checked data-ocr="${i}"> ${esc(x)}</label>`).join('')+'<div class="eknop"><button type="button" class="cplus" id="ocrok">Zet op mijn lijst</button><button type="button" class="cplus" id="ocrno">Annuleren</button></div>'}
+  catch(err){st.innerHTML='<p class="note">Het lezen lukte niet. Controleer je internet en probeer het opnieuw.</p>';setTimeout(()=>st.hidden=true,5000)}
+  return}
+ st.innerHTML=werkHTML('Radar leest je boodschappen');
  try{const imgs=await Promise.all(fs.map(verklein));
   const r=await sampleF.json(`Op ${imgs.length===1?'deze afbeelding':'deze afbeeldingen'} staan boodschappen: bijvoorbeeld een screenshot van een WhatsApp-bericht, een briefje, een boodschappenlijst, de ingrediënten van een recept of een kassabon.
 Haal er de producten uit die iemand moet kopen, in het Nederlands, kort en zoals je ze op een boodschappenlijstje zet. Zet een aantal ervoor als dat erbij staat, zoals "2 pakken melk". Laat prijzen, winkelnamen en andere tekst weg. Geen alcohol of tabak: laat die weg.
@@ -1647,7 +1663,7 @@ function werkHTML(t){const rb=document.querySelector('#fab svg');return `<div cl
 function eStat(t,bezig){const e=$('#estat');e.hidden=!t;if(bezig)e.innerHTML=werkHTML(t);else e.textContent=t||''}
 function verklein(f){return new Promise((ok,nee)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=1600,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):nee(new Error('beeld')),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);nee(new Error('beeld'))};im.src=u})}
-$('#efoto').addEventListener('click',async()=>{if(!sampleF){eStat('Dit werkt alleen als Radar Claude mag gebruiken. Open de app in de Claude-app en sta het toe als daarom gevraagd wordt.');return}
+$('#efoto').addEventListener('click',async()=>{if(!sampleF){$('#efile').value='';$('#efile').click();return}
  try{const l=sampleF.limits?await sampleF.limits():null;if(l&&!l.images){eStat('Afbeeldingen lezen kan hier helaas niet. Typ het recept dan zelf in via "+ Eigen recept".');return}}catch(e){}
  $('#efile').value='';$('#efile').click()});
 // foto's van gerechten: klein bewaard op het toestel en in je eigen opslag
@@ -1671,7 +1687,18 @@ $('#efile').addEventListener('change',()=>{const fs=[...$('#efile').files].filte
 $('#ethumbs').addEventListener('click',e=>{const x=e.target.closest('[data-stx]');if(x){const k=+x.dataset.stx;URL.revokeObjectURL(eStage[k].u);eStage.splice(k,1);renderStage();return}if(e.target.closest('#eadd')){$('#efile').value='';$('#efile').click()}});
 $('#estop').addEventListener('click',()=>{eStage.forEach(x=>URL.revokeObjectURL(x.u));eStage=[];renderStage()});
 $('#elees').addEventListener('click',async()=>{const fs=eStage.map(x=>x.f);if(!fs.length)return;
- eForm(false);$('#efoto').disabled=true;$('#elees').disabled=true;eStat('Radar leest je recept'+(fs.length>1?' ('+fs.length+' afbeeldingen)':''),true);
+ eForm(false);$('#efoto').disabled=true;$('#elees').disabled=true;
+ if(!sampleF){eStat('Tekst lezen op je toestel. De eerste keer duurt dit even',true);
+  try{const Rg=ocrRegels(await ocrLees(fs));const isIng=x=>/^(\d|½|¼|¾|een |snufje|scheut|handje)/i.test(x)||/\b\d+\s*(g|gr|gram|kg|ml|l|dl|cl|el|tl|eetlepels?|theelepels?|stuks?|blikjes?|pak|zakje|tenen|teentjes?)\b/i.test(x);
+   const ings=Rg.filter(isIng).filter(x=>!isNogo(x)).slice(0,40);
+   if(!ings.length){eStat('Ik kon geen ingrediënten herkennen. Probeer een scherpere screenshot, of typ het recept zelf in via "+ Eigen recept".');return}
+   const titel=Rg.find(x=>!isIng(x)&&x.length<=50)||'Recept',st=Rg.filter(x=>!isIng(x)&&x!==titel&&x.length>25).slice(0,30);
+   eForm(true,{titel:titel.slice(0,80),personen:2,tijd:'',ingredienten:ings.map(n=>({naam:n})),stappen:st},null);eBew=null;eStage.forEach(x=>URL.revokeObjectURL(x.u));eStage=[];renderStage();$('#eft').textContent='Gelezen van je '+(fs.length>1?'afbeeldingen':'afbeelding');
+   eStat('Gelezen! Controleer het recept goed, want tekst herkennen gaat niet altijd foutloos. Tik daarna op "Recept opslaan".')}
+  catch(e){eStat('Het lezen lukte niet. Controleer je internet en probeer het opnieuw, of typ het recept zelf in.')}
+  finally{$('#efoto').disabled=false;$('#elees').disabled=false}
+  return}
+ eStat('Radar leest je recept'+(fs.length>1?' ('+fs.length+' afbeeldingen)':''),true);
  try{const imgs=await Promise.all(fs.map(verklein));
   const r=await sampleF.json(`Op ${imgs.length===1?'deze afbeelding':'deze afbeeldingen (samen één recept)'} staat een recept, bijvoorbeeld een screenshot van een website, app of social media, of een foto van een kookboek.
 Lees het recept en geef het terug in het Nederlands. Vertaal als het in een andere taal is.
