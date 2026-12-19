@@ -2495,8 +2495,10 @@ setTimeout(()=>vraagBonus(),3000);
 setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if($('#v-best').hidden)watch('add',[])},4000);
 
 (async()=>{
- if(!window.claude||!claude.use){document.documentElement.classList.add('site');
+ const siteModus=()=>{document.documentElement.classList.add('site');
   try{const fb=$('#fbf');if(fb&&!$('#fbsite')){const p=document.createElement('p');p.className='note';p.id='fbsite';p.textContent='Feedback geven via de website komt binnenkort.';fb.after(p)}}catch(e){}
+  try{if(!document.documentElement.classList.contains('ai')){kView='eigen';renderKview();if(!$('#v-koken').hidden)renderKoken()}}catch(e){}};
+ if(!window.claude||!claude.use){siteModus();
   try{const cr=await fetch('config.json',{cache:'no-cache'});const c=cr.ok?await cr.json():null;const U=c&&c.receptenUrl;
    if(typeof U==='string'&&/^https:\/\/[^\s"'<>]+$/.test(U)){
     const roep=async(prompt,o)=>{if(o&&(o.images||o.image||o.files))throw new Error('Afbeeldingen lezen kan op de website nog niet.');
@@ -2514,7 +2516,8 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
     $('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
     renderList();if(!$('#v-best').hidden)renderBest();if(!$('#bon').hidden)renderBon();vraagBonus();}}}}catch(e){}
   return}
- claude.use('sample').then(f=>{if(f)sampleF=f}).catch(()=>{});
+ // Zelfde als de website: geen AI-functies (wel beheer via je Claude-account)
+ siteModus();
  claude.use('tts').then(t=>{if(t){ttsF=t;stemUI()}}).catch(()=>{});
  // microfoon (dictation) is uitgeschakeld
 
