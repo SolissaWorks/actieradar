@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jouw boodschappenlijst, met alle bonussen van deze week erbij. Elke dag bijgewerkt bij 12 supermarkten en 4 drogisterijen, zonder account.">
 <title>Actieradar</title>
 <meta name="claude:search" content="Een boodschappenlijst-app met hulprobot Radar die per product opzoekt bij welke supermarkt in de buurt de bonus het voordeligst is. Je zet items op je lijst, die automatisch in categorieën worden gesorteerd, en ziet daarna welke winkel voor jouw lijst het meeste bespaart. Je kunt ook klantenkaarten bewaren en als streepjescode tonen. Lijkt op een boodschappenlijst-app gecombineerd met een folder-vergelijker.">
 <link rel="preload" href="fonts/nunitosans.woff2" as="font" type="font/woff2" crossorigin>
@@ -209,8 +210,39 @@ header>*:not(.sneeuw){position:relative}
 .empty{padding:36px 12px;text-align:center;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin:10px 0}
 </style>
+<style>
+/* --- verbeteringen dec 2026 --- */
+.wkaart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px;margin:0 0 14px}
+.wkk{display:flex;gap:12px;align-items:flex-start}.wkk svg{width:52px;height:52px;flex:none}
+.wkk b{font-size:17px;display:block;margin-bottom:2px}.wkk p{margin:0 0 4px;font-size:15px;line-height:1.4}
+.wkk .wksub{font-size:13px;color:var(--soft);font-weight:700}
+.wkbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wkbt .btn{flex:1 1 140px;min-height:44px}
+.wkaart .wagree{font-size:12px;color:var(--soft);margin:8px 0 0}
+.qsw{margin:4px 0 0;text-align:center}.qsw p{color:var(--soft);font-size:14px;margin:0 0 8px}
+.qsw button{display:block;width:100%;max-width:420px;margin:0 auto 8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;border-radius:14px;padding:12px 14px;min-height:48px;text-align:left;cursor:pointer}
+.qsw button small{display:block;font-weight:600;color:var(--save);font-size:13px}
+nav.bot button{position:relative}
+.tbg{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--hot,#e4572e);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.fris{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.fris span{flex:1}.fris i{width:8px;height:8px;border-radius:50%;background:var(--save);flex:none}
+.fris.oud{color:var(--ink);border-color:#f0a35e;background:light-dark(#fff4e8,#3a2f24)}.fris.oud i{background:#f0a35e}
+.go{left:12px;right:auto;transform:none;max-width:calc(100% - 104px);white-space:normal;text-align:left;line-height:1.25;font-size:15px;padding:12px 18px}
+.go small{display:block;font-weight:600;opacity:.85;font-size:13px}
+@media (min-width:700px){.go{left:50%;transform:translateX(-50%);max-width:460px}}
+.terug{display:block;width:100%;margin:16px 0 0;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;border-radius:14px;min-height:48px;cursor:pointer}
+.actb{display:inline-block;background:var(--save);color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:1px 7px;margin-right:4px;vertical-align:1px}
+s.van{color:var(--soft);font-weight:600;margin-left:4px}.pct{color:var(--save);font-weight:800;margin-left:4px}
+.cmr b s.van{margin:0 4px 0 0}
+.ln .pr{font-size:17px}
+.kn{border:0;background:none;color:var(--soft);font:inherit;font-size:12px;text-decoration:underline;padding:4px 0;cursor:pointer;justify-self:start}
+.why p{margin:0 0 8px;font-size:15px;line-height:1.45}.why ul{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.5}
+.view:not([hidden]){animation:arIn .18s ease-out}
+@keyframes arIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}}
+</style>
 <main class="wrap">
 <section class="view" id="v-lijst" style="padding-bottom:120px">
+  <div class="wkaart" id="wkaart" hidden><div class="wkk"><svg aria-hidden="true" viewBox="0 0 80 80" aria-hidden="true"><g class="waves" fill="none" stroke="#f2754a" stroke-width="2.5" stroke-linecap="round"><path d="M50 9a10 10 0 0 1 8 8"/><path d="M52 3a16 16 0 0 1 12 12"/></g><path d="M40 22v-8" stroke="#5a6b78" stroke-width="2.5" stroke-linecap="round"/><path d="M32 15a9 7 0 0 1 17-4z" fill="#f2754a"/><rect x="12" y="22" width="56" height="42" rx="20" fill="#a9daea"/><rect x="19" y="29" width="42" height="27" rx="13.5" fill="#ffffff"/><g class="eyes"><circle cx="32" cy="41" r="4.5" fill="#34323f"/><circle cx="48" cy="41" r="4.5" fill="#34323f"/><circle cx="33.6" cy="39.4" r="1.4" fill="#fff"/><circle cx="49.6" cy="39.4" r="1.4" fill="#fff"/></g><ellipse cx="25.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"/><ellipse cx="54.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"/><path d="M36 48.5q4 3.5 8 0" stroke="#34323f" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="6" y="37" width="7" height="12" rx="3.5" fill="#a9daea"/><rect x="67" y="37" width="7" height="12" rx="3.5" fill="#a9daea"/><rect x="29" y="63" width="22" height="9" rx="4.5" fill="#8fc6d9"/></svg><div><b>Hoi, ik ben Radar 👋</b><p>Jouw boodschappenlijst, met alle bonussen van deze week erbij. Zet iets op je lijst, dan zie je meteen waar het in de aanbieding is.</p><p class="wksub">Elke dag bijgewerkt · 12 supermarkten + 4 drogisterijen · zonder account</p></div></div><div class="wkbt"><button type="button" class="btn" id="wkweg">Laat me rondkijken</button><button type="button" class="btn tweede" id="wkrond">Rondleiding (30 sec)</button></div><p class="wagree">Prijzen kunnen afwijken; de app is een hulpmiddel. <button type="button" class="lnk" id="wkvw">Voorwaarden</button></p></div>
   <form class="add" id="addi"><input id="ni" placeholder="Een item toevoegen" aria-label="Een item toevoegen" autocomplete="off"><button type="button" class="mic" id="mic" hidden aria-label="Inspreken"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="scr" id="scr" aria-label="Boodschappen uit een screenshot of foto halen" title="Uit screenshot of foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><input type="file" id="scrf" accept="image/*" multiple hidden><button aria-label="Toevoegen">+</button></form>
   <p class="hint" id="hint">Zeg of typ gerust een hele zin, bijvoorbeeld: <i>ik heb melk, brood en twee pakken koffie nodig</i>. Op je telefoon kun je ook de microfoon van je toetsenbord gebruiken.</p>
   <div class="ac" id="ac" role="listbox" hidden></div>
@@ -230,7 +262,7 @@ header>*:not(.sneeuw){position:relative}
   <div class="share" id="share" hidden><a id="wa" class="wa" href="#" target="_blank" rel="noopener"><span class="wai" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#fff"/><path d="M8.2 12.2h.01M12 12.2h.01M15.8 12.2h.01" stroke="#25d366" stroke-width="2.6" stroke-linecap="round"/></svg></span>Stuur je lijst via WhatsApp</a><button type="button" id="delen" class="dlb" aria-label="Lijst delen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div>
   <button type="button" class="hulpl" id="hulpl">Regelingen en hulp in de buurt →</button>
   <div class="koopv" id="koopv" hidden></div>
-  <button class="go" id="go">Vergelijk bonussen →</button>
+  <button class="go" id="go" hidden>Bekijk de bonussen →</button>
 </section>
 
 <style>
@@ -500,9 +532,11 @@ button.ln.tot[aria-pressed=true]{background:var(--sky)}
 .loc span{font-size:14px;color:var(--soft)}
 </style>
 <section class="view" id="v-best" hidden>
+  <div class="fris" id="fris" hidden></div>
   <div id="bestv"></div>
   <p class="note disc">Goed om te weten: Actieradar kent ruim 100.000 producten, maar de supermarkten hebben er vaak nog meer. Niet alles wat in de winkel ligt staat dus in de app. Ook kunnen voorraad, prijzen en acties per filiaal verschillen.</p>
   <p class="note" id="src">Voorbeeldbonussen; de echte bonussen worden dagelijks automatisch bijgewerkt.</p>
+  <button type="button" class="terug" id="terugl">Klaar? Terug naar je lijst</button>
 </section>
 
 <style>
@@ -653,7 +687,7 @@ aside.radar.open{transform:none}
 .wagree{font-size:13px!important;margin:10px 0 0!important}.lnk{border:0;background:none;color:var(--btn);font-weight:800;padding:0;font-size:13px;text-decoration:underline;cursor:pointer}
 .wel .skip{border:0;background:transparent;color:var(--soft);min-height:44px;font-weight:600}
 </style>
-<div class="wel" id="wel" hidden><div><form id="welf"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="waves" fill="none" stroke="#f2754a" stroke-width="2.5" stroke-linecap="round"><path d="M50 9a10 10 0 0 1 8 8"/><path d="M52 3a16 16 0 0 1 12 12"/></g><path d="M40 22v-8" stroke="#5a6b78" stroke-width="2.5" stroke-linecap="round"/><path d="M32 15a9 7 0 0 1 17-4z" fill="#f2754a"/><rect x="12" y="22" width="56" height="42" rx="20" fill="#a9daea"/><rect x="19" y="29" width="42" height="27" rx="13.5" fill="#ffffff"/><g class="eyes"><circle cx="32" cy="41" r="4.5" fill="#34323f"/><circle cx="48" cy="41" r="4.5" fill="#34323f"/><circle cx="33.6" cy="39.4" r="1.4" fill="#fff"/><circle cx="49.6" cy="39.4" r="1.4" fill="#fff"/></g><ellipse cx="25.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"/><ellipse cx="54.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"/><path d="M36 48.5q4 3.5 8 0" stroke="#34323f" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="6" y="37" width="7" height="12" rx="3.5" fill="#a9daea"/><rect x="67" y="37" width="7" height="12" rx="3.5" fill="#a9daea"/><rect x="29" y="63" width="22" height="9" rx="4.5" fill="#8fc6d9"/></svg><h2>Hoi! Ik ben Radar.</h2><p>Ik help je goedkoper boodschappen te doen. Hoe mag ik je noemen?</p><input id="weln" maxlength="30" placeholder="Je naam" autocomplete="given-name" aria-label="Je naam"><p class="wagree">Door verder te gaan, ga je akkoord met de <button type="button" class="lnk" id="welvw">voorwaarden</button>. Prijzen kunnen afwijken; de app is een hulpmiddel.</p><div class="wb"><button class="btn">Leuk je te ontmoeten!</button><button type="button" class="skip" id="wels">Liever niet</button></div></form></div></div>
+<div class="wel" id="wel" hidden><div><form id="welf"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="waves" fill="none" stroke="#f2754a" stroke-width="2.5" stroke-linecap="round"><path d="M50 9a10 10 0 0 1 8 8"/><path d="M52 3a16 16 0 0 1 12 12"/></g><path d="M40 22v-8" stroke="#5a6b78" stroke-width="2.5" stroke-linecap="round"/><path d="M32 15a9 7 0 0 1 17-4z" fill="#f2754a"/><rect x="12" y="22" width="56" height="42" rx="20" fill="#a9daea"/><rect x="19" y="29" width="42" height="27" rx="13.5" fill="#ffffff"/><g class="eyes"><circle cx="32" cy="41" r="4.5" fill="#34323f"/><circle cx="48" cy="41" r="4.5" fill="#34323f"/><circle cx="33.6" cy="39.4" r="1.4" fill="#fff"/><circle cx="49.6" cy="39.4" r="1.4" fill="#fff"/></g><ellipse cx="25.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"/><ellipse cx="54.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"/><path d="M36 48.5q4 3.5 8 0" stroke="#34323f" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="6" y="37" width="7" height="12" rx="3.5" fill="#a9daea"/><rect x="67" y="37" width="7" height="12" rx="3.5" fill="#a9daea"/><rect x="29" y="63" width="22" height="9" rx="4.5" fill="#8fc6d9"/></svg><h2>Hoi! Ik ben Radar.</h2><p>Hoe mag ik je noemen? Je naam blijft alleen op dit apparaat.</p><input id="weln" maxlength="30" placeholder="Je naam" autocomplete="given-name" aria-label="Je naam"><p class="wagree" hidden><button type="button" class="lnk" id="welvw">voorwaarden</button></p><div class="wb"><button class="btn">Leuk je te ontmoeten!</button><button type="button" class="skip" id="wels">Liever niet</button></div></form></div></div>
 <style>
 .bon{position:fixed;inset:0;z-index:15;background:rgba(30,28,40,.55);display:flex;align-items:flex-end;justify-content:center}
 .bonp{background:var(--bg);width:min(720px,100%);height:min(92vh,900px);border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:pop .25s;overflow:hidden}
@@ -804,6 +838,7 @@ aside.radar.open{transform:none}
  <button type="button" class="irow" id="idon" aria-expanded="false">Steun Actieradar <span>→</span></button>
  <div class="idon" id="idonp" hidden><p>Actieradar is en blijft gratis. Wil je iets geven om de app draaiende te houden? Dat hoeft echt niet, maar het helpt.</p><a class="btn" id="idonl" target="_blank" rel="noopener" href="#" hidden>Doneer een klein bedrag</a><p class="note" id="idonn">Doneren kan binnenkort.</p></div>
 </section>
+<section class="why"><h3>Waarom Actieradar?</h3><p>Niet de gewone prijs, maar <b>de beste actie van deze week</b>. Actieradar kijkt alleen naar bonussen en actieprijzen, en doet dat elke dag opnieuw.</p><ul><li>Ook de drogisterijen: Kruidvat, Etos, DA en Trekpleister</li><li>Luiers per maat, met de prijs per luier</li><li>Je ziet meteen welke acties een klantenkaart of app nodig hebben</li><li>Koken met wat nu in de aanbieding is</li><li>Radar houdt je lijst in de gaten als er nieuwe bonussen zijn</li></ul><p>Zonder account. Je lijst en je naam blijven op je eigen apparaat, tenzij je zelf een lijst deelt.</p></section>
 <section><h3>Privacy</h3>
  <p class="note" style="margin:0 0 8px">Wis je naam, lijst, kaarten, budget en spaarteller van dit apparaat en uit je account. Dit kun je niet ongedaan maken.</p>
  <button type="button" class="nmb idel" id="idel">Wis al mijn gegevens</button>
@@ -862,7 +897,7 @@ nav.bot.spotw{z-index:41!important}
 
 <nav class="bot" role="tablist">
   <button role="tab" id="t-lijst" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Lijst</button>
-  <button role="tab" id="t-best" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Voordeligst</button>
+  <button role="tab" id="t-best" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Bonussen<span class="tbg" id="tbg" hidden></span></button>
   <button role="tab" id="t-koken" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4M16 7c0-2 2-2 2-4"/></svg>Koken</button>
   <button role="tab" id="t-kaarten" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Kaarten</button>
 </nav>
@@ -944,7 +979,7 @@ const SAMPLE=[
  ['Robijn wasmiddel','1,35 liter','wasmiddel robijn',9.99,[['jumbo','1 + 1 gratis',5.00,0],['ah','50% korting',5.00,1],['coop','€6,49',6.49,0]]],
  ['Page toiletpapier','12 rollen','toiletpapier wc',6.99,[['plus','€3,99',3.99,0],['dirk','€4,29',4.29,0]]]
 ];
-const conv=rows=>rows.map((r,i)=>{const o=(r[4]||[]).filter(x=>CH[x[0]]&&typeof x[2]==='number').map(x=>({c:x[0],d:String(x[1]||''),p:x[2],k:!!x[3],m:String(x[4]||'')}));return{id:'p'+i,n:String(r[0]||''),sz:String(r[1]||''),kw:String(r[2]||'').toLowerCase().split(/\s+/).filter(Boolean),reg:(typeof r[3]==='number'&&r[3]>0)?r[3]:Math.max(0,...o.map(x=>x.p)),o}}).filter(p=>p.n&&p.o.length);
+const conv=rows=>rows.map((r,i)=>{const o=(r[4]||[]).filter(x=>CH[x[0]]&&typeof x[2]==='number').map(x=>({c:x[0],d:String(x[1]||''),p:x[2],k:!!x[3],m:String(x[4]||'')}));return{id:'p'+i,re:typeof r[3]==='number'&&r[3]>0,n:String(r[0]||''),sz:String(r[1]||''),kw:String(r[2]||'').toLowerCase().split(/\s+/).filter(Boolean),reg:(typeof r[3]==='number'&&r[3]>0)?r[3]:Math.max(0,...o.map(x=>x.p)),o}}).filter(p=>p.n&&p.o.length);
 // geen alcohol of tabak in Actieradar
 const NOGO=/\b(\w*bier(?!pul)\w*|pils\w*|\w*wijn(?!azijn|steen)\w*|chardonnay|merlot|sauvignon|cabernet|pinot|shiraz|ros[eé]wijn|prosecco|cava|champagne|port|sherry|whisk(e)?y|wodka|vodka|jenever|rum|likeur|gin|cognac|brandy|baileys|breezer|radler|heineken|hertog jan|grolsch|amstel|bavaria|jupiler|warsteiner|corona|desperados|hoegaarden|leffe|la chouffe|kornuit|sigaret\w*|tabak|shag|sigaar\w*|vape\w*|e-sigaret\w*|nicotine\w*|iqos|heets)\b/;
 const isNogo=n=>{const t=String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return NOGO.test(t)&&!/alcoholvrij|alcohol vrij|0[.,]0|\b0%|zero/.test(t)};
@@ -1197,10 +1232,10 @@ function renderList(){
  $('#groups').innerHTML=bar+(order.length?order.map(c=>{const n=g[c].filter(i=>!i.done).length;return `<div class="grp ${shut.has(c)?'shut':''}">
   <button class="gh" data-g="${esc(c)}" aria-expanded="${!shut.has(c)}"><i style="background:${col(c)}"></i>${esc(c)} <span class="c">${showDone&&n!==g[c].length?n+' van '+g[c].length:g[c].length}</span>${sub(c)}<span class="ch">⌄</span></button>
   <div class="items">${g[c].map(i=>{const b=i.done?null:bestFor(i.n,i.mk);return `<div class="it ${i.done?'done':''}" data-row="${i.id}"><button type="button" class="ck" role="checkbox" aria-checked="${!!i.done}" data-t="${i.id}" aria-label="${esc(i.n)} ${i.done?'niet meer afgevinkt':'afvinken'}"></button><span class="nmw"><span class="nml">${icoHtml(i.n)}<span class="nm">${esc(i.n)}</span>${i.done?(qOf(i)>1?`<span class="qb">${qOf(i)}×</span>`:''):(aantOpen===i.id?`<span class="qs"><button type="button" data-qm="${i.id}" aria-label="Eén minder">−</button><b>${qOf(i)}</b><button type="button" data-qp="${i.id}" aria-label="Eén meer">+</button></span>`:`<button type="button" class="qb${qOf(i)>1?' meer':''}" data-qo="${i.id}" aria-label="Aantal ${esc(i.n)}: ${qOf(i)}. Tik om te wijzigen">${qOf(i)}×</button>`)}</span>${iniHtml(chainsOf(i.n,i.mk,i.a))}</span>${!i.done&&(epVan(i)||epOpen===i.id)?epHtml(i):!i.done&&(i.w||sortW)?wkChip(i):b?`<span class="bn" data-wkp="${i.id}" role="button" tabindex="0" aria-label="Winkel kiezen voor ${esc(i.n)}">bonus ${eur(b.o.p)}${actKort(b.o.d)?`<small>${esc(actKort(b.o.d))}</small>`:''}</span>`:(!i.done&&i.a&&CH[i.a.c]?`<button type="button" class="np" data-wkp="${i.id}" aria-label="Winkel kiezen voor ${esc(i.n)}">${eur(i.a.p)} ${esc(CH[i.a.c].n)}</button>`:(i.done?'':epHtml(i)))}${i.done?'':`<button type="button" class="mk${i.mk?' on':''}" data-mk="${i.id}" aria-label="Merk of prijs aanpassen voor ${esc(i.n)}">${esc(i.mk?mkShort(i.mk):'merk')} · €</button>`}<button type="button" class="x" data-d="${i.id}" aria-label="${esc(i.n)} verwijderen">×</button>${i.done?'':algHtml(i.n)}${!i.done&&b&&!epVan(i)?(()=>{const bx={src:'bonus',d:b.o.d,p:b.o.p},m=stukTxt(bx,{i})+dealTip(bx,qOf(i));return m?`<span class="meta">${m}</span>`:''})():''}</div>`}).join('')}</div></div>`}).join('')
-  :(items.length?'<div class="empty">Alles is afgevinkt. Goed gedaan!</div>':'<div class="empty">Voeg hierboven je eerste boodschap toe.</div>'));
+  :(items.length?'<div class="empty">Alles is afgevinkt. Goed gedaan!</div>':arLeeg()));
  const mine=new Set();items.forEach(i=>match(i.n).forEach(p=>mine.add(p)));
  $('#sugg').innerHTML=P.filter(p=>p.o.some(o=>on.has(o.c))&&!mine.has(p)).slice(0,6).map(p=>`<button data-s="${esc(p.n)}">+ ${esc(p.n)}</button>`).join('');
- $('#go').hidden=true;{const so=ls.get('br-sugopen',false)===true,has=!!$('#sugg').innerHTML;$('#sugt').hidden=!has;$('#sugg').hidden=!has||!so;$('#sugt').setAttribute('aria-expanded',so);$('#sugt span').textContent=so?'▴':'▾'}
+ arGo();{const so=ls.get('br-sugopen',false)===true,has=!!$('#sugg').innerHTML;$('#sugt').hidden=!has;$('#sugg').hidden=!has||!so;$('#sugt').setAttribute('aria-expanded',so);$('#sugt span').textContent=so?'▴':'▾'}
  if(typeof renderWk==='function'){renderWk();renderVast();renderShare();renderKoop();renderPlan();if(typeof renderSamen==='function')renderSamen()}
  {const hn=$('#hint');if(hn)hn.hidden=items.length>0}
 }
@@ -1215,7 +1250,8 @@ function parse(t){
 let tt=null;
 function addText(t){
  let ns=parse(t); if(!ns.length) return;setTimeout(()=>eerste('toevoegen'),600);const gedraaid=[];
- ns=ns.map(n=>{const o=omgedraaid(n);if(o){gedraaid.push([n,o]);return o}return n});
+ ns=ns.map(n=>{const o=omgedraaid(n);if(o){gedraaid.push([n,o]);return o}return n});ns=ns.map(arLuier);
+ if(!ls.get('br-named',false)&&!ls.get('br-naamvraag',false)&&items.length>=2)setTimeout(arNaamVraag,1800);
  ns=ns.map(n=>{const z=qSplit(n);const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:z.n,done:false};if(z.q>1)it.q=z.q;items.unshift(it);return z.q>1?z.q+'× '+z.n:z.n});
  {const h=ls.get('br-hist',[]);ns.forEach(n=>{if(!h.some(x=>norm(x)===norm(n)))h.unshift(n)});ls.set('br-hist',h.slice(0,80));VOC=null}
  persist();renderList();watch('add',ns);
@@ -1226,7 +1262,7 @@ function addText(t){
 $('#addi').addEventListener('submit',e=>{e.preventDefault();const v=$('#ni').value.trim();if(!v)return;$('#ni').value='';acHide();if(dagToek())planVoeg(dagSel(),v);else addText(v)});
 
 // ---- ontdekken: punten voor elke eerste keer, alles gedaan = superheld-outfit
-const EERST=[['toevoegen','Een item toevoegen'],['afvinken','Iets afvinken'],['aantal','Een aantal aanpassen'],['afronden','Boodschappen afronden'],['voordeligst','Voordeligst bekijken'],['praten','Praten met Radar'],['foto','Boodschappen uit een foto halen'],['delen','Je lijst delen'],['plannen','Vooruit plannen'],['bedenk','Radar een recept laten bedenken'],['recept','Een eigen recept bewaren'],['kaart','Een klantenkaart toevoegen'],['budget','Een budget instellen'],['outfit','Radar aankleden']];
+const EERST=[['toevoegen','Een item toevoegen'],['afvinken','Iets afvinken'],['aantal','Een aantal aanpassen'],['afronden','Boodschappen afronden'],['voordeligst','Bonussen bekijken'],['praten','Praten met Radar'],['foto','Boodschappen uit een foto halen'],['delen','Je lijst delen'],['plannen','Vooruit plannen'],['bedenk','Radar een recept laten bedenken'],['recept','Een eigen recept bewaren'],['kaart','Een klantenkaart toevoegen'],['budget','Een budget instellen'],['outfit','Radar aankleden']];
 function eerste(id){try{if(!punten.eerst)punten.eerst={};if(punten.eerst[id])return;punten.eerst[id]=vandaag();const e=EERST.find(x=>x[0]===id);geefPunten(5,'Eerste keer: '+(e?e[1].toLowerCase():id)+'!');
  if(EERST.every(x=>punten.eerst[x[0]]||(x[0]==='bedenk'&&!sampleF))&&!punten.eerst.super){punten.eerst.super=vandaag();ls.set('br-punten',punten);if(typeof saveSpaar==='function')saveSpaar();setTimeout(()=>toonNieuw(OUTFITS.find(o=>o.sup),'Je hebt de hele app ontdekt en bent nu een superuser. Radar kreeg zijn superheldenpak met cape!'),2400)}renderRadarKleding()}catch(_){}}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('#wa,#delen'))eerste('delen');else if(t.closest('[data-qp],[data-qm]'))eerste('aantal');else if(t.closest('#t-best'))eerste('voordeligst');else if(t.closest('[data-afrja]'))eerste('afronden');else{const c=t.closest('.ck[aria-checked="false"]');if(c)eerste('afvinken')}},true);
@@ -1451,7 +1487,7 @@ function renderWk(){
    ${budOpen?`<div class="wkt sm"><span><i class="lg a"></i>Uitgegeven ${eur(sp)}</span><span><i class="lg b"></i>Op je lijst ≈ ${eur(t)}</span>${pl.m?`<span><i class="lg c"></i>Gepland ≈ ${eur(pl.t)}${pl.n<pl.m?` <small style="color:var(--soft)">(${pl.m-pl.n} zonder prijs)</small>`:''}</span>`:''}</div>
    <div class="wkt sm adv" style="color:var(--soft)"><span>Nog ${dl} ${dl===1?'dag':'dagen'}${rest>0?' · ongeveer '+eur(rest/dl)+' per dag':''}${n<open.length?' · '+(open.length-n)+' zonder prijs':''}</span></div>
    <div class="wkt sm"><span></span><button type="button" class="wkl" data-bud="1">Budget wijzigen</button></div>`:''}`;
-   if(rest<0&&typeof tip==='function')tip('budget-'+d,`${naam?naam+', je':'Je'} lijst gaat ${eur(-rest)} over je budget. Tip: kies bij dure producten "huismerk", of kijk bij Voordeligst waar het goedkoper kan.`,[['Laat zien waar',()=>{show('best');history.replaceState(null,'','#best')}],'later'],true)}}
+   if(rest<0&&typeof tip==='function')tip('budget-'+d,`${naam?naam+', je':'Je'} lijst gaat ${eur(-rest)} over je budget. Tip: kies bij dure producten "huismerk", of kijk bij Bonussen waar het goedkoper kan.`,[['Laat zien waar',()=>{show('best');history.replaceState(null,'','#best')}],'later'],true)}}
  else if(open.length)h+=`<div class="wkt"><span>Je lijst kost ongeveer <b>${eur(t)}</b></span><button type="button" class="wkl" data-bud="1">+ budget instellen</button></div>`;
  if(sy>0&&(budOpen||!bud))h+=`<div class="wks"><span>Bespaard deze maand <b>${eur(sm)}</b></span><span>Dit jaar <b>${eur(sy)}</b></span></div>`;
  el.className=cls;el.innerHTML=h;if(bud&&!bud.sinds){bud.sinds=vandaag();ls.set('br-bud',bud)}if(!window._feestT)window._feestT=setTimeout(checkFeest,2500);
@@ -1660,7 +1696,7 @@ const eOpen=new Set();
 function recCards(L){return L.map((r,k)=>{const dicht=r.eigen&&!eOpen.has(r.id),ft=r.eigen?fotoVan(r):null,kop=r.eigen?`<button type="button" class="rkop" data-eopen="${esc(r.id)}" aria-expanded="${!dicht}">${ft?`<img class="rth" src="${ft}" alt="">`:''}<span><span class="rt">${esc(r.titel)}</span><span class="meta">${[r.tijd,(r.personen?r.personen+' pers.':''),(r.ingredienten||[]).length+' ingrediënten',typeof r.tot==='number'&&r.tot>0?'≈ '+eur(r.tot):''].filter(Boolean).map(esc).join(' · ')}</span></span><b>${dicht?'▾':'▴'}</b></button>`:'';
  if(dicht)return `<article class="rc dicht">${kop}</article>`;
  return `<article class="rc">${r.eigen?kop:`<h3>${esc(r.titel)}</h3><div class="meta">${esc(r.tijd||'')} · ${esc(String(r.personen||''))} pers.</div>`}
-  ${typeof r.tot==='number'?`<div class="rk2"><b>${eur(r.tot)}</b> aan boodschappen${r.pp?` · ${eur(r.pp)} per persoon`:''}${r.nb?` · ${r.nb} in de bonus`:''}<small>Berekend met de echte prijzen van deze week (hele verpakkingen)${r.mis?` · ${r.mis} zonder prijs`:''}</small></div>`:''}
+  ${typeof r.tot==='number'?`<div class="rk2"><b>${eur(r.tot)}</b> aan boodschappen${r.pp?` · ${eur(r.pp)} per persoon`:''}${r.nb?` · ${r.nb} van ${(r.ingredienten||[]).length} ingrediënten in de bonus`:''}${(()=>{const n=(r.ingredienten||[]).filter(g=>opLijst(g)).length;return n?' · '+n+' al op je lijst':''})()}<small>Berekend met de echte prijzen van deze week (hele verpakkingen)${r.mis?` · ${r.mis} zonder prijs`:''}</small></div>`:''}
   <div class="rqb"><button type="button" data-all="${k}|goedkoop" aria-pressed="${(r.voorkeur||'goedkoop')==='goedkoop'}">Alles zo goedkoop mogelijk</button><button type="button" data-all="${k}|huismerk" aria-pressed="${(r.voorkeur||'goedkoop')==='huismerk'}">Alles huismerk</button><button type="button" data-all="${k}|a-merk" aria-pressed="${(r.voorkeur||'goedkoop')==='a-merk'}">Liever A-merk</button></div>
   <ul class="ing">${(r.ingredienten||[]).map((g,j)=>{const op=ingOpen===k+'|'+j;return `<li class="ig${op?' op':''}" data-ing="${k}|${j}"><span class="in">${esc(g.naam)}${g.st==='nieuw'?' <span class="ist nw">✓ toegevoegd</span>':(opLijst(g)?' <span class="ist al">op je lijst</span>':'')}${g.pn?`<small>${esc(g.pn)}${g.m?' · '+esc(g.m):''}</small>`:''}</span>${g.p!=null&&g.c&&CH[g.c]?`<span class="ip">${g.src==='bonus'?'<span class="bt">bonus</span> ':''}${eur(g.p)} <i class="dot" style="background:${CH[g.c].c}"></i>${esc(CH[g.c].n)}</span>`:'<span class="ip" style="color:var(--soft)">geen prijs</span>'}<span class="ich">${op?'▴':'▾ kies'}</span></li>${op?`<li class="opts">${(()=>{const os=ingOpties(g.zoek||g.naam);return os.length?os.map((o,m)=>`<button type="button" class="opt${g.pn===o.pn&&g.c===o.c&&g.p===o.p&&g.src===o.src?' on':''}" data-opt="${k}|${j}|${m}"><span>${esc(o.pn)}<small>${o.src==='bonus'?'bonus · '+esc(o.d||''):'normale prijs'}${o.m?' · '+esc(o.m):''}</small></span><b>${eur(o.p)}</b><span class="os"><i class="dot" style="background:${CH[o.c].c}"></i>${esc(CH[o.c].n)}</span></button>`).join(''):'<p class="note">Geen andere opties gevonden.</p>'})()}</li>`:''}`}).join('')}</ul>
   ${(()=>{const n=(r.stappen||[]).length,key=bKey(r),o=bOpen.has(key);if(!n)return r.eigen?`<button type="button" class="bbtn" data-bschrijf="${k}"${bBusy===key?' disabled':''}>${bBusy===key?'Radar schrijft de bereiding…':'Laat Radar de bereiding schrijven'}</button>${bBusy===key?werkHTML('Radar schrijft de bereiding'):''}`:'';
@@ -1837,7 +1873,7 @@ const DROGW='shampoo toothpaste nicotine conditioner douche tandpasta tandenbors
 // drogisterij doet alleen mee bij duidelijke drogisterijwaar; bij twijfel niet
 function drogOk(n){const t=norm(n);if(DROGW.some(w=>wm(t,w)))return true;const k=catOf(n);return k==='Baby'||k==='Huishouden'}
 function prijsBij(r,c){if(CH[c]&&CH[c].drog&&!drogOk(r.i.n))return null;let bo=null;r.m.forEach(p=>p.o.forEach(o=>{if(o.c===c&&mkOk(o,r.i.mk)&&(!bo||beter({p:o.p,d:o.d},{p:bo.o.p,d:bo.o.d},r.i.n)))bo={p,o}}));
- if(bo)return{p:bo.o.p,src:'bonus',d:bo.o.d,k:bo.o.k,m:bo.o.m,pn:bo.p.n,reg:bo.p.reg};
+ if(bo)return{p:bo.o.p,src:'bonus',d:bo.o.d,k:bo.o.k,m:bo.o.m,pn:bo.p.n,reg:bo.p.reg,re:bo.p.re};
  if(r.i.a&&r.i.a.c===c)return{p:r.i.a.p,src:'normaal',pn:r.i.n};
  const a=asPrices(r.i.n,r.i.mk);if(a&&a[c])return{p:a[c].p,src:'normaal',pn:a[c].pn};return null}
 // goedkoopste huismerk-variant (normale prijs) bij de gekozen winkels
@@ -1856,7 +1892,7 @@ function est(r){const regs=r.m.map(p=>p.reg).filter(v=>v>0);if(regs.length){cons
 function pr(r,c){if(CH[c]&&CH[c].drog&&!drogOk(r.i.n))return null;const x=prijsBij(r,c);if(scope==='bonus')return x&&x.src==='bonus'?x:null;return x||est(r)}
 const prTxt=x=>!x?'—':(x.src==='schatting'?'≈ ':'')+eur(x.p);
 function srcTxt(x,c){if(!x)return scope==='bonus'?'Niet in de bonus bij deze winkel':'Geen prijs bekend';
- if(x.src==='bonus')return 'Bonus: '+esc(x.pn)+' · '+esc(x.d)+mkChip(x)+kTag({c,k:x.k});
+ if(x.src==='bonus')return arActie(x)+mkChip(x)+kTag({c,k:x.k});
  if(x.src==='normaal')return 'Normale prijs: '+esc(x.pn);
  return 'Geschat (geen prijs bij deze winkel): '+esc(x.pn)}
 
@@ -1893,7 +1929,7 @@ function beter(a,b,n){if(!b)return true;if(telbaar(n)){const pa=perStuk(a),pb=pe
 function cmpList(r,here){
  const zs=[...on].map(c=>({c,x:prijsBij(r,c)})).filter(z=>z.x).sort((a,b)=>beter(a.x,b.x,r.i.n)?-1:beter(b.x,a.x,r.i.n)?1:0);
  if(!zs.length)return `<div class="cmplist"><p class="note">Nog geen prijzen bij andere winkels gevonden.</p></div>`;
- return `<div class="cmplist">${zs.map((z,k)=>`<div class="cmr${k===0?' best':''}${z.c===here?' here':''}"><span class="n"><i class="dot" style="background:${CH[z.c].c}"></i>${esc(CH[z.c].n)}</span><span class="t">${z.x.src==='bonus'?'<span class="bt">bonus</span>':'normaal'}${k===0?' · goedkoopst':''}</span><b>${eur(z.x.p)}${stukTxt(z.x,r)?'<br>'+stukTxt(z.x,r):''}</b></div>`).join('')}</div>`}
+ return `<div class="cmplist">${zs.map((z,k)=>`<div class="cmr${k===0?' best':''}${z.c===here?' here':''}"><span class="n"><i class="dot" style="background:${CH[z.c].c}"></i>${esc(CH[z.c].n)}</span><span class="t">${z.x.src==='bonus'?'<span class="bt">bonus</span>':'normaal'}${k===0?' · goedkoopst':''}</span><b>${arVan(z.x,1)}${eur(z.x.p)}${stukTxt(z.x,r)?'<br>'+stukTxt(z.x,r):''}</b></div>`).join('')}</div>`}
 function cheapestRaw(r){let b=null;for(const c of on){const x=prijsBij(r,c);if(x&&(!b||beter(x,b.x,r.i.n)))b={c,x}}return b}
 function cheapest(r){const w=r.i&&r.i.w;if(w&&on.has(w)){const x=prijsBij(r,w);if(x)return{c:w,x,gekozen:true}}return cheapestRaw(r)}
 const kmVan=c=>auto()?(near[c]?near[c].d:null):(typeof dist[c]==='number'?dist[c]:null);
@@ -1934,11 +1970,11 @@ function renderBest(){
   const by={};route.forEach(z=>{const k=z.best?z.best.c:'-';(by[k]=by[k]||[]).push(z)});
   const order=tour(Object.keys(by).filter(k=>k!=='?'&&k!=='-')).cs.concat(['?','-'].filter(k=>by[k]));
   h+=`<h2 class="s">Jouw route langs de winkels</h2>${laden?`<p class="note">${laden.trim()}</p>`:''}${mapsLink(order.filter(k=>CH[k]))}`+order.map(k=>{const zs=by[k];
-   const head=k==='?'?'Prijs geschat':k==='-'?(scope==='bonus'?'Geen bonus deze week':'Geen prijs gevonden'):`<i class="dot" style="background:${CH[k].c}"></i>${CH[k].n}${auto()&&near[k]?` <small class="afst">${fmtKm(near[k].d)}</small>`:''}`;
+   const head=k==='?'?'Prijs geschat':k==='-'?(scope==='bonus'?'Nog niet in de bonus · Radar houdt het in de gaten 👀':'Geen prijs gevonden'):`<i class="dot" style="background:${CH[k].c}"></i>${CH[k].n}${auto()&&near[k]?` <small class="afst">${fmtKm(near[k].d)}</small>`:''}`;
    const sub=k==='?'||k==='-'?'':eur(zs.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0));
    return `<div class="shop"><h3>${head}<span>${sub}</span></h3>${zs.map(z=>{const x=z.best&&z.best.x,r=z.r,sv=x?bespQ(r,x,qOf(r.i)):0;
     let extra='';if(x&&x.src==='bonus'&&r.b){extra=huisGoedkoper(r)}else if(!x&&scope==='bonus'){const a=huisAlt(r.i);if(a)extra=`<span class="hm">Goedkoopste huismerk: ${eur(a.p)} bij ${esc(CH[a.c].n)} · ${esc(a.pn)}</span>`}
-    return `<div class="ln cl${r.i.done?' gd':''}" data-cmp="${r.i.id}">${bckB(r.i)}<span class="pr">${x?prTxt(x):'—'}</span><span class="d">${x?srcTxt(x,k):(scope==='bonus'?'Haal dit waar je toch al bent':'Geen prijs bekend')}</span><span class="sv">${sv>0.005?'−'+eur(sv):''}</span>${x?stukTxt(x,r)+dealTip(x,qOf(r.i)):''}${extra}<span class="cmpb">${cmpOpen===r.i.id?'▴ sluiten':'▾ vergelijk winkels'}</span></div>${cmpOpen===r.i.id?cmpList(r,k):''}`}).join('')}</div>`}).join('');
+    return `<div class="ln cl${r.i.done?' gd':''}" data-cmp="${r.i.id}">${bckB(r.i)}<span class="pr">${x?prTxt(x):'—'}</span><span class="d">${x?srcTxt(x,k):(scope==='bonus'?'Haal dit waar je toch al bent':'Geen prijs bekend')}</span><span class="sv">${sv>0.005?'−'+eur(sv):''}</span>${x?stukTxt(x,r)+dealTip(x,qOf(r.i)):''}${extra}${x&&x.src==='bonus'&&norm(x.pn)!==norm(r.i.n)?`<button type="button" class="kn" data-kn="${r.i.id}">Is dit niet wat je bedoelt?</button>`:''}<span class="cmpb">${cmpOpen===r.i.id?'▴ sluiten':'▾ vergelijk winkels'}</span></div>${cmpOpen===r.i.id?cmpList(r,k):''}`}).join('')}</div>`}).join('');
  } else {
   if(TOT.length){const sel=TOT.find(x=>x.c===oneSel)||TOT[0];
    h+=`<h2 class="s">${scope==='bonus'?'Bonus per winkel':'Totaalprijs per winkel'}</h2><p class="note">${scope==='bonus'?'Alleen producten die bij die winkel in de bonus zijn.':'Bonusprijs waar die er is, anders de normale prijs van een vergelijkbaar product. Heeft een winkel geen prijs, dan staat er een schatting (≈).'}${laden} Tik op een winkel om alle producten te zien.</p><div class="shop">${TOT.map(x=>`<button type="button" class="ln tot" data-st="${x.c}" aria-pressed="${x===sel}"><b><i class="dot" style="background:${CH[x.c].c}"></i> ${CH[x.c].n}</b><span class="pr">${eur(scope==='bonus'?x.s:x.t)}</span><span class="d">${scope==='bonus'?`besparing · ${x.b} van ${open.length} in de bonus`:`${x.n} van ${open.length} producten · ${x.b} in de bonus${x.e?' · '+x.e+' geschat':''}`}</span><span class="sv">${x===TOT[0]?(scope==='bonus'?'meeste bonus':'goedkoopst'):''}</span>${scope!=='bonus'&&x!==TOT[0]?`<span class="vx">${verschilTxt(x,TOT[0],open.length)}</span>`:''}</button>`).join('')}</div>`;
@@ -2040,10 +2076,10 @@ $('#ddel').addEventListener('click',()=>{if(!openCard)return;const id=openCard.i
 }
 
 // ---- tabs
-const tabs=['lijst','best','koken','kaarten'], titles={lijst:'Boodschappen',best:'Voordeligst',koken:'Lekker koken',kaarten:'Mijn kaarten'};
+const tabs=['lijst','best','koken','kaarten'], titles={lijst:'Boodschappen',best:'Bonussen',koken:'Lekker koken',kaarten:'Mijn kaarten'};
 function show(t){document.querySelectorAll('svg.bag').forEach(x=>x.toggleAttribute('hidden',x.dataset.ill!==t));tabs.forEach(x=>{$('#t-'+x).setAttribute('aria-selected',x===t);$('#v-'+x).hidden=x!==t});$('#title').textContent=titles[t];
  if(typeof watch==='function')setTimeout(()=>watch('tab',t),0);
- if(t==='best'){renderBest();$('#sub').textContent='Prijzen en bonussen voor jouw lijst'}else if(t==='koken'){$('#sub').textContent='Recepten met de bonussen van deze week';renderKoken()}else if(t==='kaarten')$('#sub').textContent=cards.length+(cards.length===1?' kaart':' kaarten')+' opgeslagen';else renderList();scrollTo(0,0)}
+ if(t==='best'){renderBest();$('#sub').textContent='Waar jouw lijst nu in de bonus is';arWinkVraag()}else if(t==='koken'){$('#sub').textContent='Recepten met de bonussen van deze week';renderKoken()}else if(t==='kaarten')$('#sub').textContent=cards.length+(cards.length===1?' kaart':' kaarten')+' opgeslagen';else renderList();arScroll(t);arChips(t)}
 tabs.forEach(t=>$('#t-'+t).addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t)}));
 $('#go').addEventListener('click',()=>{show('best');history.replaceState(null,'','#best')});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.includes(h))show(h)});
@@ -2093,12 +2129,68 @@ renderNm();
 $('#nmw').addEventListener('click',()=>{$('#nmf').hidden=false;$('#nmw').hidden=true;$('#nmi').value=naam||'';setTimeout(()=>{try{$('#nmi').focus();$('#nmi').select()}catch(e){}},50)});
 $('#nmc').addEventListener('click',()=>{$('#nmf').hidden=true;$('#nmw').hidden=false});
 $('#nmf').addEventListener('submit',e=>{e.preventDefault();setNaam($('#nmi').value);$('#nmf').hidden=true;$('#nmw').hidden=false;if(typeof beep==='function')try{beep('ok')}catch(err){}});
-function setNaam(n){naam=String(n||'').replace(/\s+/g,' ').trim().slice(0,30);naam=naam?naam[0].toUpperCase()+naam.slice(1):'';ls.set('br-naam',naam);ls.set('br-named',true);renderList();renderNm();g0.textContent=GREET();
- if(db&&uid)db.doc('data/users/'+uid+'/profiel').set({naam}).catch(()=>{})}
-function welDone(n){$('#wel').hidden=true;setNaam(n);setTimeout(startTour,600)}
+function setNaam(n){naam=String(n||'').replace(/\s+/g,' ').trim().slice(0,30);naam=naam?naam[0].toUpperCase()+naam.slice(1):'';ls.set('br-naam',naam);ls.set('br-named',true);renderList();renderNm();g0.textContent=GREET()}
+function welDone(n){$('#wel').hidden=true;setNaam(n)}
 $('#welf').addEventListener('submit',e=>{e.preventDefault();welDone($('#weln').value)});
 $('#wels').addEventListener('click',()=>welDone(''));
-if(!ls.get('br-named',false)){$('#wel').hidden=false;setTimeout(()=>{try{$('#weln').focus()}catch(e){}},300)}
+
+// ---- verbeteringen dec 2026: welkomstkaart, naam later, bonusbalk, actualiteit, prijsweergave
+function arToast(t,ms){const el=$('#toast');el.className='toast';el.hidden=false;el.textContent=t;clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true},ms||4000)}
+function arWelkWeg(){ls.set('br-welk',true);$('#wkaart').hidden=true}
+if(!ls.get('br-named',false)&&!ls.get('br-welk',false))$('#wkaart').hidden=false;
+$('#wkweg').addEventListener('click',arWelkWeg);
+$('#wkrond').addEventListener('click',()=>{arWelkWeg();startTour()});
+$('#wkvw').addEventListener('click',()=>{try{openVw()}catch(e){}});
+function arNaamVraag(){if(ls.get('br-named',false)||ls.get('br-naamvraag',false)||!$('#tour').hidden)return;ls.set('br-naamvraag',true);
+ Q.unshift({text:'Je lijst groeit! Zal ik je voortaan bij je naam noemen? Mag ook niet, hoor.',opts:[['Ja, leuk',()=>{$('#wel').hidden=false;setTimeout(()=>{try{$('#weln').focus()}catch(e){}},200)}],['Liever niet',()=>{ls.set('br-named',true)},'g']]});nextQ()}
+// luiermaat onthouden: "luiers" wordt "luiers maat 4" als je eerder maat 4 kocht
+function arLuier(n){const t=String(n||'');if(!/luier/i.test(t))return t;const m=t.match(/maat\s*(\d\+?)/i);if(m){ls.set('br-luiermaat',m[1]);return t}const k=ls.get('br-luiermaat','');return k?t.replace(/\s+$/,'')+' maat '+k:t}
+// bonus bij jouw lijst: badge op het tabblad en balk onderaan de lijst
+function arBonusTel(){let n=0,sv=0;const open=items.filter(i=>!i.done);open.forEach(i=>{const r={i,m:match(i.n)};let b=null;for(const c of on){const x=prijsBij(r,c);if(x&&x.src==='bonus'&&(!b||beter(x,b,i.n)))b=x}if(b){n++;sv+=bespQ(r,b,qOf(i))}});return{n,sv,tot:open.length}}
+function arGo(){const g=$('#go'),bg=$('#tbg');let z={n:0,sv:0,tot:0};try{z=arBonusTel()}catch(e){}
+ if(bg){bg.hidden=!z.n;bg.textContent=z.n;$('#t-best').setAttribute('aria-label','Bonussen'+(z.n?', '+z.n+' van je lijst in de bonus':''))}
+ if(!g)return;if(!z.n){g.hidden=true;return}
+ g.innerHTML=`${z.n} van je ${z.tot} ${z.tot===1?'item is':'items zijn'} in de bonus →<small>${z.sv>0.05?'Bespaar ± '+eur(z.sv)+' · ':''}bekijk waar</small>`;g.hidden=false}
+// lege lijst: meteen laten zien wat de app doet
+function arLeeg(){if(items.length)return '<div class="empty">Alles is afgevinkt. Goed gedaan!</div>';
+ const ps=P.map(p=>({p,n:new Set(p.o.filter(o=>on.has(o.c)).map(o=>o.c)).size})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3);
+ return '<div class="empty" style="padding-bottom:12px">Voeg hierboven je eerste boodschap toe.</div>'+(ps.length?`<div class="qsw"><p>Of begin met iets dat nu in de bonus is:</p>${ps.map(x=>`<button type="button" data-qs="${esc(x.p.n)}">+ ${esc(x.p.n)}<small>bonus bij ${x.n} ${x.n===1?'winkel':'winkels'}</small></button>`).join('')}</div>`:'')}
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('[data-qs]');if(b)addText(b.dataset.qs)});
+$('#terugl').addEventListener('click',()=>{show('lijst');history.replaceState(null,'','#lijst')});
+// soepele tabwissel: per tabblad onthouden waar je was
+function arScroll(t){const S=window.__arS||(window.__arS={}),prev=window.__arT;if(prev&&prev!==t){S[prev]=scrollY;window.__arT=t;scrollTo(0,S[t]||0)}else{window.__arT=t;scrollTo(0,0)}}
+// Radar-suggesties passen bij het tabblad
+function arChips(t){const box=$('#rchips');if(!box)return;const want={lijst:'Laat de bonussen van vandaag zien',best:'Waar is mijn lijst het goedkoopst?',koken:'Laat de bonussen van vandaag zien',kaarten:'Waar is mijn lijst het goedkoopst?'}[t];
+ const b=[...box.querySelectorAll('button')].find(x=>x.textContent===want);if(b&&box.firstElementChild!==b)box.insertBefore(b,box.firstElementChild)}
+// eerste keer Bonussen: winkels kiezen
+function arWinkVraag(){if(ls.get('br-winkvraag',false))return;ls.set('br-winkvraag',true);
+ setTimeout(()=>{try{tip('winkels','Bij welke winkels kom je? Zet winkels waar je nooit komt uit, dan klopt de vergelijking beter.',[['Kies winkels',()=>{openInst();setTimeout(()=>{const w=$('#iwink');if(w&&w.getAttribute('aria-expanded')!=='true')w.click()},150)}],'later'],true)}catch(e){}},900)}
+// actie duidelijk: label, van-prijs doorgestreept, korting
+function arVan(x,kort){if(!x||x.src!=='bonus'||!x.re||!(x.reg>x.p+0.005)||x.reg>x.p*3)return'';const pc=Math.round((1-x.p/x.reg)*100);return `<s class="van">${eur(x.reg)}</s>`+(kort?' ':` <b class="pct">−${pc}%</b>`)}
+function arActie(x){const k=actKort(x.d),prijsAlleen=/^\s*€\s*\d+(?:[.,]\d+)?\s*$/.test(x.d||'');
+ return `<span class="actb">${esc(k||'bonus')}</span>${esc(x.pn)}${!prijsAlleen&&x.d&&x.d!==k?' · '+esc(x.d):''}${arVan(x)}`}
+// actualiteit: wanneer bijgewerkt, wanneer de volgende folders komen; verlopen acties weg
+const AR_MND={januari:0,februari:1,maart:2,april:3,mei:4,juni:5,juli:6,augustus:7,september:8,oktober:9,november:10,december:11};
+function arDatum(t){const m=String(t||'').toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})(?:,?\s*(\d{1,2})[:.](\d{2}))?/);if(!m||AR_MND[m[2]]==null)return null;return new Date(+m[3],AR_MND[m[2]],+m[1],+(m[4]||0),+(m[5]||0))}
+const AR_WNM={ah:/albert heijn|\bah\b/,jumbo:/jumbo/,lidl:/lidl/,aldi:/aldi/,plus:/\bplus\b/,dirk:/\bdirk\b/,coop:/\bcoop\b/,vomar:/vomar/,hoog:/hoogvliet/,deka:/dekamarkt/,poiesz:/poiesz/,spar:/\bspar\b/,kruidvat:/kruidvat/,etos:/\betos\b/,da:/\bda\b/,trekpleister:/trekpleister/};
+function arTot(v,bij){const T={};if(v.tot&&typeof v.tot==='object'){for(const c in v.tot){const d=new Date(String(v.tot[c])+'T23:59:59');if(!isNaN(d))T[c]=d}return T}
+ String(v.geldig||'').split(';').forEach(seg=>{const s=seg.toLowerCase(),i=s.indexOf('t/m');if(i<0)return;const m=s.slice(i).match(/t\/m\s+(?:[a-z]+\s+){0,3}?(\d{1,2})\s+([a-z]+)/);if(!m||AR_MND[m[2]]==null)return;
+  const y=(bij||new Date()).getFullYear();let d=new Date(y,AR_MND[m[2]],+m[1],23,59,59);if(bij&&d<bij-60*864e5)d=new Date(y+1,AR_MND[m[2]],+m[1],23,59,59);
+  const voor=s.slice(0,i);for(const c in AR_WNM)if(AR_WNM[c].test(voor)&&!T[c])T[c]=d});return T}
+function arVers(v){try{const bij=arDatum(v.bijgewerkt),nu=new Date(),T=arTot(v,bij);let weg=0;
+  P.forEach(p=>{const n0=p.o.length;p.o=p.o.filter(o=>!(T[o.c]&&T[o.c]<nu));weg+=n0-p.o.length});if(weg){P=P.filter(p=>p.o.length);mcache.clear()}
+  const f=$('#fris');if(!f)return;const dag=d=>{const a=new Date(nu.getFullYear(),nu.getMonth(),nu.getDate()),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),x=Math.round((a-b)/864e5);return x===0?'vandaag':x===1?'gisteren':d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})};
+  const tijd=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const volg=()=>{let best=null;[[1,'AH, Lidl, Kruidvat'],[3,'Jumbo, Dirk, PLUS']].forEach(([wd,w])=>{const d=new Date(nu);d.setDate(d.getDate()+((wd-d.getDay()+7)%7||7));if(!best||d<best.d)best={d,w}});return best};
+  const nx=volg(),nxt=nx.d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+  if(bij&&(nu-bij)/36e5>36){f.className='fris oud';f.innerHTML=`<i></i><span>Let op: deze bonussen zijn van ${esc(dag(bij))}. Er komt zo een update; check bij twijfel de folder.</span>`}
+  else{f.className='fris';f.innerHTML=`<i></i><span>${bij?'Bijgewerkt '+esc(dag(bij))+(bij.getHours()||bij.getMinutes()?' '+tijd(bij):''):'Echte bonussen van deze week'} · nieuwe folders ${esc(nxt)} (${nx.w})</span>`}
+  f.hidden=false}catch(e){}}
+// koppeling klopt niet: dit product niet meer aan dit item koppelen
+$('#bestv').addEventListener('click',e=>{const k=e.target.closest('[data-kn]');if(!k)return;e.stopPropagation();const i=items.find(x=>x.id===k.dataset.kn);if(!i)return;
+ const ln=k.closest('.ln'),pn=ln&&ln.querySelector('.d .actb')?ln.querySelector('.d').textContent:'';setKeuze(i.n,'-');renderBest();renderList();
+ arToast('Oké, ik koppel "'+i.n+'" niet meer aan die aanbieding. Typ het iets preciezer (bijv. met merk of maat), dan zoek ik opnieuw.',6000)},true);
+
 
 
 // ---- rondleiding: Radar neemt je mee door de app (alleen verder met "Begrepen")
@@ -2106,7 +2198,7 @@ const TOUR=[
  {t:'Je boodschappenlijst',x:'Typ hier wat je nodig hebt, of zeg het met de microfoon van je toetsenbord. Een hele zin mag ook, zoals "melk, brood en eieren".',el:'#addi',tab:'lijst'},
  {t:'Afvinken en delen',x:'Tik op het rondje als je iets gekocht hebt. Een geel labeltje betekent bonus. Gekleurde letters laten zien bij welke winkels de bonus is, grijze letters waar het ook te koop is. Met "Deel je lijst" stuur je hem naar een ander.',el:'#groups',tab:'lijst'},
  {t:'Vooruit plannen',x:'Elke dag heeft zijn eigen lijstje. Tik op een dag, of veeg over je lijst naar links of rechts. Schrijf op wat je eet, bijvoorbeeld stamppot, en welke boodschappen je dan nodig hebt. Op die dag zet je ze met één tik op je lijst. Veeg je terug, dan zie je wat je eerder kocht.',el:'#planv',tab:'lijst'},
- {t:'Waar is het voordeligst?',x:'Hier zie je wat je lijst kost, hoeveel je bespaart en bij welke winkel je wat het beste kunt halen. Tik op een product om alle winkels te vergelijken.',el:'#t-best',tab:'lijst'},
+ {t:'Bonussen voor jouw lijst',x:'Hier zie je welke producten van je lijst in de bonus zijn, wat je lijst kost, hoeveel je bespaart en bij welke winkel je wat het beste kunt halen. Tik op een product om alle winkels te vergelijken.',el:'#t-best',tab:'lijst'},
  {t:'Lekker koken',x:'Ik bedenk lekkere recepten met de aanbiedingen van deze week of met wat op je lijst staat, met echte prijzen. Je eigen recepten bewaar je hier ook. Met één tik zet je wat ontbreekt op je lijst.',el:'#t-koken'},
  {t:'Je klantenkaarten',x:'Bewaar hier je klantenkaarten. Aan de kassa laat je de streepjescode scannen. Veeg een kaart naar links om hem te verwijderen.',el:'#t-kaarten'},
  {t:'Instellingen',x:'Onder het tandwiel pas je je naam en postcode aan, maak je samen één lijst met een code, zet je de donkere stand aan, geef je feedback en kun je je gegevens wissen. Achter de i lees je de voorwaarden.',el:'#gear'},
@@ -2135,7 +2227,7 @@ function endTour(){if(tSpot){tSpot.classList.remove('spot');if(tSpot.closest('na
  if(!bud)setTimeout(()=>{Q.push({text:(naam?naam+', w':'W')+'il je bijhouden hoeveel je uitgeeft? Stel een budget in: per week, per maand of voor een aantal dagen.',opts:[['Ja, budget instellen',()=>{show('lijst');budEdit=true;renderWk();setTimeout(()=>$('#wkc').scrollIntoView({block:'center'}),100)}],['Later',()=>{},'g']]});nextQ()},800)}
 $('#tok').addEventListener('click',()=>{tStep++;if(tStep>=TOUR.length)endTour();else tourShow()});
 $('#tcard').addEventListener('keydown',e=>{if(e.key==='Escape')e.preventDefault()});
-if(ls.get('br-named',false)&&!ls.get('br-tour',false))setTimeout(startTour,1500);
+
 
 
 // ---- gratis hulp in de buurt
@@ -2289,7 +2381,7 @@ $('#beep').addEventListener('click',()=>{beepOn=!beepOn;ls.set('br-beep',beepOn)
 const log=$('#rlog'), radar=$('#radar');
 let hist=[], busyR=false, sampleF=null, ttsF=null, speakOn=ls.get('br-speak',false), dict=null, dTarget='list';
 function bubble(who,text){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;if(who==='r'&&text!=='…'&&typeof beep==='function')beep(text);return d}
-const GREET=()=>(naam?'Hoi '+naam+'! Fijn dat je er bent.':'Hoi, ik ben Radar!')+' Ik help je met je boodschappen en de bonussen.\n\nWil je tegen me praten? Tik dan eerst op de microfoon van je toetsenbord en zeg wat je wilt. Typen mag natuurlijk ook.';
+const GREET=()=>(naam?'Hoi '+naam+'! Fijn dat je er bent.':'Hoi, ik ben Radar!')+' Ik zoek elke dag de bonussen en actieprijzen bij 16 winkels voor je op.\n\nWil je tegen me praten? Tik dan eerst op de microfoon van je toetsenbord en zeg wat je wilt. Typen mag natuurlijk ook.';
 const g0=bubble('r',GREET());
 $('#rchips').innerHTML=['Laat de bonussen van vandaag zien','Zet melk en eieren op mijn lijst','Waar is mijn lijst het goedkoopst?','Is koffie in de bonus?','Regelingen en hulp','Feedback geven','Rondleiding door de app'].map(t=>`<button type="button">${esc(t)}</button>`).join('');
 $('#rchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
@@ -2377,10 +2469,10 @@ const TOOLS=[
  {name:'zoek_assortiment',description:'Zoekt een product in het hele assortiment (normale prijzen, geen bonus) van alle supermarkten en geeft de goedkoopste winkels.',inputSchema:{type:'object',properties:{product:{type:'string'}},required:['product']},execute:async a=>{await loadAS();return searchAS(norm(String(a.product||''))).slice(0,6).map(({e})=>({product:e.n,inhoud:e.s,prijzen:e.o.filter(x=>on.has(x.c)).sort((a,b)=>a.p-b.p).slice(0,4).map(x=>({winkel:CH[x.c].n,prijs:x.p}))}))}},
  {name:'vergelijk',description:'Rekent uit hoeveel de lijst bespaart en welke winkel het voordeligst is.',execute:()=>T.vergelijk()}
 ];
-const SYS=()=>`Je bent Radar, een vrolijke, behulpzame robot in de app Actieradar. De app helpt mensen goedkoper boodschappen te doen: een boodschappenlijst, bonussen van supermarkten vergelijken (tab Voordeligst) en klantenkaarten bewaren (tab Kaarten), en lekker koken (tab Koken). Bij Koken staan twee knoppen bovenaan: 'Radar bedenkt' en 'Mijn recepten'; bij Mijn recepten kun je eigen recepten toevoegen (naam, personen, ingrediënten per regel, bereiding) of met 'Van screenshot of foto' een afbeelding van een recept laten lezen, bewerken en verwijderen; in de dagkaart op het tabblad Lijst zet '+ Recept uit mijn recepten' een eigen recept op die dag of de ingrediënten op je lijst. Bij Koken kun je kiezen 'Op basis van: Een gerecht dat ik kies' en zelf een gerecht typen (bijv. lasagne); Radar maakt dan een goedkoop recept met echte prijzen, en met één tik gaan de ingrediënten op je lijst of plan je het op een dag. Na het boodschappen doen tik je onder de lijst op 'Boodschappen afronden': de afgevinkte producten gaan van de lijst en je krijgt een bonnetje (bij meerdere winkels kies je één bonnetje of per winkel), dat je kunt printen, als PDF bewaren of delen; oude bonnetjes staan bij die dag in de dagkaart. Onder het tandwiel staat de schakelaar 'Uitgebreide stand' (standaard uit): die toont per product het winkelknopje (andere winkel kiezen, met afstand en meerprijs), het knopje 'merk · €' (merk en eigen prijs) en de bonustips. Budget: één regel met wat er nog over is (tik erop voor details), en een balk met uitgegeven, op je lijst (lichtgroen) en gepland (grijs gestreept, geschat met de prijzen van deze week); een weekbudget loopt van maandag t/m zondag, een maandbudget de hele maand; blijft er geld over, dan feliciteert Radar je met een pop-up. Vooruit plannen: in de tab Lijst staat een strook met de dagen; je kunt ook over de lijst naar links/rechts vegen of de pijltjes ‹ › gebruiken om per dag te wisselen (vooruit = planning voor die dag, terug = wat je toen kocht); tik op een dag om een notitie of gerecht en boodschappen voor die dag te plannen, en op die dag zet je ze met één tik op de lijst. Waar dingen staan: naam, postcode, donkere stand, tips, feedback en gegevens wissen staan onder het tandwiel rechtsboven; de voorwaarden achter de i. Winkels, postcode en afstand kies je onder het tandwiel bij 'Winkels en afstand kiezen'; bonustips staan ingeklapt onder de lijst; huismerk of A-merk kies je bij elk product met het knopje 'merk' . Samen één lijst (een code om met anderen één lijst te delen) staat ook onder het tandwiel. Een kopie van je lijst stuur je met de knop Deel je lijst; een klantenkaart verwijder je door hem naar links te vegen. Onder de lijst staat Eerder gekocht: per dag wat er is afgevinkt, met een knop om iets opnieuw op de lijst te zetten (aan of uit onder het tandwiel). Wees warm en nooit belerend. Begin nooit zelf over iemands geldsituatie en zeg niet dat iemand weinig geld heeft; volg de gebruiker als die er zelf over begint.${algZin()} ${naam?'De gebruiker heet '+naam+'; spreek hem of haar af en toe bij de naam aan.':''}
+const SYS=()=>`Je bent Radar, een vrolijke, behulpzame robot in de app Actieradar. De app helpt mensen goedkoper boodschappen te doen: een boodschappenlijst, bonussen van supermarkten vergelijken (tab Bonussen) en klantenkaarten bewaren (tab Kaarten), en lekker koken (tab Koken). Bij Koken staan twee knoppen bovenaan: 'Radar bedenkt' en 'Mijn recepten'; bij Mijn recepten kun je eigen recepten toevoegen (naam, personen, ingrediënten per regel, bereiding) of met 'Van screenshot of foto' een afbeelding van een recept laten lezen, bewerken en verwijderen; in de dagkaart op het tabblad Lijst zet '+ Recept uit mijn recepten' een eigen recept op die dag of de ingrediënten op je lijst. Bij Koken kun je kiezen 'Op basis van: Een gerecht dat ik kies' en zelf een gerecht typen (bijv. lasagne); Radar maakt dan een goedkoop recept met echte prijzen, en met één tik gaan de ingrediënten op je lijst of plan je het op een dag. Na het boodschappen doen tik je onder de lijst op 'Boodschappen afronden': de afgevinkte producten gaan van de lijst en je krijgt een bonnetje (bij meerdere winkels kies je één bonnetje of per winkel), dat je kunt printen, als PDF bewaren of delen; oude bonnetjes staan bij die dag in de dagkaart. Onder het tandwiel staat de schakelaar 'Uitgebreide stand' (standaard uit): die toont per product het winkelknopje (andere winkel kiezen, met afstand en meerprijs), het knopje 'merk · €' (merk en eigen prijs) en de bonustips. Budget: één regel met wat er nog over is (tik erop voor details), en een balk met uitgegeven, op je lijst (lichtgroen) en gepland (grijs gestreept, geschat met de prijzen van deze week); een weekbudget loopt van maandag t/m zondag, een maandbudget de hele maand; blijft er geld over, dan feliciteert Radar je met een pop-up. Vooruit plannen: in de tab Lijst staat een strook met de dagen; je kunt ook over de lijst naar links/rechts vegen of de pijltjes ‹ › gebruiken om per dag te wisselen (vooruit = planning voor die dag, terug = wat je toen kocht); tik op een dag om een notitie of gerecht en boodschappen voor die dag te plannen, en op die dag zet je ze met één tik op de lijst. Waar dingen staan: naam, postcode, donkere stand, tips, feedback en gegevens wissen staan onder het tandwiel rechtsboven; de voorwaarden achter de i. Winkels, postcode en afstand kies je onder het tandwiel bij 'Winkels en afstand kiezen'; bonustips staan ingeklapt onder de lijst; huismerk of A-merk kies je bij elk product met het knopje 'merk' . Samen één lijst (een code om met anderen één lijst te delen) staat ook onder het tandwiel. Een kopie van je lijst stuur je met de knop Deel je lijst; een klantenkaart verwijder je door hem naar links te vegen. Onder de lijst staat Eerder gekocht: per dag wat er is afgevinkt, met een knop om iets opnieuw op de lijst te zetten (aan of uit onder het tandwiel). Wees warm en nooit belerend. Begin nooit zelf over iemands geldsituatie en zeg niet dat iemand weinig geld heeft; volg de gebruiker als die er zelf over begint.${algZin()} ${naam?'De gebruiker heet '+naam+'; spreek hem of haar af en toe bij de naam aan.':''}
 Regels: antwoord in eenvoudig Nederlands (taalniveau B1), maximaal 3 korte zinnen, geen opmaak of lijstjes met sterretjes. Gebruik de tools om de lijst te lezen of aan te passen en om bonussen op te zoeken. Noem alleen prijzen die uit een tool komen, verzin nooit prijzen. Actieradar kent ruim 100.000 producten, maar niet alles wat de supermarkten verkopen; zeg dat eerlijk als je iets niet vindt. Actieradar doet niet aan sigaretten, tabak of alcohol: help daar nooit mee, noem ze niet en verwijs vriendelijk terug naar gewone boodschappen. Voor producten zonder bonus kun je zoek_assortiment gebruiken (normale prijzen). ${$('#src').textContent.startsWith('Echte')?'De bonussen zijn echt en dagelijks bijgewerkt.':'Let op: de bonussen zijn nu nog voorbeeldprijzen; zeg dat erbij als je prijzen noemt.'} Wil iemand praten, dan legt hij uit: tik op de microfoon van je toetsenbord en spreek in. Vragen buiten boodschappen en geld besparen beantwoord je kort en vriendelijk en breng je terug naar de app.
 ZORG: als de gebruiker je uitscheldt of boos is, blijf je rustig en vriendelijk; je bent niet beledigd, je preekt niet, en je vraagt kort of alles wel goed gaat. Als iemand laat merken dat hij of zij aan zelfmoord denkt, zichzelf pijn wil doen, zichzelf haat, er niet meer wil zijn of diep wanhopig is: praat dan niet over boodschappen. Reageer warm, menselijk en kort (2 tot 3 zinnen), in je eigen woorden. Zeg eerlijk dat je een robot bent en niet echt bij iemand kunt zijn, maar dat er echte mensen klaarstaan om te luisteren. Geef geen adviezen over methoden en preek niet. Zet dan als allerlaatste regel precies: ZORG: ja (en dan geen KNOPPEN-regel).
-BELANGRIJK: als je iets aanbiedt of een vraag stelt, zet dan als allerlaatste regel precies: KNOPPEN: optie 1 | optie 2 (maximaal 3 opties, elk maximaal 5 woorden, geschreven als wat de gebruiker zou zeggen, bijv. KNOPPEN: Ja, graag | Nee, dank je). Je mag ook deze vaste knoppen gebruiken om iemand naar een scherm te brengen: Bekijk Voordeligst | Naar mijn lijst | Naar mijn kaarten | Toon bonussen van vandaag.`;
+BELANGRIJK: als je iets aanbiedt of een vraag stelt, zet dan als allerlaatste regel precies: KNOPPEN: optie 1 | optie 2 (maximaal 3 opties, elk maximaal 5 woorden, geschreven als wat de gebruiker zou zeggen, bijv. KNOPPEN: Ja, graag | Nee, dank je). Je mag ook deze vaste knoppen gebruiken om iemand naar een scherm te brengen: Bekijk de bonussen | Naar mijn lijst | Naar mijn kaarten | Toon bonussen van vandaag.`;
 
 const GERECHTEN=[['Stamppot boerenkool',['aardappelen','boerenkool','rookworst','melk']],['Pasta bolognese',['spaghetti','rundergehakt','tomatenblokjes','ui']],['Nasi met kip',['rijst','kipfilet','nasi groente','ketjap']],['Erwtensoep',['spliterwten','rookworst','wortels','prei','aardappelen']],['Macaroni met ham',['macaroni','ham','geraspte kaas','paprika']],['Kip, rijst en broccoli',['kipfilet','rijst','broccoli']],['Pannenkoeken',['pannenkoekmix','eieren','melk','appels']],['Hutspot met gehakt',['aardappelen','wortels','uien','rundergehakt']],['Wraps met kip',['wraps','kipfilet','paprika','sla','tomaten']],['Soep met balletjes',['soepgroente','bouillon','rundergehakt','vermicelli']],['Zoete-aardappelschotel',['zoete aardappel','kipgehakt','spinazie','geraspte kaas']],['Spruitjes met aardappelen en worst',['spruiten','aardappelen','rookworst']]];
 function inBonus(n){return match(n).some(p=>p.o.some(o=>on.has(o.c)))}
@@ -2393,7 +2485,7 @@ function fallback(t){
  if(/\b(dank|bedankt|thanks|thnx|merci)\b/.test(l)&&l.length<40)return 'Graag gedaan! Ik ben er als je me nodig hebt.';
  if(/wie ben je|wat ben je|ben je een robot|ben je echt|ben je een mens/.test(l))return 'Ik ben Radar, de hulprobot van Actieradar. Ik ben een robot. Ik help je met je boodschappenlijst, de aanbiedingen van deze week en waar je het voordeligst uit bent.\nKNOPPEN: Wat is er in de bonus? | Hoe werkt de app?';
  if(RLAATST&&/^(ja|jawel|graag|ja graag|ja,? zet het op mijn lijst|doe maar|prima)\b/.test(l)){const n=RLAATST;RLAATST=null;T.voeg_toe({items:[n]});return `Gedaan! ${n} staat op je lijst.`}
- if(/goedkoopst|besparen|welke winkel|voordeligst/.test(l)){const v=T.vergelijk();return v.beste_winkels.length?`Als je elk product haalt waar het het goedkoopst is, bespaar je ${eur(v.besparing_goedkoopst_per_product)}. Voor je hele lijst is ${v.beste_winkels[0].winkel} het voordeligst. Kijk bij Voordeligst voor alle details.\nKNOPPEN: Bekijk Voordeligst`:'Ik vind nog geen aanbiedingen voor je lijst. Zet eerst wat boodschappen op je lijst, dan zoek ik het voor je uit.\nKNOPPEN: Naar mijn lijst'}
+ if(/goedkoopst|besparen|welke winkel|voordeligst/.test(l)){const v=T.vergelijk();return v.beste_winkels.length?`Als je elk product haalt waar het het goedkoopst is, bespaar je ${eur(v.besparing_goedkoopst_per_product)}. Voor je hele lijst is ${v.beste_winkels[0].winkel} het voordeligst. Kijk bij Bonussen voor alle details.\nKNOPPEN: Bekijk de bonussen`:'Ik vind nog geen aanbiedingen voor je lijst. Zet eerst wat boodschappen op je lijst, dan zoek ik het voor je uit.\nKNOPPEN: Naar mijn lijst'}
  {const m=l.match(/^zet (.+?) op (mijn|de) lijst$/);if(m){const g=GERECHTEN.find(x=>norm(x[0])===m[1].trim());if(g){T.voeg_toe({items:g[1]});return `Gedaan! Ik heb de boodschappen voor ${g[0].toLowerCase()} op je lijst gezet: ${g[1].join(', ')}. Heb je iets al in huis? Haal het dan even van je lijst.`}}}
  if(/(wat|welke).{0,25}(bonus|aanbieding|actie|korting)|bonussen van vandaag|aanbiedingen van (vandaag|deze week)|^(bonus|aanbiedingen)\??$/.test(l)){const L=topBonus(5);if(!L.length)return 'Ik heb op dit moment geen aanbiedingen voor je winkels. Kijk later nog eens.';return 'Een paar mooie aanbiedingen van deze week:\n'+L.map(x=>`• ${x.p.n}: ${x.o.d} bij ${CH[x.o.c].n}${x.o.k?' (met klantenkaart)':''}`).join('\n')+'\nKNOPPEN: Toon bonussen van vandaag | Wat zal ik eten?'}
  if(/(wat|waat) (zal|moet|kan|ga) ik (eten|koken|maken)|wat eten we|avondeten|idee voor (eten|het eten)|recept|inspiratie|wat kook ik/.test(l)){const sc=GERECHTEN.map(g=>({g,n:g[1].filter(inBonus).length,r:Math.random()})).sort((a,b)=>b.n-a.n||a.r-b.r).slice(0,2);
@@ -2405,7 +2497,7 @@ function fallback(t){
  if(/allergie|allergisch|glutenvrij|lactose|vegetarisch|vegan|dieet/.test(l))return 'Onder het tandwiel, bij Allergieën en dieet, kies je waar je rekening mee wilt houden. Ik zet dan een waarschuwing bij producten op je lijst. Lees altijd ook het etiket, want ik weet niet alles.';
  if(/budget|uitgeven|uitgaven|hoeveel geld/.test(l))return 'Een budget stel je in onder het tandwiel: zet de uitgebreide stand aan, dan zie je bovenaan je lijst hoeveel er nog over is.';
  if(/voorlezen|lees (mijn|de) lijst|hardop/.test(l))return 'Onder je lijst staat de knop "Lees mijn lijst voor". Dan lees ik alles hardop voor.\nKNOPPEN: Naar mijn lijst';
- if(/hoe werkt|help|uitleg|wat kan je|wat kun je/.test(l))return 'Zet je boodschappen op de lijst. Ik zoek dan uit welke producten in de aanbieding zijn en waar je het voordeligst uit bent. Je klantenkaarten bewaar je bij Kaarten, en je eigen recepten bij Koken.\nKNOPPEN: Naar mijn lijst | Bekijk Voordeligst | Wat is er in de bonus?';
+ if(/hoe werkt|help|uitleg|wat kan je|wat kun je/.test(l))return 'Zet je boodschappen op de lijst. Ik zoek dan uit welke producten in de aanbieding zijn en waar je het voordeligst uit bent. Je klantenkaarten bewaar je bij Kaarten, en je eigen recepten bij Koken.\nKNOPPEN: Naar mijn lijst | Bekijk de bonussen | Wat is er in de bonus?';
  const ns=/\b(zet|voeg|nodig|lijst|heb|wil|moet|kopen|halen)\b/.test(l)?parse(t):[];if(ns.length){T.voeg_toe({items:ns});return 'Gedaan! Ik heb op je lijst gezet: '+ns.join(', ')+'.'}
  {const r=T.zoek_bonus({product:t});if(l.split(' ').length<=4&&r.length){const a=r[0].aanbiedingen[0];RLAATST=r[0].product;return a?`${r[0].product} is deze week in de aanbieding bij ${a.winkel}: ${prijsZin(a)}${a.kaart_nodig?' (met klantenkaart)':''}. Zal ik het op je lijst zetten?\nKNOPPEN: Ja, zet het op mijn lijst | Nee, dank je`:`${r[0].product} is deze week niet in de aanbieding bij jouw winkels. Zal ik het toch op je lijst zetten?\nKNOPPEN: Ja, zet het op mijn lijst | Nee, dank je`}}
  return 'Dat snap ik nog niet helemaal. Ik ben een eenvoudige robot. Tik op een van deze knoppen, of vraag het op een andere manier.\nKNOPPEN: Wat is er in de bonus? | Wat zal ik eten? | Hoe werkt de app?';
@@ -2417,7 +2509,7 @@ async function ask(t){
  const nm=t.match(/^\s*(?:ik heet|noem me|mijn naam is)\s+(.{1,30}?)[.!]?\s*$/i);
  if(nm){setNaam(nm[1].trim());openR();bubble('u',t);bubble('r','Leuk, '+naam+'! Zo noem ik je voortaan.');return}
  if(/^\s*tips aan\s*$/i.test(t)){tipsOn=true;ls.set('br-tips',true);openR();bubble('u',t);bubble('r','Top, ik kijk weer met je mee en geef tips!');return}
- const NAV={'bekijk voordeligst':'best','naar mijn lijst':'lijst','naar mijn kaarten':'kaarten'};
+ const NAV={'bekijk voordeligst':'best','bekijk de bonussen':'best','naar mijn lijst':'lijst','naar mijn kaarten':'kaarten'};
  const nk=NAV[norm(t).replace(/[.!?]/g,'').trim()];
  if(nk){bubble('u',t);show(nk);history.replaceState(null,'','#'+nk);if(!matchMedia('(min-width:1000px)').matches)closeR();return}
  {const l=norm(t);if(/\b(bonussen|aanbiedingen)\b/.test(l)&&/(vandaag|alle|zien|laat|toon|overzicht|lijst|deze week)/.test(l)){bubble('u',t);bubble('r','Hier zijn de bonussen van vandaag! Tik op + om iets op je lijst te zetten.');openBon();return}}
@@ -2535,7 +2627,7 @@ $('#bonq').addEventListener('input',renderBon);
 $('#bonl').addEventListener('click',e=>{const b=e.target.closest('[data-ba]');if(!b||b.disabled)return;const p=P.find(x=>x.id===b.dataset.ba);if(!p)return;setKeuze(p.n,p.n);T.voeg_toe({items:[p.n]});renderBon()});
 function vraagBonus(){
  const d=new Date().toDateString();
- if(ls.get('br-bonusvraag','')===d||!$('#wel').hidden||!$('#bon').hidden)return;
+ if(ls.get('br-bonusvraag','')===d||!$('#wel').hidden||!$('#wkaart').hidden||!$('#bon').hidden)return;
  ls.set('br-bonusvraag',d);
  Q.unshift({text:hi('Wil je de bonussen van vandaag zien?'),opts:[['Ja, laat zien',()=>openBon()],['Nee, dank je',()=>{},'g']]});nextQ();
 }
@@ -2578,7 +2670,7 @@ function watch(ev,data){
  }
  if(ev==='tab'&&data==='lijst'&&!open.length)tip('leeg',hi('Begin met je boodschappen! Typ ze in, of tik op de microfoon van je toetsenbord en zeg ze gewoon.'),[],true);
  if(ev==='check'&&items.length&&items.every(i=>i.done))tip('klaar-alles',`Alles afgevinkt, goed gedaan${naam?' '+naam:''}! Fijne dag verder.`,[],true);
- if(ev==='nieuw'){const prev=ls.get('br-seenbonus','');if(prev&&prev!==data)tip('nieuw',hi('Er zijn nieuwe bonussen sinds je laatste bezoek! Kijk even bij Voordeligst wat er voor jouw lijst bij zit.'),['vergelijk','later'],true);ls.set('br-seenbonus',data)}
+ if(ev==='nieuw'){const prev=ls.get('br-seenbonus','');if(prev&&prev!==data)tip('nieuw',hi('Er zijn nieuwe bonussen sinds je laatste bezoek! Kijk even bij Bonussen wat er voor jouw lijst bij zit.'),['vergelijk','later'],true);ls.set('br-seenbonus',data)}
 }
 
 // ---- account-opslag
@@ -2612,12 +2704,9 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
     sampleF=f;document.documentElement.classList.add('ai');try{if(!$('#v-koken').hidden)renderKoken()}catch(e){}}
   }catch(e){}
   try{if(!document.documentElement.classList.contains('ai')){kView='eigen';renderKview();if(!$('#v-koken').hidden)renderKoken()}}catch(e){}
-  try{const [r,ra]=await Promise.all([fetch('bonus.json',{cache:'no-cache'}),fetch('bonus-auto.json',{cache:'no-cache'}).catch(()=>null)]);if(r.ok){const v=await r.json();
-   // bonus-auto.json: elke dag zonder AI opgehaald; die winkels gaan voor op dezelfde winkels in bonus.json
-   let au=null;try{if(ra&&ra.ok)au=await ra.json()}catch(_){}
-   if(au&&Array.isArray(au.producten)&&au.producten.length&&v&&Array.isArray(v.producten)){const auw=au.winkels||{};v.producten=v.producten.map(x=>[x[0],x[1],x[2],x[3],(x[4]||[]).filter(o=>!auw[o[0]])]).filter(x=>x[4].length).concat(au.producten)}
+  try{const r=await fetch('bonus.json',{cache:'no-cache'});if(r.ok){const v=await r.json();
    if(v&&Array.isArray(v.producten)&&v.producten.length){const np=conv(v.producten).filter(p=>!isNogo(p.n));if(np.length){P=np;mcache.clear();VOC=null;
-    $('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
+    arVers(v);$('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
     renderList();if(!$('#v-best').hidden)renderBest();if(!$('#bon').hidden)renderBon();vraagBonus();}}}}catch(e){}
   return}
  // Zelfde als de website: geen AI-functies (wel beheer via je Claude-account)
@@ -2629,7 +2718,7 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(d){try{const b=await d.doc('bonus/actueel').get();const v=b.exists&&b.data();
    if(v&&Array.isArray(v.producten)&&v.producten.length){const np=conv(v.producten).filter(p=>!isNogo(p.n));if(np.length){P=np;mcache.clear();VOC=null;
-    $('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
+    arVers(v);$('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
     renderList();if(!$('#v-best').hidden)renderBest();if(!$('#bon').hidden)renderBon();vraagBonus();watch('nieuw',String(v.bijgewerkt||''));}}}catch(e){}}
   if(!d||!u)return; const id=await u.id(); if(!id)return;
   const snap=await d.collection('data/users/'+id).get();
@@ -2644,7 +2733,7 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
   try{let nf=0;docs.forEach(x=>{if(x.id.startsWith('foto-')&&x.v&&typeof x.v.d==='string'&&x.v.d.startsWith('data:image/')&&!FOTO[x.id.slice(5)]){FOTO[x.id.slice(5)]=x.v.d;nf++}});if(nf){try{localStorage.setItem('br-efoto',JSON.stringify(FOTO))}catch(e){}if(kView==='eigen')renderKoken()}}catch(e){}
   const pf=docs.find(x=>x.id==='profiel');
   if(pf&&pf.v&&typeof pf.v.naam==='string'&&!ls.get('br-named',false)){naam=pf.v.naam.slice(0,30);ls.set('br-naam',naam);ls.set('br-named',true);$('#wel').hidden=true;g0.textContent=GREET()}
-  else if(naam&&!pf)db.doc('data/users/'+uid+'/profiel').set({naam}).catch(()=>{});
+  if(pf){try{const x=db.doc('data/users/'+uid+'/profiel');if(x&&typeof x.delete==='function')Promise.resolve(x.delete()).catch(()=>{})}catch(e){}}
   const remote=docs.map(x=>x.v).filter(x=>x&&x.chain&&x.num);
   for(const c of cards.filter(c=>c.local&&!remote.some(r=>r.id===c.id))){const cc={...c,local:false};try{await db.doc('data/users/'+uid+'/'+c.id).set(cc);remote.push(cc)}catch(e){remote.push(c)}}
   cards=remote.sort((a,b)=>String(a.added).localeCompare(String(b.added)));
