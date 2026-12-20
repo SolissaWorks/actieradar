@@ -60,9 +60,9 @@ const oud=fs.existsSync('app/bonus-auto.json')?JSON.parse(fs.readFileSync('app/b
 const status={};
 for(const[w,f]of Object.entries(WINKELS)){try{await f();status[w]=TEL[w]||0}catch(e){status[w]='fout: '+e.message;console.log(w,'FOUT',e.message)}}
 // winkel mislukt? dan de oude aanbiedingen van die winkel houden zolang ze nog geldig kunnen zijn (max 7 dagen)
-if(oud&&oud.producten){for(const[w,s]of Object.entries(status))if(!s&&oud.winkels?.[w]){const leeftijd=(NU-new Date(oud.tijd))/864e5;if(leeftijd<7)for(const p of oud.producten)if(p[4][0][0]===w)UIT.push(p)}}
+if(oud&&oud.producten){for(const[w,s]of Object.entries(status))if(!(typeof s==='number'&&s>0)&&oud.winkels?.[w]){const leeftijd=(NU-new Date(oud.tijd))/864e5;if(leeftijd<7)for(const p of oud.producten)if(p[4][0][0]===w)UIT.push(p)}}
 console.log('aantallen',JSON.stringify(status),'totaal',UIT.length);
 if(DEBUG)console.log(JSON.stringify(UIT.slice(0,6)),'\n',JSON.stringify(Object.fromEntries(Object.keys(WINKELS).map(w=>[w,UIT.filter(p=>p[4][0][0]===w).slice(0,3)]))));
 const fmt=new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-if(UIT.length>=20)fs.writeFileSync('app/bonus-auto.json',JSON.stringify({bijgewerkt:fmt.format(NU),tijd:NU.toISOString(),winkels:Object.fromEntries(Object.entries(status).filter(([,s])=>typeof s==='number'&&s>0)),bron:'Openbare aanbiedingenpagina\'s van de winkels',producten:UIT}));
+if(UIT.length>=20)fs.writeFileSync('app/bonus-auto.json',JSON.stringify({bijgewerkt:fmt.format(NU),tijd:NU.toISOString(),winkels:Object.fromEntries(Object.entries(status).map(([w,s])=>[w,typeof s==='number'&&s>0?s:(oud?.winkels?.[w]&&UIT.some(p=>p[4][0][0]===w)?'oud':0)]).filter(([,s])=>s)),bron:'Openbare aanbiedingenpagina\'s van de winkels',producten:UIT}));
 else console.log('Te weinig aanbiedingen gevonden, bestand niet overschreven');
