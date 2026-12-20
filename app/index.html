@@ -2612,7 +2612,10 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
     sampleF=f;document.documentElement.classList.add('ai');try{if(!$('#v-koken').hidden)renderKoken()}catch(e){}}
   }catch(e){}
   try{if(!document.documentElement.classList.contains('ai')){kView='eigen';renderKview();if(!$('#v-koken').hidden)renderKoken()}}catch(e){}
-  try{const r=await fetch('bonus.json',{cache:'no-cache'});if(r.ok){const v=await r.json();
+  try{const [r,ra]=await Promise.all([fetch('bonus.json',{cache:'no-cache'}),fetch('bonus-auto.json',{cache:'no-cache'}).catch(()=>null)]);if(r.ok){const v=await r.json();
+   // bonus-auto.json: elke dag zonder AI opgehaald; die winkels gaan voor op dezelfde winkels in bonus.json
+   let au=null;try{if(ra&&ra.ok)au=await ra.json()}catch(_){}
+   if(au&&Array.isArray(au.producten)&&au.producten.length&&v&&Array.isArray(v.producten)){const auw=au.winkels||{};v.producten=v.producten.map(x=>[x[0],x[1],x[2],x[3],(x[4]||[]).filter(o=>!auw[o[0]])]).filter(x=>x[4].length).concat(au.producten)}
    if(v&&Array.isArray(v.producten)&&v.producten.length){const np=conv(v.producten).filter(p=>!isNogo(p.n));if(np.length){P=np;mcache.clear();VOC=null;
     $('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
     renderList();if(!$('#v-best').hidden)renderBest();if(!$('#bon').hidden)renderBon();vraagBonus();}}}}catch(e){}

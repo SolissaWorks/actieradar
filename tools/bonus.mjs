@@ -24,9 +24,9 @@ function actiePrijs(t,normaal){t=String(t||'').toLowerCase().replace(/\s+/g,' ')
  return null}
 const WOORD=s=>[...new Set(String(s).toLowerCase().replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^\d+$/.test(w)&&!['van','met','alle','per','gram','stuks','zak','zakken','pak','fles','flessen','schaal','bak','pot','nbsp','voor','het','een','des','the','and'].includes(w)))];
 const UIT=[],TEL={};
-function voeg(c,naam,inhoud,tekst,prijs,normaal,extra=''){naam=String(naam||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(!naam||NOGO.test(naam+' '+extra+' '+inhoud))return;
+function voeg(c,naam,inhoud,tekst,prijs,normaal,extra=''){naam=String(naam||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(!naam||NOGO.test(naam+' '+(extra||'')+' '+(inhoud||'')))return;
  if(typeof prijs!=='number'||!(prijs>0)||prijs>500)return;
- UIT.push([naam.slice(0,80),String(inhoud||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,60),WOORD(naam+' '+extra).join(' '),typeof normaal==='number'&&normaal>prijs?+normaal.toFixed(2):null,[[c,String(tekst).slice(0,40),+prijs.toFixed(2),0]]]);TEL[c]=(TEL[c]||0)+1}
+ UIT.push([naam.slice(0,80),String(inhoud||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,60),WOORD(naam+' '+(extra||'')).join(' '),typeof normaal==='number'&&normaal>prijs?+normaal.toFixed(2):null,[[c,String(tekst).slice(0,40),+prijs.toFixed(2),0]]]);TEL[c]=(TEL[c]||0)+1}
 const geldig=(a,b)=>{const s=a?new Date(a):null,e=b?new Date(b):null;return(!s||s<=NU)&&(!e||e>=NU)};
 const WINKELS={
  async jumbo(){const d=nuxt(await haal('https://www.jumbo.com/aanbiedingen/nu'));const gez=new Set();
@@ -39,7 +39,7 @@ const WINKELS={
   const loop=o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(loop);return}
    if(o.offerId&&o.description&&'actionPrice' in o){if(gez.has(o.offerId))return;gez.add(o.offerId);if(!geldig(o.disclaimerStartDate,o.disclaimerEndDate+'T23:59:59'))return;
     const a=(o.articles||o.products||[])[0]||{},normaal=a.normalPrice||o.minPrice||null,p=o.actionPrice||a.offerPrice;
-    voeg('dirk',o.description,o.packagingDescription,o.bannerText&&!/goedkoop|knaller/i.test(o.bannerText)?o.bannerText:('€'+String(p.toFixed(2)).replace('.',',')),p,normaal,(a.productInformation||{}).webgroup||'');return}
+    voeg('dirk',o.description,o.packagingDescription,o.bannerText&&/gratis|korting|voor|halve|%/i.test(o.bannerText)?o.bannerText:('€'+String(p.toFixed(2)).replace('.',',')),p,normaal,(a.productInformation||{}).webgroup||'');return}
    for(const k in o)loop(o[k])};loop(d)},
  async deka(){const d=nuxt(await haal('https://www.dekamarkt.nl/aanbiedingen'));const gez=new Set();
   const loop=o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(loop);return}
@@ -47,7 +47,7 @@ const WINKELS={
     const pi=o.productInformation,tekst=o.productOffer.textPriceSign||'';let p=o.offerPrice>0&&o.offerPrice<o.normalPrice?o.offerPrice:actiePrijs(tekst,o.normalPrice);
     voeg('deka',pi.headerText,pi.packaging,tekst||('€'+String(p).replace('.',',')),p,o.normalPrice,pi.webgroup||'');return}
    for(const k in o)loop(o[k])};loop(d)},
- async da(){for(let pg=1;pg<=12;pg++){const n=next(await haal('https://www.da.nl/aanbiedingen'+(pg>1?'?page='+pg:'')));const P=n?.props?.pageProps?.products;if(!P?.items?.length)break;
+ async da(){for(let pg=1;pg<=25;pg++){const n=next(await haal('https://www.da.nl/aanbiedingen'+(pg>1?'?page='+pg:'')));const P=n?.props?.pageProps?.products;if(!P?.items?.length)break;
    for(const it of P.items){const pr=it.price_range?.minimum_price||{},normaal=pr.regular_price?.value,fin=pr.final_price?.value;let tekst='',p=null;
     if(it.label_qty&&it.label_percent){tekst=it.label_qty>1?`${it.label_qty}e ${it.label_percent}% korting`:`${it.label_percent}% korting`;p=normaal*(1-it.label_percent/100/(it.label_qty||1))}
     else if(it.label_qty&&it.label_price){tekst=`${it.label_qty} voor €${String(it.label_price).replace('.',',')}`;p=it.label_price/it.label_qty}
