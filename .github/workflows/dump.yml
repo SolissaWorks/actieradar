@@ -1,0 +1,13 @@
+name: Aanbiedingenpagina's bewaren (test)
+on: workflow_dispatch
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/dump.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dump
+          path: dump/
+          retention-days: 1
