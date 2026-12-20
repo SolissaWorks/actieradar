@@ -142,7 +142,7 @@ svg.goud{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08)}svg.di
 .kbon .ka{font-size:.86em;color:#2e8a57}.it{flex-wrap:wrap}.it>.meta{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 12px;padding-left:60px;margin-top:-8px}.meta .pst,.meta .dtip{display:inline;margin:0;font-size:12.5px;line-height:1.3}.pst{display:block;font-size:12.5px;font-weight:700;color:var(--skyd);margin-top:2px}.cmr .pst{display:inline;font-size:11.5px}
 .dtip{display:block;font-size:12.5px;font-weight:700;color:#d9622b;margin-top:2px}.dtip.ok{color:var(--save)}
 .ico{font-size:1.15em;margin-right:6px;flex:none}html.noico .ico{display:none}.it>.alw{flex-basis:100%;padding-left:60px;margin-top:-6px;font-size:12.5px;font-weight:800;color:#b5462a}html.dark .it>.alw{color:#ff9f7f}.algs{display:flex;flex-wrap:wrap;gap:6px;padding:6px 4px 10px}.algs .chip[aria-pressed=true]{background:#f2754a;color:#fff;border-color:#f2754a}#voorl{border-style:solid}
-html.site #samen,html.site:not(.ai) #ktab,html.site:not(.ai) [data-bschrijf],html.site:not(.ai) .kkr:has(#kbasis),html.site:not(.ai) .kkr:has(#kgerecht),html.site:not(.ai) #kgo,html.site #plint,html.site #fbf{display:none!important}
+html.site #samen,html.site:not(.ai) #ktab,html.site:not(.ai) [data-bschrijf],html.site:not(.ai) .kkr:has(#kbasis),html.site:not(.ai) .kkr:has(#kgerecht),html.site:not(.ai) #kgo,html.site #plint{display:none!important}
 html.slot #plopen,html.slot #iplus,html.slot #idon,html.slot #idonp,html.slot #plus{display:none!important}
 .advl{display:block;margin:14px auto 4px;border:1px dashed var(--line);background:none;border-radius:999px;padding:8px 16px;color:var(--soft);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 #planv.dicht{display:flex;flex-wrap:wrap;align-items:center;border:0;background:none;padding:0 2px;margin-top:8px}#planv.dicht>.plnu{flex-basis:100%}
@@ -740,8 +740,9 @@ aside.radar.open{transform:none}
 <div class="seg fbs" style="margin:0"><button type="button" data-fs="Ik mis iets" aria-pressed="true">Ik mis iets</button><button type="button" data-fs="Idee" aria-pressed="false">Idee</button><button type="button" data-fs="Niet mee eens" aria-pressed="false">Niet mee eens</button><button type="button" data-fs="Fout gevonden" aria-pressed="false">Fout</button></div>
 <label for="fbm">Je bericht</label><textarea id="fbm" maxlength="2000" rows="6" placeholder="Bijvoorbeeld: ik mis de bonussen van de Spar, of: de prijs van koffie klopte niet."></textarea>
 <label for="fbc">Wil je antwoord? Laat dan je e-mailadres achter (mag ook leeg)</label><input id="fbc" type="email" maxlength="120" autocomplete="email" placeholder="naam@voorbeeld.nl">
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="fbw">Laat dit veld leeg</label><input id="fbw" name="website" tabindex="-1" autocomplete="off"></div>
 <button class="btn" id="fbgo">Versturen</button><p class="note" id="fbs"></p>
-<p class="note">We bewaren je bericht alleen om de app te verbeteren. Je naam en e-mailadres worden alleen meegestuurd als je ze invult.</p>
+<p class="note">Op de website gaat je bericht via Zapier per e-mail naar de maker. We gebruiken het alleen om de app te verbeteren. Je e-mailadres wordt alleen meegestuurd als je het invult.</p>
 </form></div></div>
 <div class="bon" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwt"><div class="bonp"><div class="bonh"><div><h2 id="vwt">Info en voorwaarden</h2><p>Gebruiksvoorwaarden, privacy en vrijwaring van Actieradar</p></div><button type="button" class="bonx" id="vwx" aria-label="Sluiten">×</button></div>
 <div class="vwb">
@@ -766,7 +767,7 @@ aside.radar.open{transform:none}
 <h3 id="vw7">Artikel 7 · Gebruik van de app</h3>
 <p>7.1 Je gebruikt de app op een normale en rechtmatige manier. Het is niet toegestaan de app of de gegevens geautomatiseerd uit te lezen, te kopiëren of door te verkopen, de werking te verstoren of de app te gebruiken om anderen te misleiden of lastig te vallen. 7.2 Klantenkaarten: je slaat alleen klantenkaarten op die van jou zijn of die je met toestemming gebruikt. Of een supermarkt een getoonde streepjescode accepteert, bepaalt de supermarkt. 7.3 Gedeelde lijsten: iedereen met de code en toegang tot de app kan een gedeelde lijst inzien en aanpassen. Deel een code alleen met mensen die je vertrouwt. Je bent zelf verantwoordelijk voor wat jij op een gedeelde lijst zet. 7.4 Wij mogen de toegang tot de app beperken bij misbruik.</p>
 <h3 id="vw8">Artikel 8 · Persoonsgegevens en privacy</h3>
-<p>8.1 De app verwerkt alleen gegevens die je zelf invult of die nodig zijn voor de werking: je naam of bijnaam, je boodschappenlijst, je keuzes, je budget en uitgaven, nummers van klantenkaarten en je postcode. 8.2 Deze gegevens worden opgeslagen op je apparaat en, als je bent ingelogd, in de opslag die bij je account hoort, zodat je ze op andere apparaten terugziet. Je postcode wordt alleen op je apparaat bewaard en gebruikt om afstanden te berekenen. 8.3 Als je Radar een vraag stelt of recepten laat maken, wordt je vraag met de benodigde gegevens (zoals je lijst) verwerkt door de AI-dienst waarop de app draait. Vul daarom geen gevoelige gegevens in die niet nodig zijn. 8.4 Wij verkopen je gegevens niet en gebruiken ze niet voor reclame. 8.5 Op grond van de Algemene verordening gegevensbescherming (AVG) heb je onder meer recht op inzage, correctie en verwijdering van je gegevens. Je kunt gegevens zelf wissen in de app, of contact opnemen via <span class="blank">[e-mailadres]</span>. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+<p>8.1 De app verwerkt alleen gegevens die je zelf invult of die nodig zijn voor de werking: je naam of bijnaam, je boodschappenlijst, je keuzes, je budget en uitgaven, nummers van klantenkaarten en je postcode. 8.2 Deze gegevens worden opgeslagen op je apparaat en, als je bent ingelogd, in de opslag die bij je account hoort, zodat je ze op andere apparaten terugziet. Je postcode wordt alleen op je apparaat bewaard en gebruikt om afstanden te berekenen. 8.3 Als je Radar een vraag stelt of recepten laat maken, wordt je vraag met de benodigde gegevens (zoals je lijst) verwerkt door de AI-dienst waarop de app draait. Vul daarom geen gevoelige gegevens in die niet nodig zijn. Geef je op de website feedback, dan gaat je bericht (met je e-mailadres als je dat invult) via Zapier per e-mail naar de maker. 8.4 Wij verkopen je gegevens niet en gebruiken ze niet voor reclame. 8.5 Op grond van de Algemene verordening gegevensbescherming (AVG) heb je onder meer recht op inzage, correctie en verwijdering van je gegevens. Je kunt gegevens zelf wissen in de app, of contact opnemen via <span class="blank">[e-mailadres]</span>. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
 <h3 id="vw9">Artikel 9 · Links naar andere websites</h3>
 <p>De app bevat links naar websites van derden, zoals supermarkten, hulporganisaties en kaartdiensten. Wij hebben geen invloed op de inhoud of het privacybeleid van die websites en zijn daarvoor niet verantwoordelijk.</p>
 <h3 id="vw9b">Artikel 9a · Betaalde functies</h3>
@@ -2245,12 +2246,22 @@ function renderBuurt(){const el=$('#buurt');const p=pcVal().slice(0,4);
  ${plaats?`<p><b>Regelingen van je gemeente</b><br>Zoek wat ${esc(plaats)} biedt bij een laag inkomen, zoals een kortingspas of bijzondere bijstand.</p><a class="hb2" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Zoek regelingen in ${esc(plaats)}</a>`:''}
  <p class="note" style="margin-top:8px">Op basis van postcode ${esc(pcVal().slice(0,4))}. Afstand hemelsbreed tot het midden van de plaats; het precieze adres staat op de pagina van de voedselbank. Wijzig je postcode onder het tandwiel bij "Winkels en afstand".</p>`}
 let fbSoort='Ik mis iets';
+const FEEDBACK_URL='https://hooks.zapier.com/hooks/catch/29895777/k5FZ9VEdkPLueaHJ/';
 function openFb(){$('#fb').hidden=false;document.body.style.overflow='hidden';$('#fbs').textContent='';setTimeout(()=>{try{$('#fbm').focus()}catch(e){}},100)}
 function closeFb(){$('#fb').hidden=true;document.body.style.overflow=$('#vw').hidden?'':'hidden'}
 $('#fbopen').addEventListener('click',openFb);$('#fbx').addEventListener('click',closeFb);
 $('#fb').addEventListener('click',e=>{if(e.target.id==='fb')closeFb();const b=e.target.closest('[data-fs]');if(b){fbSoort=b.dataset.fs;document.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
 $('#fbf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#fbm').value.trim();if(m.length<3){$('#fbs').textContent='Schrijf eerst even wat je wilt zeggen.';return}
- if(!(db&&uid)){$('#fbs').textContent='Feedback versturen werkt alleen als je bent ingelogd in de Claude-app.';return}
+ const fbPag=tabs.find(x=>!$('#v-'+x).hidden)||'';
+ if(!(db&&uid)){
+  if(($('#fbw').value||'').trim()){$('#fbs').textContent='Bedankt!';return}
+  const lt=+ls.get('br-fblaatst',0);if(Date.now()-lt<60000){$('#fbs').textContent='Je hebt net al iets gestuurd. Probeer het over een minuutje nog eens.';return}
+  $('#fbgo').disabled=true;$('#fbs').textContent='Versturen…';
+  try{const f=new URLSearchParams({soort:fbSoort,bericht:m.slice(0,2000),contact:$('#fbc').value.trim().slice(0,120),datum:vandaag(),pagina:fbPag,versie:APPV,apparaat:(/Android|iPhone|iPad|Mac|Windows|Linux/.exec(navigator.userAgent)||['?'])[0],website:''});
+   await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',body:f});
+   ls.set('br-fblaatst',Date.now());$('#fbm').value='';$('#fbc').value='';$('#fbs').textContent='Bedankt! Je bericht is verstuurd naar de maker van Actieradar.';beep('ok');setTimeout(closeFb,1800)}
+  catch(err){$('#fbs').textContent='Versturen lukte niet. Controleer je internet en probeer het zo nog eens.'}
+  $('#fbgo').disabled=false;return}
  $('#fbgo').disabled=true;$('#fbs').textContent='Versturen…';
  const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  try{await db.doc('feedback/'+uid+'/berichten/'+id).set({soort:fbSoort,bericht:m.slice(0,2000),contact:$('#fbc').value.trim().slice(0,120),naam:naam||'',t:Date.now(),datum:vandaag(),pagina:tabs.find(x=>!$('#v-'+x).hidden)||''});
@@ -2689,7 +2700,6 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
 
 (async()=>{
  const siteModus=()=>{document.documentElement.classList.add('site');
-  try{const fb=$('#fbf');if(fb&&!$('#fbsite')){const p=document.createElement('p');p.className='note';p.id='fbsite';p.textContent='Feedback geven via de website komt binnenkort.';fb.after(p)}}catch(e){}
   try{if(!document.documentElement.classList.contains('ai')){kView='eigen';renderKview();if(!$('#v-koken').hidden)renderKoken()}}catch(e){}};
  if(!window.claude||!claude.use){siteModus();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
   try{const cr=await fetch('config.json',{cache:'no-cache'});const c=cr.ok?await cr.json():null;const U=c&&c.receptenUrl;
