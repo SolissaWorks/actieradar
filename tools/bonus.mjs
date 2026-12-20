@@ -47,7 +47,7 @@ const WINKELS={
     const pi=o.productInformation,tekst=o.productOffer.textPriceSign||'';let p=o.offerPrice>0&&o.offerPrice<o.normalPrice?o.offerPrice:actiePrijs(tekst,o.normalPrice);
     voeg('deka',pi.headerText,pi.packaging,tekst||('€'+String(p).replace('.',',')),p,o.normalPrice,pi.webgroup||'');return}
    for(const k in o)loop(o[k])};loop(d)},
- async da(){for(let pg=1;pg<=25;pg++){const n=next(await haal('https://www.da.nl/aanbiedingen'+(pg>1?'?page='+pg:'')));const P=n?.props?.pageProps?.products;if(!P?.items?.length)break;
+ async da(){for(let pg=1;pg<=25;pg++){let n=null;for(let poging=0;poging<2&&!n;poging++){try{if(pg>1||poging)await new Promise(r=>setTimeout(r,1500));n=next(await haal('https://www.da.nl/aanbiedingen'+(pg>1?'?page='+pg:'')))}catch(e){if(poging)console.log('da pagina',pg,e.message)}}if(!n){if(pg===1)throw new Error('eerste pagina niet bereikbaar');break}const P=n?.props?.pageProps?.products;if(!P?.items?.length)break;
    for(const it of P.items){const pr=it.price_range?.minimum_price||{},normaal=pr.regular_price?.value,fin=pr.final_price?.value;let tekst='',p=null;
     if(it.label_qty&&it.label_percent){tekst=it.label_qty>1?`${it.label_qty}e ${it.label_percent}% korting`:`${it.label_percent}% korting`;p=normaal*(1-it.label_percent/100/(it.label_qty||1))}
     else if(it.label_qty&&it.label_price){tekst=`${it.label_qty} voor €${String(it.label_price).replace('.',',')}`;p=it.label_price/it.label_qty}
