@@ -1257,7 +1257,7 @@ let tt=null;
 function addText(t){
  let ns=parse(t); if(!ns.length) return;setTimeout(()=>eerste('toevoegen'),600);const gedraaid=[];
  ns=ns.map(n=>{const o=omgedraaid(n);if(o){gedraaid.push([n,o]);return o}return n});ns=ns.map(arLuier);
- if(!ls.get('br-named',false)&&!ls.get('br-naamvraag',false)&&items.length>=2)setTimeout(arNaamVraag,1800);
+ if(!ls.get('br-named',false)&&!ls.get('br-naamvraag',false)&&items.length>=2)setTimeout(arNaamVraag,1800);if(!pcVal()&&!ls.get('br-pcvraag',false)&&items.length>=3)setTimeout(arPcVraag,4500);
  ns=ns.map(n=>{const z=qSplit(n);const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:z.n,done:false};if(z.q>1)it.q=z.q;items.unshift(it);return z.q>1?z.q+'× '+z.n:z.n});
  {const h=ls.get('br-hist',[]);ns.forEach(n=>{if(!h.some(x=>norm(x)===norm(n)))h.unshift(n)});ls.set('br-hist',h.slice(0,80));VOC=null}
  persist();renderList();watch('add',ns);
@@ -1414,7 +1414,7 @@ $('#groups').addEventListener('submit',e=>{const f=e.target.closest('[data-epf]'
 $('#lsrt').addEventListener('click',e=>{const b=e.target.closest('[data-srt]');if(!b)return;sortW=b.dataset.srt==='winkel';ls.set('br-sortw',sortW);renderList()});
 $('#groups').addEventListener('click',e=>{
  {if(e.target.closest('[data-afr]')){afrOpen=true;renderList();return}if(e.target.closest('[data-afrnee]')){afrOpen=false;renderList();return}
-  if(e.target.closest('[data-afrja]')){afrOpen=false;rondAf();return}{const m=e.target.closest('[data-afrm]');if(m){afrMode=m.dataset.afrm;ls.set('br-afrmode',afrMode);renderList();return}}}
+  if(e.target.closest('[data-afrja]')){afrOpen=false;rondAf();setTimeout(arHulpTip,2500);return}{const m=e.target.closest('[data-afrm]');if(m){afrMode=m.dataset.afrm;ls.set('br-afrmode',afrMode);renderList();return}}}
  {const wp=e.target.closest('[data-wkp]');if(wp){openWk(wp.dataset.wkp);return}}
  {const eb=e.target.closest('[data-ep]');if(eb){epOpen=eb.dataset.ep;renderList();setTimeout(()=>{const x=document.querySelector('.epf input');if(x){x.focus();x.select()}},30);return}
   if(e.target.closest('.epf'))return;if(epOpen){epOpen=null;renderList();if(!e.target.closest('[data-row]'))return}}
@@ -2150,6 +2150,26 @@ $('#wkrond').addEventListener('click',()=>{arWelkWeg();startTour()});
 $('#wkvw').addEventListener('click',()=>{try{openVw()}catch(e){}});
 function arNaamVraag(){if(ls.get('br-named',false)||ls.get('br-naamvraag',false)||!$('#tour').hidden)return;ls.set('br-naamvraag',true);
  Q.unshift({text:'Je lijst groeit! Zal ik je voortaan bij je naam noemen? Mag ook niet, hoor.',opts:[['Ja, leuk',()=>{$('#wel').hidden=false;setTimeout(()=>{try{$('#weln').focus()}catch(e){}},200)}],['Liever niet',()=>{ls.set('br-named',true)},'g']]});nextQ()}
+// postcode later vragen via Radar (net als je naam), als er al een paar producten op je lijst staan
+function arPcVraag(){if(pcVal()||ls.get('br-pcvraag',false)||!$('#tour').hidden)return;ls.set('br-pcvraag',true);
+ Q.push({text:hi('Zal ik kijken welke winkels bij jou in de buurt zijn? Dan heb ik je postcode nodig. Die blijft op je telefoon.'),opts:[['Ja, postcode invullen',arPcOpen],['Liever niet',()=>{},'g']]});nextQ()}
+function arPcOpen(){let d=$('#pcdlg');
+ if(!d){d=document.createElement('div');d.id='pcdlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','pcdlgt');
+  d.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(20,18,30,.5);display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<form style="background:var(--card);color:var(--ink);border-radius:18px;padding:18px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25)"><h3 id="pcdlgt" style="margin:0 0 6px;font-size:20px">Je postcode</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Alleen de 4 cijfers is ook goed. Je postcode blijft op je telefoon en wordt alleen gebruikt om afstanden te berekenen.</p><input id="pcdlgi" autocomplete="postal-code" placeholder="bijv. 5628 KS" maxlength="10" aria-label="Je postcode" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:18px"><p id="pcdlgn" style="margin:6px 0 0;font-size:13px;color:var(--hot)"></p><div style="display:flex;gap:8px;margin-top:12px"><button type="submit" class="btn" style="flex:1;background:var(--btn);color:#fff">Opslaan</button><button type="button" class="btn tweede" id="pcdlgx">Later</button></div></form>';
+  document.body.appendChild(d);
+  d.querySelector('#pcdlgx').addEventListener('click',()=>{d.hidden=true});
+  d.addEventListener('click',e=>{if(e.target===d)d.hidden=true});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')d.hidden=true});
+  d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=$('#pcdlgi').value.trim().slice(0,10);
+   if(!/^\d{4}\s*[a-zA-Z]{0,2}$/.test(v)){$('#pcdlgn').textContent='Typ je postcode, bijvoorbeeld 5628 of 5628 KS.';return}
+   ls.set('br-pc',v);try{$('#pc').value=v}catch(_){}updateLoc();straalGewijzigd();renderChains();d.hidden=true;
+   const n=home?Object.keys(CH).filter(c=>near[c]&&near[c].d<=radius).length:0;
+   arToast(home?'Top! '+n+(n===1?' supermarktketen':' supermarktketens')+' binnen '+radius+' km. Aanpassen kan bij Winkels.':'Opgeslagen. Deze postcode ken ik nog niet; kijk even bij Winkels of hij klopt.',5000)})}
+ d.hidden=false;$('#pcdlgi').value='';$('#pcdlgn').textContent='';setTimeout(()=>{try{$('#pcdlgi').focus()}catch(_){}},100)}
+// na de eerste keer boodschappen afronden: één keer een tip van Radar over hulp en regelingen in de buurt
+function arHulpTip(){if(ls.get('br-hulptip',false))return;ls.set('br-hulptip',true);
+ Q.push({text:hi('Hé, wist je dat er ook regelingen en gratis hulp zijn bij jou in de buurt? Bijvoorbeeld voor boodschappen, je energierekening of de kosten voor je kinderen. Je vindt ze altijd onder "Krap bij kas?" onder je lijst.'),opts:[['Laat zien',()=>{try{openHulp()}catch(e){}}],['Nu niet',()=>{},'g']]});nextQ()}
 // luiermaat onthouden: "luiers" wordt "luiers maat 4" als je eerder maat 4 kocht
 function arLuier(n){const t=String(n||'');if(!/luier/i.test(t))return t;const m=t.match(/maat\s*(\d\+?)/i);if(m){ls.set('br-luiermaat',m[1]);return t}const k=ls.get('br-luiermaat','');return k?t.replace(/\s+$/,'')+' maat '+k:t}
 // bonus bij jouw lijst: badge op het tabblad en balk onderaan de lijst
