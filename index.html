@@ -49,6 +49,16 @@ h2,[style*="font-size: 40px"]{font-size:clamp(25px,6.4vw,40px)!important}
  [style*="letter-spacing: -0.8px"]{letter-spacing:-0.4px!important}
 }
 </style>
+<!-- APP DICHT: zet APP_DICHT op false om "Open de app" op de website weer aan te zetten -->
+<style>a.app-dicht{background:#7d7988!important;box-shadow:none!important;cursor:not-allowed}</style>
+<script>
+(function(){var APP_DICHT=true;if(!APP_DICHT)return;
+document.addEventListener('DOMContentLoaded',function(){
+document.querySelectorAll('a[href="app/"]').forEach(function(a){
+if(a.querySelector('img')){a.parentNode&&(a.style.display='none');return}
+a.removeAttribute('href');a.classList.add('app-dicht');a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.textContent='App tijdelijk gesloten';});
+});})();
+</script>
 </head>
 <body>
 <div style="font-family: 'Nunito Sans', system-ui, sans-serif; color: #34323f; background: #fbf8f3; min-height: 100vh">
