@@ -1212,7 +1212,7 @@ const ICO=[['pinda pindakaas pindaboter','🥜'],['ijsbergsla','🥬'],['bloemko
 const CICO={'Fruit & groenten':'🥗','Zuivel & eieren':'🥛','Vlees & vis':'🍖','Brood & ontbijt':'🍞','Drinken':'🥤','Koffie & thee':'☕','Voorraad':'🥫','Snoep & chips':'🍬','Diepvries':'🧊','Baby':'👶','Huishouden':'🧽'};
 function icoVan(n){const t=norm(n);for(const [w,e] of ICO)if(w.split(' ').some(x=>wm(t,x)))return e;return CICO[catOf(n)]||'🛒'}
 function icoHtml(n){return `<span class="ico" aria-hidden="true">${icoVan(n)}</span>`}
-document.documentElement.classList.toggle('noico',ls.get('br-ico',true)===false);
+document.documentElement.classList.toggle('noico',ls.get('br-ico',false)===false);
 function voorleesTekst(){const o=items.filter(i=>!i.done);if(!o.length)return 'Je lijst is leeg.';return 'Op je lijst '+(o.length===1?'staat één ding':'staan '+o.length+' dingen')+'. '+o.map(i=>{const q=qOf(i);return (q>1?q+' keer ':'')+i.n+(algVan(i.n).length?', let op, lees het etiket':'')}).join('. ')+'.'}
 let leesBezig=false;
 function leesVoor(){const b=$('#voorl');const klaar=()=>{leesBezig=false;if(b)b.textContent='🔊 Lees mijn lijst voor'};
@@ -2646,7 +2646,6 @@ function vraagBonus(){
  const d=new Date().toDateString();
  if(ls.get('br-bonusvraag','')===d||!$('#wel').hidden||!$('#wkaart').hidden||!$('#bon').hidden)return;
  ls.set('br-bonusvraag',d);
- Q.unshift({text:hi('Wil je de bonussen van vandaag zien?'),opts:[['Ja, laat zien',()=>openBon()],['Nee, dank je',()=>{},'g']]});nextQ();
 }
 
 // ---- Radar kijkt mee
@@ -2766,4 +2765,25 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
 </body>
 </html>
 
+<style id="rustig">
+/* Rustig lijstscherm (21-12-2026) */
+#v-lijst .go{position:static!important;transform:none!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none!important;width:100%;display:block;margin:0 0 12px;background:var(--tag)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:12px;padding:10px 14px;min-height:0;white-space:normal;text-align:left;font-weight:800;font-size:15px;z-index:auto}
+#v-lijst .go small{color:var(--ink);opacity:.8}
+#groups .grp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:12px}
+#groups .grp .gh{border-radius:0;background:none}
+#groups .grp .it{border-bottom:0;border-top:1px solid var(--line)}
+#groups .qb:not(.meer){border-color:transparent;background:none}
+#groups .qb.meer{background:var(--ink);border-color:var(--ink);color:var(--card)}
+#groups .dtip:not(.ok){color:light-dark(#5f5b6b,#c9c5d2);font-weight:600}
+.tbg{background:var(--ink)!important;color:var(--card)!important}
+.hulpl{color:light-dark(#c24a22,#ff9b78)!important}
+.wa{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.wa .wai path:first-child{fill:var(--ink)}
+#tip.dock .ta button:not(.g){background:var(--ink)!important;border-color:var(--ink)!important;color:var(--card)!important;box-shadow:none!important}
+#tip.dock{position:relative!important;inset:auto!important;width:auto!important;margin:0 0 12px;border-radius:16px!important;box-shadow:none!important;animation:none!important;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+</style>
+<script>(function(){var g=document.getElementById('go'),l=document.getElementById('lsrt'),t=document.getElementById('tip'),v=document.getElementById('v-lijst');if(g&&l&&l.parentNode)l.parentNode.insertBefore(g,l);
+if(!t||!l||!v)return;var thuis=t.parentNode,na=t.nextSibling;
+function plaats(){var dock=!v.hidden&&!t.hidden;if(dock){if(t.parentNode!==l.parentNode||t.nextSibling!==l)l.parentNode.insertBefore(t,l);t.classList.add('dock')}else{t.classList.remove('dock');if(t.parentNode!==thuis)thuis.insertBefore(t,na&&na.parentNode===thuis?na:null)}}
+var mo=new MutationObserver(plaats);mo.observe(t,{attributes:true,attributeFilter:['hidden']});mo.observe(v,{attributes:true,attributeFilter:['hidden']});plaats()})();</script>
 </body></html>
