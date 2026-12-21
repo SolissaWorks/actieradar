@@ -2170,6 +2170,23 @@ function arPcOpen(){let d=$('#pcdlg');
 // na de eerste keer boodschappen afronden: één keer een tip van Radar over hulp en regelingen in de buurt
 function arHulpTip(){if(ls.get('br-hulptip',false))return;ls.set('br-hulptip',true);
  Q.push({text:hi('Hé, wist je dat er ook regelingen en gratis hulp zijn bij jou in de buurt? Bijvoorbeeld voor boodschappen, je energierekening of de kosten voor je kinderen. Je vindt ze altijd onder "Krap bij kas?" onder je lijst.'),opts:[['Laat zien',()=>{try{openHulp()}catch(e){}}],['Nu niet',()=>{},'g']]});nextQ()}
+// ---- aanbiedingen via PrijsProfeet (zonder AI), aangevuld met of in plaats van de folderlijst
+const PP_VERMELD='Aanbiedingen via <a href="https://www.prijsprofeet.nl" target="_blank" rel="noopener">PrijsProfeet</a>';
+const PP_KETENS=new Set(['ah','jumbo','lidl','aldi','plus','dirk','vomar','hoog','deka','poiesz','spar','coop']);
+async function haalPP(){try{const r=await fetch('bonus-pp.json',{cache:'no-cache'});if(!r.ok)return null;const v=await r.json();return v&&Array.isArray(v.producten)&&v.producten.length?v:null}catch(e){return null}}
+function mengBonus(v,pp){
+ const heeft=x=>x&&Array.isArray(x.producten)&&x.producten.length;
+ if(!heeft(pp))return heeft(v)?v:null;
+ if(!heeft(v))return Object.assign({},pp,{viaPP:true});
+ let oud=false;try{const d=arDatum(v.bijgewerkt);oud=!d||(Date.now()-d.getTime())>2*864e5}catch(e){oud=false}
+ const kv=new Set(v.producten.flatMap(p=>(p[4]||[]).map(o=>o[0])));
+ const extra=pp.producten.map(p=>[p[0],p[1],p[2],p[3],(p[4]||[]).filter(o=>oud||!kv.has(o[0]))]).filter(p=>p[4].length);
+ const basis=oud?v.producten.map(p=>[p[0],p[1],p[2],p[3],(p[4]||[]).filter(o=>!PP_KETENS.has(o[0]))]).filter(p=>p[4].length):v.producten;
+ return Object.assign({},v,{producten:basis.concat(extra),viaPP:extra.length>0,bijgewerkt:oud?pp.bijgewerkt:v.bijgewerkt});
+}
+function ppVermeld(aan){let el=$('#ppv');if(!aan){if(el)el.remove();return}
+ if(!el){el=document.createElement('p');el.id='ppv';el.className='note small';el.style.cssText='margin:6px 2px 0;font-size:12px;color:var(--soft)';const d=$('#ldisc');if(d&&d.parentNode)d.parentNode.insertBefore(el,d.nextSibling);else return}
+ el.innerHTML=PP_VERMELD;}
 // luiermaat onthouden: "luiers" wordt "luiers maat 4" als je eerder maat 4 kocht
 function arLuier(n){const t=String(n||'');if(!/luier/i.test(t))return t;const m=t.match(/maat\s*(\d\+?)/i);if(m){ls.set('br-luiermaat',m[1]);return t}const k=ls.get('br-luiermaat','');return k?t.replace(/\s+$/,'')+' maat '+k:t}
 // bonus bij jouw lijst: badge op het tabblad en balk onderaan de lijst
@@ -2739,9 +2756,10 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
     sampleF=f;document.documentElement.classList.add('ai');try{if(!$('#v-koken').hidden)renderKoken()}catch(e){}}
   }catch(e){}
   try{if(!document.documentElement.classList.contains('ai')){kView='eigen';renderKview();if(!$('#v-koken').hidden)renderKoken()}}catch(e){}
-  try{const r=await fetch('bonus.json',{cache:'no-cache'});if(r.ok){const v=await r.json();
+  try{const [r,pp]=await Promise.all([fetch('bonus.json',{cache:'no-cache'}).catch(()=>null),haalPP()]);let v0=null;if(r&&r.ok){try{v0=await r.json()}catch(e){}}
+   const v=mengBonus(v0,pp);if(v){
    if(v&&Array.isArray(v.producten)&&v.producten.length){const np=conv(v.producten).filter(p=>!isNogo(p.n));if(np.length){P=np;mcache.clear();VOC=null;
-    arVers(v);$('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
+    arVers(v);$('#src').innerHTML=esc('Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.')+(v.viaPP?' '+PP_VERMELD:'');ppVermeld(v.viaPP);
     renderList();if(!$('#v-best').hidden)renderBest();if(!$('#bon').hidden)renderBon();vraagBonus();}}}}catch(e){}
   return}
  // Zelfde als de website: geen AI-functies (wel beheer via je Claude-account)
