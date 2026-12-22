@@ -612,12 +612,46 @@ html.dark .radd{background:#24402f;color:#d7f0e0}html.dark .ist.nw{background:#2
     <button class="btn">Kaart toevoegen</button>
   </form>
   <p class="note" id="store"></p>
-  <aside class="adv" aria-label="Advertentie"><span class="advl">Advertentie</span>
-   <a href="https://www.instagram.com/ingat.dulu/" target="_blank" rel="noopener noreferrer"><img class="advimg" src="ad-ingatdulu.jpg" alt="Gerechten van ingat.dulu: gele rijst, bami, sateh en groenten" width="720" height="637" loading="lazy" onerror="this.remove()"><b>ingat.dulu</b><span>Bekijk deze pagina op Instagram</span><span class="advg">Bekijken →</span></a></aside>
+  <aside class="adv advc" id="advc" aria-label="Advertenties" aria-roledescription="carrousel"><span class="advl">Advertentie</span>
+   <div class="advw"><div class="advt" id="advt">
+    <a class="advs" href="https://www.dushi-snackbox.nl/" target="_blank" rel="noopener noreferrer" draggable="false"><img class="advimg" src="ad-dushisnackbox.jpg" alt="Schaal met Curaçaose snacks van Dushi Snackbox: pastechi, kaasballen en kroketten" width="352" height="470" loading="lazy" draggable="false"><b>Dushi Snackbox</b><span>Curaçaose snacks en snackboxen, ophalen in Almere</span><span class="advg">Bekijk de website →</span></a>
+    <a class="advs" href="https://www.instagram.com/ingat.dulu/" target="_blank" rel="noopener noreferrer" draggable="false"><img class="advimg" src="ad-ingatdulu.jpg" alt="Gerechten van ingat.dulu: gele rijst, bami, sateh en groenten" width="720" height="637" loading="lazy" draggable="false"><b>ingat.dulu</b><span>Bekijk deze pagina op Instagram</span><span class="advg">Bekijken →</span></a>
+   </div></div>
+   <div class="advd" id="advd" aria-hidden="true"></div>
+  </aside>
 </section>
 <p id="ppv" hidden style="margin:8px 0 4px;text-align:center;font-size:11px;line-height:1.4;color:var(--soft)"></p>
 <style>#ppv a{color:inherit}</style>
 </main>
+<script>
+// advertenties: wisselen elke 5 s en schuiven van rechts naar links; vinger erop = pauze; vegen = volgende/vorige
+(function(){const box=document.getElementById('advc'),tr=document.getElementById('advt'),dots=document.getElementById('advd');if(!box||!tr)return;
+ const echt=[...tr.children];const n=echt.length;if(n<2)return;
+ const kl=echt[0].cloneNode(true);kl.setAttribute('aria-hidden','true');kl.tabIndex=-1;tr.appendChild(kl);
+ echt.forEach(()=>dots.appendChild(document.createElement('i')));
+ let i=0,t=null,neer=false,x0=0,y0=0,dx=0,sleep=false,gesleept=false;
+ const W=()=>tr.parentNode.clientWidth||1;
+ function zet(anim,extra){tr.classList.toggle('anim',!!anim);tr.style.transform='translateX('+(-i*W()+(extra||0))+'px)';[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===((i%n)+n)%n))}
+ function norm(){if(i>=n){i=0;zet(false)}else if(i<0){i=n-1;zet(false)}}
+ function naar(k){tr.getBoundingClientRect();i=k;zet(true)}
+ tr.addEventListener('transitionend',norm);
+ const zichtbaar=()=>!document.hidden&&box.offsetParent!==null;
+ function stop(){clearInterval(t);t=null}
+ function start(){stop();t=setInterval(()=>{if(!neer&&zichtbaar()){norm();naar(i+1)}},5000)}
+ tr.addEventListener('pointerdown',e=>{if(e.button>0)return;neer=true;sleep=false;gesleept=false;x0=e.clientX;y0=e.clientY;dx=0;stop();norm();zet(false);try{tr.setPointerCapture(e.pointerId)}catch(_){}});
+ tr.addEventListener('pointermove',e=>{if(!neer)return;const ddx=e.clientX-x0,ddy=e.clientY-y0;
+  if(!sleep){if(Math.abs(ddx)>8&&Math.abs(ddx)>Math.abs(ddy))sleep=true;else return}
+  gesleept=true;dx=ddx;if(i===0&&dx>0)i=n;else if(i===n&&dx<0)i=0;zet(false,dx)});
+ function los(){if(!neer)return;neer=false;
+  if(sleep&&Math.abs(dx)>W()*.18)naar(dx<0?i+1:i-1);else{zet(true);setTimeout(norm,750)}
+  sleep=false;dx=0;start()}
+ tr.addEventListener('pointerup',los);tr.addEventListener('pointercancel',los);
+ tr.addEventListener('click',e=>{if(gesleept){e.preventDefault();e.stopPropagation();gesleept=false}},true);
+ tr.addEventListener('contextmenu',e=>e.preventDefault());
+ addEventListener('resize',()=>{norm();zet(false)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
+ zet(false);start();
+})();
+</script>
 
 <style>
 .fnieuw.dicht svg{filter:grayscale(1);opacity:.55}.staken{list-style:none;padding:0;margin:10px 0 14px;text-align:left;font-size:15px}.staken li{padding:6px 2px;border-bottom:1px solid var(--line)}.staken{max-height:46vh;overflow-y:auto}.staken li span{display:inline-block;width:22px;font-weight:800;color:#f2754a}.staken li.ok{color:#8a8a8a;text-decoration:line-through}.staken li.ok span{color:#2fa36b}.sr{position:absolute;left:-9999px}
@@ -625,6 +659,14 @@ html.dark .radd{background:#24402f;color:#d7f0e0}html.dark .ist.nw{background:#2
 .adv{margin:22px 0 8px;border:1px dashed var(--line);border-radius:16px;padding:10px 14px 14px;background:var(--card)}
 .advl{display:block;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .adv a{display:flex;flex-direction:column;gap:2px;color:var(--ink);text-decoration:none}
+.advw{overflow:hidden;border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.advt{display:flex;will-change:transform}
+.advt.anim{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.advs{flex:0 0 100%;min-width:100%}
+.advc .advimg{aspect-ratio:9/8;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.advd{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.advd i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.advd i.on{background:var(--btn);transform:scale(1.25)}
 .advimg{width:100%;height:auto;border-radius:12px;margin-bottom:10px;display:block}.adv b{font-size:18px}.adv a span{font-size:15px;color:var(--soft)}.adv .advg{margin-top:8px;color:var(--ink);font-weight:700}
 nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:4}
 nav.bot button{border:0;background:transparent;min-height:56px;border-radius:12px;font-size:13px;font-weight:600;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:3px}
