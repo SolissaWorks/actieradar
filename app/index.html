@@ -543,7 +543,7 @@ button.ln.tot[aria-pressed=true]{background:var(--sky)}
 .wch[aria-pressed=true]{border-color:var(--ink)}
 .wch[aria-pressed=false]{color:var(--soft);text-decoration:line-through;opacity:.6}
 .wch small{font-size:12px;font-weight:600;color:var(--soft)}
-.seg2{display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px}.rtop{margin-top:4px!important}.wkzh{margin-top:26px!important;padding-top:16px;border-top:1px solid var(--line)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px}.rtop{margin-top:4px!important}.segtop{margin:4px 0 12px}.wkzh{margin-top:26px!important;padding-top:16px;border-top:1px solid var(--line)}
 .wtel{margin:0;padding:8px 16px;font-size:13px;font-weight:800;color:var(--save);border-bottom:1px solid var(--line)}.wtel.grijs{color:var(--soft)}
 .shop h3 .stap{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
 </style>
@@ -1059,7 +1059,7 @@ const eur=v=>'€'+v.toFixed(2).replace('.',',');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 // ---- foutmeldingen zichtbaar maken (voor het opsporen van problemen)
 const FOUTEN=[];
-const VERSIES=[['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
+const VERSIES=[['2.8','22 december 2026','Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan'],['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
 const APPV=VERSIES[0][0];
 setTimeout(()=>{try{const el=document.getElementById('appversie');if(el)el.textContent='Versie '+APPV+' · '+VERSIES[0][1]+' · '+VERSIES[0][2];
  const oud=localStorage.getItem('br-versie');localStorage.setItem('br-versie',APPV);
@@ -2056,8 +2056,8 @@ function renderBest(){
  const route=rows.map(r=>({r,best:goedkoopstIn(r,cs)})),tel={};
  route.forEach(z=>{if(z.best)tel[z.best.c]=(tel[z.best.c]||0)+1});
  let kz=`<div class="wkzk"><b>Jouw winkels</b><span>Tik om een winkel aan of uit te zetten</span></div><div class="wkz">${alle.map(c=>`<button type="button" class="wch" data-ws="${c}" aria-pressed="${!bestUit.has(c)}"><i class="dot" style="background:${CH[c].c}"></i>${esc(CH[c].n)}${auto()&&near[c]?`<small>${fmtKm(near[c].d)}</small>`:''}</button>`).join('')||'<p class="note">Geen winkels gevonden. Zet winkels aan onder het tandwiel bij "Winkels en afstand".</p>'}</div>`;
-kz=`<h2 class="s wkzh">Winkels en weergave</h2><div class="seg seg2"><button data-m="split" aria-pressed="${mode==='split'}">Goedkoopst per product</button><button data-m="one" aria-pressed="${mode==='one'}">Alles in één winkel</button></div>`+kz;let h='';
- if(!cs.length){$('#bestv').innerHTML='<div class="empty">Kies hieronder minstens één winkel.</div>'+kz;return}
+kz=`<h2 class="s wkzh">Winkels</h2>`+kz;const sg=`<div class="seg seg2 segtop"><button data-m="split" aria-pressed="${mode==='split'}">Goedkoopst per product</button><button data-m="one" aria-pressed="${mode==='one'}">Alles in één winkel</button></div>`;let h=sg;
+ if(!cs.length){$('#bestv').innerHTML=sg+'<div class="empty">Kies hieronder minstens één winkel.</div>'+kz;return}
  if(mode==='split'){
   const got=route.filter(z=>z.best),tot=got.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0),sv=got.reduce((a,z)=>a+bespQ(z.r,z.best.x,qOf(z.r.i)),0);
   const by={};got.forEach(z=>(by[z.best.c]=by[z.best.c]||[]).push(z));
@@ -2070,7 +2070,7 @@ kz=`<h2 class="s wkzh">Winkels en weergave</h2><div class="seg seg2"><button dat
  } else {
   const TOT=cs.filter(c=>!(CH[c]&&CH[c].drog)).map(c=>{let t=0,n=0,b=0,e=0,s=0;const lines=rows.map(r=>{const x=pr(r,c),q=qOf(r.i);if(x){t+=kost(x,q,r);n++;if(x.src==='bonus'){b++;s+=bespQ(r,x,q)}if(x.src==='schatting')e++}return{r,x}});return{c,t,n,b,e,s,lines}})
    .filter(x=>x.n).sort((a,b)=>b.n-a.n||a.t-b.t);
-  if(!TOT.length){$('#bestv').innerHTML=`<div class="empty">Nog geen prijzen gevonden bij je winkels.</div>`+kz;return}
+  if(!TOT.length){$('#bestv').innerHTML=sg+`<div class="empty">Nog geen prijzen gevonden bij je winkels.</div>`+kz;return}
   const sel=TOT.find(x=>x.c===oneSel)||TOT[0];
   h+=`<h2 class="s rtop">Je route</h2>${mapsLink([sel.c])}`;
   h+=`<div class="hero"><div class="big">${eur(sel.t)}</div>${sel.s>0.005?`<div class="hsv">Je bespaart ${eur(sel.s)} met bonussen</div>`:''}<p>alles bij ${esc(CH[sel.c].n)}${sel===TOT[0]?', de goedkoopste van je winkels':''}${sel.e?' · '+sel.e+' prijs geschat':''}${sel.n<N?' · '+(N-sel.n)+' zonder prijs':''}</p></div>`;
