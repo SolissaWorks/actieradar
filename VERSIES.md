@@ -1,0 +1,11 @@
+# Versies van Actieradar
+
+Elke versie hoort bij een commit in deze repository. Terug naar een oude versie: zet de bestanden in `app/` terug zoals ze in die commit stonden.
+In de app staat het versienummer onderaan de instellingen. In de Claude-versie heeft elke publicatie het label "Versie x.y".
+
+| Versie | Datum | Wat is er nieuw | Commit |
+| --- | --- | --- | --- |
+| 2.4 | 22 december 2026 | Slimmer zoeken: melk, koffie, kaas en meer vinden de juiste producten; versienummer en updatemelding | 2d665fc |
+| 2.3 | 22 december 2026 | Bonussen-pagina vernieuwd: zelf winkels kiezen, route, "x van de y hier het goedkoopst" | 7b1db9a |
+| 2.2 | 22 december 2026 | Bronvermelding onderaan; advertenties wisselen vanzelf (Dushi Snackbox en ingat.dulu) | f38b4da |
+| 2.1 | 22 december 2026 | Alle supermarktaanbiedingen via PrijsProfeet, ook in de Claude-versie | 05a4fee |
