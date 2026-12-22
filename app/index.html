@@ -756,6 +756,7 @@ aside.radar.open{transform:none}
 .bonp{background:var(--bg);width:min(720px,100%);height:min(92vh,900px);border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:pop .25s;overflow:hidden}
 @media(min-width:1000px){.bon{padding:16px 396px 16px 16px;align-items:center}.bonp{border-radius:22px;height:88vh}}
 .bonh{display:flex;align-items:center;gap:12px;padding:16px;background:var(--sky);color:var(--ink)}
+.inbw{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}.inbc{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}.inbc small{font-weight:600;color:var(--soft)}.inbs{margin:12px 0 0;font-size:14px;color:var(--soft)}.inbr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border-top:1px solid var(--line)}.inbr b{display:flex;align-items:center;gap:6px}.inbr .pr{font-weight:800}.inbr .d{grid-column:1/-1;font-size:13px;color:var(--soft)}.inbr em{font-style:normal;font-weight:800;color:var(--save)}#inbgo{width:100%;margin:16px 0 8px}
 .bonh h2{font-size:24px}.bonh p{margin:3px 0 0;font-size:13px;font-weight:600;opacity:.75}
 .bonx{margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:22px;flex:none}
 #bonq{margin:12px 16px 4px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:46px}
@@ -798,6 +799,8 @@ aside.radar.open{transform:none}
 <p class="note">De prijs is nog niet bekend. Betalen kan straks alleen via de officiële app-winkel (Google Play of de App Store), nooit via een link of bericht.</p>
 <button type="button" class="btn" id="plint">Houd me op de hoogte</button><p class="note" id="pls"></p></div>
 </div></div></div>
+<div class="bon" id="inb" hidden role="dialog" aria-modal="true" aria-labelledby="inbt"><div class="bonp"><div class="bonh"><div><h2 id="inbt">In de bonus</h2><p>Bij welke winkels de producten van je lijst nu in de bonus zijn</p></div><button type="button" class="bonx" id="inbx" aria-label="Sluiten">×</button></div>
+<div class="bonl"><div id="inbv"></div><button type="button" class="btn" id="inbgo">Route en goedkoopste winkel per product →</button></div></div></div>
 <div class="bon" id="fb" hidden role="dialog" aria-modal="true" aria-labelledby="fbt"><div class="bonp"><div class="bonh"><div><h2 id="fbt">Feedback geven</h2><p>Wat mis je, wat kan beter of waar ben je het niet mee eens? Je bericht gaat alleen naar de maker van Actieradar.</p></div><button type="button" class="bonx" id="fbx" aria-label="Sluiten">×</button></div>
 <form class="fbf" id="fbf">
 <div class="seg fbs" style="margin:0"><button type="button" data-fs="Ik mis iets" aria-pressed="true">Ik mis iets</button><button type="button" data-fs="Idee" aria-pressed="false">Idee</button><button type="button" data-fs="Niet mee eens" aria-pressed="false">Niet mee eens</button><button type="button" data-fs="Fout gevonden" aria-pressed="false">Fout</button></div>
@@ -1056,7 +1059,7 @@ const eur=v=>'€'+v.toFixed(2).replace('.',',');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 // ---- foutmeldingen zichtbaar maken (voor het opsporen van problemen)
 const FOUTEN=[];
-const VERSIES=[['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
+const VERSIES=[['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
 const APPV=VERSIES[0][0];
 setTimeout(()=>{try{const el=document.getElementById('appversie');if(el)el.textContent='Versie '+APPV+' · '+VERSIES[0][1]+' · '+VERSIES[0][2];
  const oud=localStorage.getItem('br-versie');localStorage.setItem('br-versie',APPV);
@@ -2173,7 +2176,23 @@ function show(t){document.querySelectorAll('svg.bag').forEach(x=>x.toggleAttribu
  if(typeof watch==='function')setTimeout(()=>watch('tab',t),0);
  if(t==='best'){renderBest();$('#sub').textContent='Waar jouw lijst nu in de bonus is';arWinkVraag()}else if(t==='koken'){$('#sub').textContent='Recepten met de bonussen van deze week';renderKoken()}else if(t==='kaarten')$('#sub').textContent=cards.length+(cards.length===1?' kaart':' kaarten')+' opgeslagen';else renderList();arScroll(t);arChips(t)}
 tabs.forEach(t=>$('#t-'+t).addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t)}));
-$('#go').addEventListener('click',()=>{show('best');history.replaceState(null,'','#best')});
+$('#go').addEventListener('click',openInb);
+function openInb(){renderInb();$('#inb').hidden=false;document.body.style.overflow='hidden'}
+function closeInb(){$('#inb').hidden=true;document.body.style.overflow=''}
+function renderInb(){const met=[],zonder=[],perW={};
+ items.filter(i=>!i.done).forEach(i=>{const r={i,m:match(i.n)};
+  const zs=[...on].map(c=>({c,x:prijsBij(r,c)})).filter(z=>z.x&&z.x.src==='bonus').sort((a,b)=>beter(a.x,b.x,i.n)?-1:beter(b.x,a.x,i.n)?1:0);
+  if(zs.length){met.push({r,zs});zs.forEach(z=>perW[z.c]=(perW[z.c]||0)+1)}else zonder.push(i)});
+ if(!met.length){$('#inbv').innerHTML='<div class="empty">Er staat nu niets van je lijst in de bonus.</div>';return}
+ const ws=Object.keys(perW).sort((a,b)=>perW[b]-perW[a]);
+ let h=`<p class="inbs">Bonus bij deze winkels:</p><div class="inbw">${ws.map(c=>`<span class="inbc"><i class="dot" style="background:${CH[c].c}"></i>${esc(CH[c].n)} <small>${perW[c]} ${perW[c]===1?'product':'producten'}</small></span>`).join('')}</div>`;
+ h+=met.map(({r,zs})=>`<div class="shop"><h3>${esc(r.i.n)}<span>${zs.length===1?'1 winkel':zs.length+' winkels'}</span></h3>${zs.map((z,k)=>`<div class="inbr"><b><i class="dot" style="background:${CH[z.c].c}"></i>${esc(CH[z.c].n)}</b><span class="pr">${eur(z.x.p)}</span><span class="d">${srcTxt(z.x,z.c)}${k===0&&zs.length>1?' · <em>goedkoopst</em>':''}</span></div>`).join('')}</div>`).join('');
+ if(zonder.length)h+=`<p class="note">Nu niet in de bonus: ${zonder.map(i=>esc(i.n)).join(', ')}</p>`;
+ $('#inbv').innerHTML=h}
+$('#inbx').addEventListener('click',closeInb);
+$('#inb').addEventListener('click',e=>{if(e.target.id==='inb')closeInb()});
+$('#inbgo').addEventListener('click',()=>{closeInb();show('best');history.replaceState(null,'','#best')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#inb').hidden)closeInb()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.includes(h))show(h)});
 
 
@@ -2276,7 +2295,7 @@ function arBonusTel(){let n=0,sv=0;const open=items.filter(i=>!i.done);open.forE
 function arGo(){const g=$('#go'),bg=$('#tbg');let z={n:0,sv:0,tot:0};try{z=arBonusTel()}catch(e){}
  if(bg){bg.hidden=!z.n;bg.textContent=z.n;$('#t-best').setAttribute('aria-label','Bonussen'+(z.n?', '+z.n+' van je lijst in de bonus':''))}
  if(!g)return;if(!z.n){g.hidden=true;return}
- g.innerHTML=`${z.n} van je ${z.tot} ${z.tot===1?'item is':'items zijn'} in de bonus →<small>${z.sv>0.05?'Bespaar ± '+eur(z.sv)+' · ':''}bekijk waar</small>`;g.hidden=false}
+ g.innerHTML=`${z.n} van je ${z.tot} ${z.tot===1?'item is':'items zijn'} in de bonus →<small>${z.sv>0.05?'Bespaar ± '+eur(z.sv)+' · ':''}bekijk in welke winkels</small>`;g.hidden=false}
 // lege lijst: meteen laten zien wat de app doet
 function arLeeg(){if(items.length)return '<div class="empty">Alles is afgevinkt. Goed gedaan!</div>';
  const ps=P.map(p=>({p,n:new Set(p.o.filter(o=>on.has(o.c)).map(o=>o.c)).size})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3);
