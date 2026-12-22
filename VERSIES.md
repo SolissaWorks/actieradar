@@ -5,6 +5,7 @@ In de app staat het versienummer onderaan de instellingen. In de Claude-versie h
 
 | Versie | Datum | Wat is er nieuw | Commit |
 | --- | --- | --- | --- |
+| 2.8 | 22 december 2026 | Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan, de winkels onderaan | 5730141 |
 | 2.7 | 22 december 2026 | De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is | 603dde9 |
 | 2.6 | 22 december 2026 | De route staat bovenaan op het tabblad Bonussen, de winkels onderaan | e7e7536 |
 | 2.5 | 22 december 2026 | Bonussen staan bovenaan op het tabblad Bonussen, de winkelkeuze eronder | 7737d71 |
