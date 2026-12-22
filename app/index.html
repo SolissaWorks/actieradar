@@ -2174,6 +2174,7 @@ function arHulpTip(){if(ls.get('br-hulptip',false))return;ls.set('br-hulptip',tr
 const PP_VERMELD='Aanbiedingen via <a href="https://www.prijsprofeet.nl" target="_blank" rel="noopener">PrijsProfeet</a>';
 const PP_KETENS=new Set(['ah','jumbo','lidl','aldi','plus','dirk','vomar','hoog','deka','poiesz','spar','coop']);
 async function haalPP(){try{const r=await fetch('bonus-pp.json',{cache:'no-cache'});if(!r.ok)return null;const v=await r.json();return v&&Array.isArray(v.producten)&&v.producten.length?v:null}catch(e){return null}}
+async function haalPPdb(d){try{const m=await d.doc('bonus/pp').get();const k=m.exists&&m.data();if(!k||!(k.delen>0))return null;const s=await Promise.all(Array.from({length:Math.min(k.delen,30)},(_,i)=>d.doc('bonus/pp-'+(i+1)).get().catch(()=>null)));const pr=[];for(const x of s){const y=x&&x.exists&&x.data();if(y&&Array.isArray(y.producten))pr.push(...y.producten)}return pr.length?{bijgewerkt:k.bijgewerkt,producten:pr}:null}catch(e){return null}}
 function mengBonus(v,pp){
  const heeft=x=>x&&Array.isArray(x.producten)&&x.producten.length;
  if(!heeft(pp))return heeft(v)?v:null;
@@ -2767,9 +2768,9 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
 
  try{
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
-  if(d){try{const b=await d.doc('bonus/actueel').get();const v=b.exists&&b.data();
+  if(d){try{const [b,pp]=await Promise.all([d.doc('bonus/actueel').get().catch(()=>null),haalPPdb(d)]);const v=mengBonus(b&&b.exists?b.data():null,pp);
    if(v&&Array.isArray(v.producten)&&v.producten.length){const np=conv(v.producten).filter(p=>!isNogo(p.n));if(np.length){P=np;mcache.clear();VOC=null;
-    arVers(v);$('#src').textContent='Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.';
+    arVers(v);$('#src').innerHTML=esc('Echte bonussen, bijgewerkt op '+(v.bijgewerkt||'onbekend')+'. Controleer de folder bij twijfel; acties kunnen per filiaal verschillen.')+(v.viaPP?' '+PP_VERMELD:'');ppVermeld(v.viaPP);
     renderList();if(!$('#v-best').hidden)renderBest();if(!$('#bon').hidden)renderBon();vraagBonus();watch('nieuw',String(v.bijgewerkt||''));}}}catch(e){}}
   if(!d||!u)return; const id=await u.id(); if(!id)return;
   const snap=await d.collection('data/users/'+id).get();
