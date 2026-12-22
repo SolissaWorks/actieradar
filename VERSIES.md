@@ -5,6 +5,7 @@ In de app staat het versienummer onderaan de instellingen. In de Claude-versie h
 
 | Versie | Datum | Wat is er nieuw | Commit |
 | --- | --- | --- | --- |
+| 2.5 | 22 december 2026 | Bonussen staan bovenaan op het tabblad Bonussen, de winkelkeuze eronder | 7737d71 |
 | 2.4 | 22 december 2026 | Slimmer zoeken: melk, koffie, kaas en meer vinden de juiste producten; versienummer en updatemelding | 2d665fc |
 | 2.3 | 22 december 2026 | Bonussen-pagina vernieuwd: zelf winkels kiezen, route, "x van de y hier het goedkoopst" | 7b1db9a |
 | 2.2 | 22 december 2026 | Bronvermelding onderaan; advertenties wisselen vanzelf (Dushi Snackbox en ingat.dulu) | f38b4da |
