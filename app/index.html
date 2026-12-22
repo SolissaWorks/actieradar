@@ -543,6 +543,7 @@ button.ln.tot[aria-pressed=true]{background:var(--sky)}
 .wch[aria-pressed=true]{border-color:var(--ink)}
 .wch[aria-pressed=false]{color:var(--soft);text-decoration:line-through;opacity:.6}
 .wch small{font-size:12px;font-weight:600;color:var(--soft)}
+.swr.shopw{margin-bottom:12px;border-radius:16px;background:#d93a2b}.shopw .shop{position:relative;z-index:1;margin-bottom:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .2s}.shopw .swx{right:16px;background:transparent}.veegh{margin:-4px 2px 10px;font-size:12.5px}
 .seg2{display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px}.rtop{margin-top:4px!important}.segtop{margin:4px 0 12px}.wkzh{margin-top:26px!important;padding-top:16px;border-top:1px solid var(--line)}
 .wtel{margin:0;padding:8px 16px;font-size:13px;font-weight:800;color:var(--save);border-bottom:1px solid var(--line)}.wtel.grijs{color:var(--soft)}
 .shop h3 .stap{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
@@ -1059,7 +1060,7 @@ const eur=v=>'€'+v.toFixed(2).replace('.',',');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 // ---- foutmeldingen zichtbaar maken (voor het opsporen van problemen)
 const FOUTEN=[];
-const VERSIES=[['2.8','22 december 2026','Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan'],['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
+const VERSIES=[['2.9','22 december 2026','Winkel uit je route overslaan: veeg naar links en tik op het kruisje. Radar geeft nu ook tips over je route'],['2.8','22 december 2026','Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan'],['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
 const APPV=VERSIES[0][0];
 setTimeout(()=>{try{const el=document.getElementById('appversie');if(el)el.textContent='Versie '+APPV+' · '+VERSIES[0][1]+' · '+VERSIES[0][2];
  const oud=localStorage.getItem('br-versie');localStorage.setItem('br-versie',APPV);
@@ -2062,10 +2063,11 @@ kz=`<h2 class="s wkzh">Winkels</h2>`+kz;const sg=`<div class="seg seg2 segtop"><
   const got=route.filter(z=>z.best),tot=got.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0),sv=got.reduce((a,z)=>a+bespQ(z.r,z.best.x,qOf(z.r.i)),0);
   const by={};got.forEach(z=>(by[z.best.c]=by[z.best.c]||[]).push(z));
   const order=tour(Object.keys(by)).cs,zonder=route.filter(z=>!z.best);
-  if(order.length)h+=`<h2 class="s rtop">Je route</h2>${mapsLink(order)}`;
+  {let een=null;if(got.length===N)cs.filter(c=>!(CH[c]&&CH[c].drog)).forEach(c=>{let t=0,ok=true;rows.forEach(r=>{const x=prijsBij(r,c);if(!x)ok=false;else t+=kost(x,qOf(r.i),r)});if(ok&&(!een||t<een.t))een={c,t}});laatsteRoute={order,by,N,tot,cs,een}}
+  if(order.length)h+=`<h2 class="s rtop">Je route</h2>${mapsLink(order)}${order.length>1?'<p class="note veegh">Winkel overslaan? Veeg hem naar links en tik op het kruisje.</p>':''}`;
   h+=`<div class="hero"><div class="big">${eur(tot)}</div>${sv>0.005?`<div class="hsv">Je bespaart ${eur(sv)} met bonussen</div>`:''}<p>voor ${got.length} van je ${N} producten, elk waar het het goedkoopst is · ${order.length} ${order.length===1?'winkel':'winkels'}</p></div>${laden}`;
   h+=order.map((k,j)=>{const zs=by[k],st=zs.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0);
-   return `<div class="shop"><h3><em class="stap">${j+1}</em><i class="dot" style="background:${CH[k].c}"></i>${esc(CH[k].n)}${auto()&&near[k]?` <small class="afst">${fmtKm(near[k].d)}</small>`:''}<span>${eur(st)}</span></h3><p class="wtel">${zs.length} van de ${N} producten ${zs.length===1?'is':'zijn'} hier het goedkoopst</p>${zs.map(z=>bestRegel(z.r,z.best.x,k)).join('')}</div>`}).join('');
+   return `<div class="swr shopw" data-sww="${k}"><button type="button" class="swx" data-wsx="${k}" aria-label="${esc(CH[k].n)} overslaan" tabindex="-1"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="shop"><h3><em class="stap">${j+1}</em><i class="dot" style="background:${CH[k].c}"></i>${esc(CH[k].n)}${auto()&&near[k]?` <small class="afst">${fmtKm(near[k].d)}</small>`:''}<span>${eur(st)}</span></h3><p class="wtel">${zs.length} van de ${N} producten ${zs.length===1?'is':'zijn'} hier het goedkoopst</p>${zs.map(z=>bestRegel(z.r,z.best.x,k)).join('')}</div></div>`}).join('');
   if(zonder.length)h+=`<div class="shop"><h3>Geen prijs bij je winkels<span></span></h3><p class="wtel grijs">${zonder.length} van de ${N} producten · haal ze waar je toch al bent</p>${zonder.map(z=>bestRegel(z.r,null,null)).join('')}</div>`;
  } else {
   const TOT=cs.filter(c=>!(CH[c]&&CH[c].drog)).map(c=>{let t=0,n=0,b=0,e=0,s=0;const lines=rows.map(r=>{const x=pr(r,c),q=qOf(r.i);if(x){t+=kost(x,q,r);n++;if(x.src==='bonus'){b++;s+=bespQ(r,x,q)}if(x.src==='schatting')e++}return{r,x}});return{c,t,n,b,e,s,lines}})
@@ -2080,6 +2082,28 @@ kz=`<h2 class="s wkzh">Winkels</h2>`+kz;const sg=`<div class="seg seg2 segtop"><
  $('#bestv').innerHTML=h+kz;
 }
 $('#bestv').addEventListener('click',e=>{if(e.target.closest('a'))return;const ws=e.target.closest('[data-ws]');if(ws){const c=ws.dataset.ws;bestUit.has(c)?bestUit.delete(c):bestUit.add(c);ls.set('br-bestuit',[...bestUit]);cmpOpen=null;renderBest();return}const bk=e.target.closest('[data-bck]');if(bk){const i=items.find(x=>x.id===bk.dataset.bck);if(!i)return;i.done=!i.done;bestKeep.add(i.id);persist();noteCheck(i);bk.setAttribute('aria-checked',i.done);setTimeout(()=>{renderList();renderBest();watch('check')},200);return}const cm=e.target.closest('[data-cmp]');if(cm){cmpOpen=cmpOpen===cm.dataset.cmp?null:cm.dataset.cmp;renderBest();return}const rk=e.target.closest('[data-rk]');if(rk){rkOpen=rkOpen===rk.dataset.rk?null:rk.dataset.rk;cmpOpen=null;renderBest();return}const t=e.target.closest('[data-st]');if(t){oneSel=t.dataset.st;renderBest();return}const sc=e.target.closest('[data-sc]');if(sc){scope=sc.dataset.sc;ls.set('br-scope',scope);renderBest();return}const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;renderBest()}});
+// ---- winkel in de route overslaan: naar links vegen en op het kruisje tikken; Radar kiest dan de goedkoopste andere winkel
+var laatsteRoute=null;
+function slaOver(k){if(!CH[k])return;bestUit.add(k);ls.set('br-bestuit',[...bestUit]);cmpOpen=null;renderBest();
+ let t=$('#wtoast');if(!t){t=document.createElement('div');t.id='wtoast';t.className='ktoast';t.setAttribute('role','status');document.body.appendChild(t)}
+ t.innerHTML='<span></span><button type="button">Ongedaan maken</button>';t.querySelector('span').textContent=CH[k].n+' overgeslagen. Radar haalt die producten nu bij de goedkoopste andere winkel.';t.hidden=false;
+ t.querySelector('button').onclick=()=>{t.hidden=true;bestUit.delete(k);ls.set('br-bestuit',[...bestUit]);renderBest()};
+ clearTimeout(slaOver.t);slaOver.t=setTimeout(()=>{t.hidden=true},6000)}
+{let sx=0,sy=0,dx=0,el=null,moved=false;const bv=$('#bestv');
+ const sluit=x=>{x.classList.remove('open');x.querySelector('.shop').style.transform=''};
+ bv.addEventListener('pointerdown',e=>{if(e.button>0)return;const w=e.target.closest('.shopw');if(!w||e.target.closest('.swx'))return;bv.querySelectorAll('.shopw.open').forEach(x=>{if(x!==w)sluit(x)});el=w;sx=e.clientX;sy=e.clientY;dx=0;moved=false});
+ bv.addEventListener('pointermove',e=>{if(!el)return;const x=e.clientX-sx,y=e.clientY-sy;if(!moved){if(Math.abs(x)<10)return;if(Math.abs(y)>Math.abs(x)){el=null;return}moved=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}
+  const basis=el.classList.contains('open')?-84:0;dx=Math.min(0,Math.max(-120,basis+x));const s=el.querySelector('.shop');s.style.transition='none';s.style.transform=`translateX(${dx}px)`});
+ const los=()=>{if(!el)return;const w=el;el=null;const s=w.querySelector('.shop');s.style.transition='';if(!moved)return;if(dx<-50){w.classList.add('open');s.style.transform='translateX(-84px)'}else sluit(w)};
+ bv.addEventListener('pointerup',los);bv.addEventListener('pointercancel',los);
+ bv.addEventListener('click',e=>{const x=e.target.closest('[data-wsx]');if(x){e.stopPropagation();slaOver(x.dataset.wsx);return}
+  if(moved){e.stopPropagation();e.preventDefault();moved=false;return}const w=e.target.closest('.shopw.open');if(w){e.stopPropagation();sluit(w)}},true)}
+// ---- tips van Radar op het tabblad Bonussen
+function bonusTips(){const R=laatsteRoute;if(!R||mode!=='split'||R.order.length<2)return false;
+ for(const k of R.order){const zs=R.by[k];if(zs.length!==1)continue;const z=zs[0],q=qOf(z.r.i),alt=goedkoopstIn(z.r,R.order.filter(c=>c!==k));if(!alt)continue;
+  const v=kost(alt.x,q,z.r)-kost(z.best.x,q,z.r);if(v<1){if(tip('een-'+k,`Bij ${CH[k].n} haal je alleen ${z.r.i.n}. ${v<0.01?`Bij ${CH[alt.c].n}, waar je toch al heen gaat, is het even duur.`:`Dat scheelt maar ${eur(v)} ten opzichte van ${CH[alt.c].n}, waar je toch al heen gaat.`} Zal ik ${CH[k].n} overslaan?`,[[`Ja, sla ${CH[k].n} over`,()=>slaOver(k)],'later'],true))return true}}
+ if(R.een&&R.een.t-R.tot<1.5&&R.order.length>=3){if(tip('een-winkel',`Alles bij ${CH[R.een.c].n} kost maar ${eur(Math.max(0,R.een.t-R.tot))} meer dan langs ${R.order.length} winkels. Dat scheelt een hoop rijden.`,[[`Toon alles bij ${CH[R.een.c].n}`,()=>{mode='one';oneSel=R.een.c;renderBest();window.scrollTo(0,0)}],'later'],true))return true}
+ return !!tip('veeg-winkel',hi('Wil je een winkel uit je route overslaan? Veeg hem naar links en tik op het kruisje. Ik zoek dan zelf de goedkoopste andere winkel voor die producten.'),[],true)}
 function renderChains(){const pc=String(ls.get('br-pc','')||'').trim();$('#rkm').textContent=radius;$('#rad').value=radius;
  const A=auto(),pv=pcVal();$('#rpc').textContent=A?' van '+pv.slice(0,4)+(pv.length>4?' '+pv.slice(4,6):''):'';
  $('#pcinfo').textContent=A?'Gevonden. Afstanden zijn hemelsbreed.':(pv&&PC4?'Deze postcode ken ik niet. Typ 4 cijfers, bijv. 5628.':(PC4?'Je postcode, bijv. 5628 KS':'Postcodes laden…'));
@@ -2795,14 +2819,14 @@ const ACT={
  lijst:['Naar mijn lijst',()=>{show('lijst');history.replaceState(null,'','#lijst')}],
  stil:['Geen tips meer',()=>{tipsOn=false;ls.set('br-tips',false);bubble('r','Oké, ik ben stil. Wil je weer tips? Typ dan: tips aan.')},'g']
 };
-function tip(key,text,acts=[],force){if(!$('#tour').hidden)return;{const T_=$('#tip');if(T_.dataset.keep){if(T_.hidden)delete T_.dataset.keep;else return}}
- if(!tipsOn||seen.has(key)||qOpen)return; if(!force&&Date.now()-lastTip<20000)return;
+function tip(key,text,acts=[],force){if(!$('#tour').hidden)return false;{const T_=$('#tip');if(T_.dataset.keep){if(T_.hidden)delete T_.dataset.keep;else return false}}
+ if(!tipsOn||seen.has(key)||qOpen)return false; if(!force&&Date.now()-lastTip<20000)return false;
  seen.add(key);lastTip=Date.now();
  const wide=matchMedia('(min-width:1000px)').matches, panelOpen=radar.classList.contains('open');
  const mk=box=>{box.innerHTML='';acts.concat(['stil']).forEach(a=>{const [l,f,c]=ACT[a]||a;const b=document.createElement('button');b.type='button';b.textContent=l;if(c)b.className=c;b.addEventListener('click',()=>{f();$('#tip').hidden=true;box.remove&&box.classList.contains('ta')&&box.parentElement.classList.contains('msg')&&box.remove()});box.appendChild(b)})};
  if(wide||panelOpen){const m=bubble('r',text);const box=document.createElement('div');box.className='ta';m.appendChild(box);mk(box)}
  else{$('#tipx').textContent=text;mk($('#tipa'));$('#tip').hidden=false;$('#fab .bub').hidden=true;placeTip();beep(text)}
- say(text);
+ say(text);return true;
 }
 $('#tipc').addEventListener('click',()=>{$('#tip').hidden=true;if($('#tip').dataset.q){delete $('#tip').dataset.q;qOpen=false;setTimeout(nextQ,300)}});
 function idle(fn,ms){clearTimeout(idleT);idleT=setTimeout(fn,ms)}
@@ -2818,7 +2842,7 @@ function watch(ev,data){
   const c=items.filter(i=>!i.done).map(i=>bestFor(i.n,i.mk)).find(b=>b&&b.o.k&&!hasCard(b.o.c));
   setTimeout(()=>{
    if(c)tip('kaart-'+c.o.c,`Let op: voor de bonus op ${c.p.n} bij ${CH[c.o.c].n} heb je een ${CH[c.o.c].card||'klantenkaart'} nodig. Zal ik je helpen die toe te voegen?`,['kaarten','later'],true);
-   else{const extra=P.filter(p=>!items.some(i=>match(i.n).includes(p))&&p.o.some(o=>on.has(o.c))).sort((a,b)=>(b.reg-Math.min(...b.o.map(o=>o.p)))-(a.reg-Math.min(...a.o.map(o=>o.p))))[0];
+   else if(!bonusTips()){const extra=P.filter(p=>!items.some(i=>match(i.n).includes(p))&&p.o.some(o=>on.has(o.c))).sort((a,b)=>(b.reg-Math.min(...b.o.map(o=>o.p)))-(a.reg-Math.min(...a.o.map(o=>o.p))))[0];
     if(extra){const o=extra.o.filter(o=>on.has(o.c)).sort((a,b)=>a.p-b.p)[0];tip('extra-'+extra.id,`Heb je al gezien dat ${extra.n} ook in de bonus is? Bij ${CH[o.c].n}: ${o.d}. Zal ik het op je lijst zetten?`,[['Ja, zet erop',()=>{T.voeg_toe({items:[extra.n]});renderBest()}],'later'],true)}}
   },2500);
  }
