@@ -536,6 +536,17 @@ button.ln.tot[aria-pressed=true]{background:var(--sky)}
 .loc input{width:8.5em;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);min-height:44px}
 .loc span{font-size:14px;color:var(--soft)}
 </style>
+<style>
+.wkzk{display:flex;flex-direction:column;margin:0 2px 6px}.wkzk b{font-size:17px}.wkzk span{font-size:13px;color:var(--soft)}
+.wkz{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.wch{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.wch[aria-pressed=true]{border-color:var(--ink)}
+.wch[aria-pressed=false]{color:var(--soft);text-decoration:line-through;opacity:.6}
+.wch small{font-size:12px;font-weight:600;color:var(--soft)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px}
+.wtel{margin:0;padding:8px 16px;font-size:13px;font-weight:800;color:var(--save);border-bottom:1px solid var(--line)}.wtel.grijs{color:var(--soft)}
+.shop h3 .stap{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+</style>
 <section class="view" id="v-best" hidden>
   <div class="fris" id="fris" hidden></div>
   <div id="bestv"></div>
@@ -1995,49 +2006,47 @@ function storeBox(t){return `<div class="cmpbox">${t.lines.filter(({x})=>x).map(
  return `<div class="ln cl${r.i.done?' gd':''}" data-cmp="${r.i.id}">${bckB(r.i)}<span class="pr">${prTxt(x)}</span><span class="d">${x.src==='bonus'?'bonus':'normale prijs'}</span>${cmp}${dealTip(x,qOf(r.i))}<span class="cmpb">${cmpOpen===r.i.id?'▴ sluiten':'▾ vergelijk alle winkels'}</span></div>${cmpOpen===r.i.id?cmpList(r,t.c):''}`}).join('')||'<p class="note">Geen producten met een prijs bij deze winkel.</p>'}</div>`}
 const bestKeep=new Set();
 function bckB(i){return `<b class="bn"><button type="button" class="ck bck" role="checkbox" aria-checked="${!!i.done}" data-bck="${i.id}" aria-label="${esc(i.n)} ${i.done?'niet meer afgevinkt':'afvinken'}"></button><span>${qOf(i)>1?qOf(i)+'× ':''}${esc(i.n)}</span></b>`}
+// ---- pagina 2: zelf winkels kiezen, goedkoopst per product of alles in één winkel, route langs je winkels
+let bestUit=new Set(ls.get('br-bestuit',[]));
+const bestSel=()=>[...on].filter(c=>!bestUit.has(c));
+function goedkoopstIn(r,cs){let b=null;for(const c of cs){const x=prijsBij(r,c);if(x&&(!b||beter(x,b.x,r.i.n)))b={c,x}}
+ const w=r.i.w;if(w&&cs.includes(w)){const x=prijsBij(r,w);if(x)b={c:w,x,gekozen:true}}return b}
+function bestRegel(r,x,c){const q=qOf(r.i),sv=x?bespQ(r,x,q):0;
+ return `<div class="ln cl${r.i.done?' gd':''}" data-cmp="${r.i.id}">${bckB(r.i)}<span class="pr">${x?prTxt(x):'—'}</span><span class="d">${x?srcTxt(x,c):'Geen prijs bij je winkels'}</span><span class="sv">${sv>0.005?'−'+eur(sv):''}</span>${x?stukTxt(x,r)+dealTip(x,q):''}<span class="cmpb">${cmpOpen===r.i.id?'▴ sluiten':'▾ vergelijk winkels'}</span></div>${cmpOpen===r.i.id?cmpList(r,c):''}`}
 function renderBest(){
+ scope='alle';
  const open=items.filter(i=>!i.done||bestKeep.has(i.id));
  if(!open.length){$('#bestv').innerHTML='<div class="empty">Zet eerst boodschappen op je lijst.</div>';return}
  if(!AS)loadAS();
- const rows=open.map(i=>({i,b:bestFor(i.n,i.mk),m:match(i.n)}));
- const nBonus=rows.filter(r=>r.b).length;
- // per winkel: alle regels met prijs (bonus, normaal of geschat), totaal en besparing
- const TOT=[...on].map(c=>{let t=0,n=0,b=0,e=0,s=0;const lines=rows.map(r=>{const x=pr(r,c),q=qOf(r.i);if(x){t+=kost(x,q,r);n++;if(x.src==='bonus'){b++;s+=bespQ(r,x,q)}if(x.src==='schatting')e++}return{r,x}});return{c,t,n,b,e,s,lines}})
-  .filter(x=>scope==='bonus'?x.b:x.n).sort(scope==='bonus'?(a,b)=>b.s-a.s:(a,b)=>b.n-a.n||a.t-b.t);
- const laden=AS?'':' Normale prijzen worden nog geladen…';
- let h='';
- // goedkoopst per product
- let route=null;
- if(mode==='split'){route=rows.map(r=>{let best=null;for(const c of on){const x=prijsBij(r,c);if(!x||(scope==='bonus'&&x.src!=='bonus'))continue;if(!best||beter(x,best.x,r.i.n))best={c,x}}if(r.i.w&&on.has(r.i.w)){const x=prijsBij(r,r.i.w);if(x&&!(scope==='bonus'&&x.src!=='bonus'))best={c:r.i.w,x}}
-   if(!best&&scope!=='bonus'){const e=est(r);if(e)best={c:'?',x:e}}return{r,best}})}
- if(mode==='split'){const got=route.filter(z=>z.best),tot=got.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0),sv=got.reduce((a,z)=>a+bespQ(z.r,z.best.x,qOf(z.r.i)),0),nw=new Set(got.map(z=>z.best.c).filter(c=>c!=='?')).size;
-  h+=scope==='bonus'?`<div class="hero"><div class="big">${eur(tot)}</div>${sv>0.005?`<div class="hsv">Je bespaart ${eur(sv)}</div>`:''}<p>totaal te betalen voor ${got.length} ${got.length===1?'product':'producten'} in de bonus (${nw} ${nw===1?'winkel':'winkels'})${open.length>got.length?' · '+(open.length-got.length)+' niet in de bonus':''}</p></div>`
-   :`<div class="hero"><div class="big">${eur(tot)}</div>${sv>0.005?`<div class="hsv">Je bespaart ${eur(sv)} met bonussen</div>`:''}<p class="adv">totaal voor je hele lijst als je elk product haalt waar het het goedkoopst is (${nw} ${nw===1?'winkel':'winkels'})${got.length<open.length?' · '+(open.length-got.length)+' zonder prijs':''}</p></div>`}
- else{const t0=TOT[0];h+=!t0?`<div class="hero"><div class="big">—</div><p>${scope==='bonus'?'geen bonussen gevonden voor je lijst':'nog geen prijzen gevonden.'+laden}</p></div>`
-  :scope==='bonus'?`<div class="hero"><div class="big">${eur(t0.s)}</div><p>besparing als je alles bij ${CH[t0.c].n} haalt · ${t0.b} van ${open.length} items daar in de bonus</p></div>`
-  :`<div class="hero"><div class="big">${eur(t0.t)}</div>${t0.s>0.005?`<div class="hsv">Je bespaart ${eur(t0.s)} met bonussen</div>`:''}<p>totaal voor je hele lijst bij ${CH[t0.c].n}, de goedkoopste winkel${t0.e?' · '+t0.e+' prijs geschat':''}${t0.n<open.length?' · '+(open.length-t0.n)+' zonder prijs':''}</p></div>`}
- h+=`<div class="segs"><div class="seg"><button data-m="split" aria-pressed="${mode==='split'}" aria-label="Goedkoopst per product">Per product</button><button data-m="one" aria-pressed="${mode==='one'}" aria-label="Alles in één winkel">Eén winkel</button></div><div class="seg"><button data-sc="alle" aria-pressed="${scope==='alle'}" aria-label="Alle producten">Alles</button><button data-sc="bonus" aria-pressed="${scope==='bonus'}" aria-label="Alleen bonus">Bonus</button></div></div>`;
+ const rows=open.map(i=>({i,b:bestFor(i.n,i.mk),m:match(i.n)})),N=open.length;
+ const alle=[...on],cs=bestSel(),laden=AS?'':'<p class="note">Normale prijzen worden nog geladen…</p>';
+ // per product de goedkoopste winkel binnen je keuze, en per winkel hoeveel producten daar het goedkoopst zijn
+ const route=rows.map(r=>({r,best:goedkoopstIn(r,cs)})),tel={};
+ route.forEach(z=>{if(z.best)tel[z.best.c]=(tel[z.best.c]||0)+1});
+ let h=`<div class="wkzk"><b>Jouw winkels</b><span>Tik om een winkel aan of uit te zetten</span></div><div class="wkz">${alle.map(c=>`<button type="button" class="wch" data-ws="${c}" aria-pressed="${!bestUit.has(c)}"><i class="dot" style="background:${CH[c].c}"></i>${esc(CH[c].n)}${auto()&&near[c]?`<small>${fmtKm(near[c].d)}</small>`:''}</button>`).join('')||'<p class="note">Geen winkels gevonden. Zet winkels aan onder het tandwiel bij "Winkels en afstand".</p>'}</div>`;
+ h+=`<div class="seg seg2"><button data-m="split" aria-pressed="${mode==='split'}">Goedkoopst per product</button><button data-m="one" aria-pressed="${mode==='one'}">Alles in één winkel</button></div>`;
+ if(!cs.length){$('#bestv').innerHTML=h+'<div class="empty">Kies hierboven minstens één winkel.</div>';return}
  if(mode==='split'){
-  if(TOT.length){const mx=Math.max(...TOT.map(x=>scope==='bonus'?x.s:x.t))||1;
-   h+=`<h2 class="s adv">${scope==='bonus'?'Beste winkel voor jouw lijst':'Totaal per winkel'}</h2><div class="rank adv">${TOT.slice(0,8).map(x=>`<button type="button" class="rk" data-rk="${x.c}" aria-expanded="${rkOpen===x.c}"><span class="n"><i class="dot" style="background:${CH[x.c].c}"></i>${CH[x.c].n}</span><span class="trk"><span style="width:${Math.max(4,(scope==='bonus'?x.s:x.t)/mx*100).toFixed(0)}%"></span></span><span class="v">${eur(scope==='bonus'?x.s:x.t)}</span><small>${scope==='bonus'?`${x.b} van ${open.length} items in de bonus`:`${x.n} van ${open.length} producten met prijs · ${x.b} in de bonus${x.e?' · '+x.e+' geschat':''}${x!==TOT[0]?'<br>'+verschilTxt(x,TOT[0],open.length):''}`} · <u>${rkOpen===x.c?'verberg':'bekijk'} producten</u></small></button>${rkOpen===x.c?storeBox(x):''}`).join('')}</div>`}
-  const by={};route.forEach(z=>{const k=z.best?z.best.c:'-';(by[k]=by[k]||[]).push(z)});
-  const order=tour(Object.keys(by).filter(k=>k!=='?'&&k!=='-')).cs.concat(['?','-'].filter(k=>by[k]));
-  h+=`<h2 class="s">Jouw route langs de winkels</h2>${laden?`<p class="note">${laden.trim()}</p>`:''}${mapsLink(order.filter(k=>CH[k]))}`+order.map(k=>{const zs=by[k];
-   const head=k==='?'?'Prijs geschat':k==='-'?(scope==='bonus'?'Nog niet in de bonus · Radar houdt het in de gaten 👀':'Geen prijs gevonden'):`<i class="dot" style="background:${CH[k].c}"></i>${CH[k].n}${auto()&&near[k]?` <small class="afst">${fmtKm(near[k].d)}</small>`:''}`;
-   const sub=k==='?'||k==='-'?'':eur(zs.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0));
-   return `<div class="shop"><h3>${head}<span>${sub}</span></h3>${zs.map(z=>{const x=z.best&&z.best.x,r=z.r,sv=x?bespQ(r,x,qOf(r.i)):0;
-    let extra='';if(x&&x.src==='bonus'&&r.b){extra=huisGoedkoper(r)}else if(!x&&scope==='bonus'){const a=huisAlt(r.i);if(a)extra=`<span class="hm">Goedkoopste huismerk: ${eur(a.p)} bij ${esc(CH[a.c].n)} · ${esc(a.pn)}</span>`}
-    return `<div class="ln cl${r.i.done?' gd':''}" data-cmp="${r.i.id}">${bckB(r.i)}<span class="pr">${x?prTxt(x):'—'}</span><span class="d">${x?srcTxt(x,k):(scope==='bonus'?'Haal dit waar je toch al bent':'Geen prijs bekend')}</span><span class="sv">${sv>0.005?'−'+eur(sv):''}</span>${x?stukTxt(x,r)+dealTip(x,qOf(r.i)):''}${extra}${x&&x.src==='bonus'&&norm(x.pn)!==norm(r.i.n)?`<button type="button" class="kn" data-kn="${r.i.id}">Is dit niet wat je bedoelt?</button>`:''}<span class="cmpb">${cmpOpen===r.i.id?'▴ sluiten':'▾ vergelijk winkels'}</span></div>${cmpOpen===r.i.id?cmpList(r,k):''}`}).join('')}</div>`}).join('');
+  const got=route.filter(z=>z.best),tot=got.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0),sv=got.reduce((a,z)=>a+bespQ(z.r,z.best.x,qOf(z.r.i)),0);
+  const by={};got.forEach(z=>(by[z.best.c]=by[z.best.c]||[]).push(z));
+  const order=tour(Object.keys(by)).cs,zonder=route.filter(z=>!z.best);
+  h+=`<div class="hero"><div class="big">${eur(tot)}</div>${sv>0.005?`<div class="hsv">Je bespaart ${eur(sv)} met bonussen</div>`:''}<p>voor ${got.length} van je ${N} producten, elk waar het het goedkoopst is · ${order.length} ${order.length===1?'winkel':'winkels'}</p></div>`;
+  if(order.length)h+=`<h2 class="s">Je route</h2>${laden}${mapsLink(order)}`;
+  h+=order.map((k,j)=>{const zs=by[k],st=zs.reduce((a,z)=>a+kost(z.best.x,qOf(z.r.i),z.r),0);
+   return `<div class="shop"><h3><em class="stap">${j+1}</em><i class="dot" style="background:${CH[k].c}"></i>${esc(CH[k].n)}${auto()&&near[k]?` <small class="afst">${fmtKm(near[k].d)}</small>`:''}<span>${eur(st)}</span></h3><p class="wtel">${zs.length} van de ${N} producten ${zs.length===1?'is':'zijn'} hier het goedkoopst</p>${zs.map(z=>bestRegel(z.r,z.best.x,k)).join('')}</div>`}).join('');
+  if(zonder.length)h+=`<div class="shop"><h3>Geen prijs bij je winkels<span></span></h3><p class="wtel grijs">${zonder.length} van de ${N} producten · haal ze waar je toch al bent</p>${zonder.map(z=>bestRegel(z.r,null,null)).join('')}</div>`;
  } else {
-  if(TOT.length){const sel=TOT.find(x=>x.c===oneSel)||TOT[0];
-   h+=`<h2 class="s">${scope==='bonus'?'Bonus per winkel':'Totaalprijs per winkel'}</h2><p class="note">${scope==='bonus'?'Alleen producten die bij die winkel in de bonus zijn.':'Bonusprijs waar die er is, anders de normale prijs van een vergelijkbaar product. Heeft een winkel geen prijs, dan staat er een schatting (≈).'}${laden} Tik op een winkel om alle producten te zien.</p><div class="shop">${TOT.map(x=>`<button type="button" class="ln tot" data-st="${x.c}" aria-pressed="${x===sel}"><b><i class="dot" style="background:${CH[x.c].c}"></i> ${CH[x.c].n}</b><span class="pr">${eur(scope==='bonus'?x.s:x.t)}</span><span class="d">${scope==='bonus'?`besparing · ${x.b} van ${open.length} in de bonus`:`${x.n} van ${open.length} producten · ${x.b} in de bonus${x.e?' · '+x.e+' geschat':''}`}</span><span class="sv">${x===TOT[0]?(scope==='bonus'?'meeste bonus':'goedkoopst'):''}</span>${scope!=='bonus'&&x!==TOT[0]?`<span class="vx">${verschilTxt(x,TOT[0],open.length)}</span>`:''}</button>`).join('')}</div>`;
-   h+=`<h2 class="s">Alles bij ${CH[sel.c].n}</h2><div class="shop">${sel.lines.map(({r,x})=>{const b=x?cheapestRaw(r):null,gk=b&&b.c!==sel.c&&b.x.p<x.p-0.005;return `<div class="ln cl${r.i.done?' gd':''}" data-cmp="${r.i.id}">${bckB(r.i)}<span class="pr">${prTxt(x)}</span><span class="d">${srcTxt(x,sel.c)}</span><span class="sv">${bespQ(r,x,qOf(r.i))>0.005?'−'+eur(bespQ(r,x,qOf(r.i))):''}</span>${dealTip(x,qOf(r.i))}${gk?`<span class="cw">${eur((x.p-b.x.p)*qOf(r.i))} goedkoper bij ${esc(CH[b.c].n)} (${eur(b.x.p)})</span>`:''}<span class="cmpb">${cmpOpen===r.i.id?'▴ sluiten':'▾ vergelijk winkels'}</span></div>${cmpOpen===r.i.id?cmpList(r,sel.c):''}`}).join('')}<div class="ln"><b>Totaal</b><span class="pr">${eur(sel.t)}</span>${scope!=='bonus'?(()=>{let t='';if(sel!==TOT[0]){const v=vglW(sel,TOT[0]);if(v.n&&v.d>0.005)t+=`Je betaalt hier <b class="vdr">${eur(v.d)} meer</b> dan bij ${esc(CH[TOT[0].c].n)}, de goedkoopste winkel${v.n<open.length?` <small>(over ${v.n} van ${open.length} producten)</small>`:''}.`}
-   const sp=sel.lines.reduce((a,{r,x})=>{if(!x||x.src==='schatting')return a;const b=cheapestRaw(r);return a+(b?Math.max(0,x.p-b.x.p)*qOf(r.i):0)},0);if(sp>0.005)t+=(t?' ':'')+`Haal je elk product waar het het goedkoopst is, dan bespaar je <b class="vgk">${eur(sp)}</b> extra.`;
-   return t?`<span class="vsum">${t}</span>`:`<span class="vsum vgk">Dit is de voordeligste keuze voor jouw lijst.</span>`})():''}</div></div>`}
+  const TOT=cs.filter(c=>!(CH[c]&&CH[c].drog)).map(c=>{let t=0,n=0,b=0,e=0,s=0;const lines=rows.map(r=>{const x=pr(r,c),q=qOf(r.i);if(x){t+=kost(x,q,r);n++;if(x.src==='bonus'){b++;s+=bespQ(r,x,q)}if(x.src==='schatting')e++}return{r,x}});return{c,t,n,b,e,s,lines}})
+   .filter(x=>x.n).sort((a,b)=>b.n-a.n||a.t-b.t);
+  if(!TOT.length){$('#bestv').innerHTML=h+`<div class="empty">Nog geen prijzen gevonden bij je winkels.</div>`;return}
+  const sel=TOT.find(x=>x.c===oneSel)||TOT[0];
+  h+=`<div class="hero"><div class="big">${eur(sel.t)}</div>${sel.s>0.005?`<div class="hsv">Je bespaart ${eur(sel.s)} met bonussen</div>`:''}<p>alles bij ${esc(CH[sel.c].n)}${sel===TOT[0]?', de goedkoopste van je winkels':''}${sel.e?' · '+sel.e+' prijs geschat':''}${sel.n<N?' · '+(N-sel.n)+' zonder prijs':''}</p></div>`;
+  h+=`<h2 class="s">Kies een winkel</h2>${laden}<div class="shop">${TOT.map(x=>`<button type="button" class="ln tot" data-st="${x.c}" aria-pressed="${x===sel}"><b><i class="dot" style="background:${CH[x.c].c}"></i> ${esc(CH[x.c].n)}</b><span class="pr">${eur(x.t)}</span><span class="d">${tel[x.c]?`${tel[x.c]} van de ${N} producten hier het goedkoopst`:'geen producten hier het goedkoopst'}${x.n<N?' · '+(N-x.n)+' zonder prijs':''}</span><span class="sv">${x===TOT[0]?'goedkoopst':''}</span></button>`).join('')}</div>`;
+  h+=`<h2 class="s">Alles bij ${esc(CH[sel.c].n)}</h2>${mapsLink([sel.c])}<div class="shop">${sel.lines.map(({r,x})=>bestRegel(r,x,sel.c)).join('')}</div>`;
  }
  $('#bestv').innerHTML=h;
 }
-$('#bestv').addEventListener('click',e=>{if(e.target.closest('a'))return;const bk=e.target.closest('[data-bck]');if(bk){const i=items.find(x=>x.id===bk.dataset.bck);if(!i)return;i.done=!i.done;bestKeep.add(i.id);persist();noteCheck(i);bk.setAttribute('aria-checked',i.done);setTimeout(()=>{renderList();renderBest();watch('check')},200);return}const cm=e.target.closest('[data-cmp]');if(cm){cmpOpen=cmpOpen===cm.dataset.cmp?null:cm.dataset.cmp;renderBest();return}const rk=e.target.closest('[data-rk]');if(rk){rkOpen=rkOpen===rk.dataset.rk?null:rk.dataset.rk;cmpOpen=null;renderBest();return}const t=e.target.closest('[data-st]');if(t){oneSel=t.dataset.st;renderBest();return}const sc=e.target.closest('[data-sc]');if(sc){scope=sc.dataset.sc;ls.set('br-scope',scope);renderBest();return}const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;renderBest()}});
+$('#bestv').addEventListener('click',e=>{if(e.target.closest('a'))return;const ws=e.target.closest('[data-ws]');if(ws){const c=ws.dataset.ws;bestUit.has(c)?bestUit.delete(c):bestUit.add(c);ls.set('br-bestuit',[...bestUit]);cmpOpen=null;renderBest();return}const bk=e.target.closest('[data-bck]');if(bk){const i=items.find(x=>x.id===bk.dataset.bck);if(!i)return;i.done=!i.done;bestKeep.add(i.id);persist();noteCheck(i);bk.setAttribute('aria-checked',i.done);setTimeout(()=>{renderList();renderBest();watch('check')},200);return}const cm=e.target.closest('[data-cmp]');if(cm){cmpOpen=cmpOpen===cm.dataset.cmp?null:cm.dataset.cmp;renderBest();return}const rk=e.target.closest('[data-rk]');if(rk){rkOpen=rkOpen===rk.dataset.rk?null:rk.dataset.rk;cmpOpen=null;renderBest();return}const t=e.target.closest('[data-st]');if(t){oneSel=t.dataset.st;renderBest();return}const sc=e.target.closest('[data-sc]');if(sc){scope=sc.dataset.sc;ls.set('br-scope',scope);renderBest();return}const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;renderBest()}});
 function renderChains(){const pc=String(ls.get('br-pc','')||'').trim();$('#rkm').textContent=radius;$('#rad').value=radius;
  const A=auto(),pv=pcVal();$('#rpc').textContent=A?' van '+pv.slice(0,4)+(pv.length>4?' '+pv.slice(4,6):''):'';
  $('#pcinfo').textContent=A?'Gevonden. Afstanden zijn hemelsbreed.':(pv&&PC4?'Deze postcode ken ik niet. Typ 4 cijfers, bijv. 5628.':(PC4?'Je postcode, bijv. 5628 KS':'Postcodes laden…'));
