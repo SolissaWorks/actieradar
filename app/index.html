@@ -22,7 +22,7 @@
 :root[data-theme=dark]{color-scheme:light}
 html.dark{color-scheme:dark;--bg:#1f1f22;--card:#2b2b2f;--ink:#ececee;--soft:#a7a7ad;--line:#3b3b40;--sky:#333338;--tag:#4b3f2a;--save:#86d3a4;--btn:#9b2f42;--btn2:#6e1f2d;--hot:#c4505f}
 *{box-sizing:border-box;min-width:0}
-html{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}#v-lijst{touch-action:pan-y pinch-zoom}
+html{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}#v-lijst{touch-action:pan-y}
 h1,h2,h3{font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.05;margin:0}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
@@ -484,7 +484,7 @@ html.basis .aluit,html:not(.basis) .albas,html.basis .it .mk,html.basis .wkc,htm
 .it .ro{width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--soft);font-size:16px;line-height:1;cursor:pointer;transition:transform .25s}
 .it.open .ro{transform:rotate(180deg);color:var(--ink)}
 html.basis .it .ro,html.basis .it>.meta{display:none!important}
-.it{position:relative;touch-action:pan-y pinch-zoom}
+.it{position:relative;touch-action:pan-y}
 .it.sw{background:linear-gradient(to left,#e5484d calc(-1 * var(--sx,0px)),var(--card) calc(-1 * var(--sx,0px)))!important;user-select:none;-webkit-user-select:none;overflow:hidden}
 .it.sw>*:not(.del){transform:translateX(var(--sx,0));transition:none}
 .it.sw.vast>*:not(.del){transition:transform .2s}
@@ -563,7 +563,7 @@ button.ln.tot[aria-pressed=true]{background:var(--sky)}
 .wch[aria-pressed=true]{border-color:var(--ink)}
 .wch[aria-pressed=false]{color:var(--soft);text-decoration:line-through;opacity:.6}
 .wch small{font-size:12px;font-weight:600;color:var(--soft)}
-.swr.shopw{margin-bottom:12px;border-radius:16px;background:#d93a2b}.shopw .shop{position:relative;z-index:1;margin-bottom:0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;transition:transform .2s}.shopw .swx{right:16px;background:transparent}.veegh{margin:-4px 2px 10px;font-size:12.5px}
+.swr.shopw{margin-bottom:12px;border-radius:16px;background:#d93a2b}.shopw .shop{position:relative;z-index:1;margin-bottom:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .2s}.shopw .swx{right:16px;background:transparent}.veegh{margin:-4px 2px 10px;font-size:12.5px}
 .seg2{display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px}.rtop{margin-top:4px!important}.segtop{margin:4px 0 12px}.wkzh{margin-top:26px!important;padding-top:16px;border-top:1px solid var(--line)}
 .wtel{margin:0;padding:8px 16px;font-size:13px;font-weight:800;color:var(--save);border-bottom:1px solid var(--line)}.wtel.grijs{color:var(--soft)}
 .shop h3 .stap{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
@@ -579,13 +579,13 @@ button.ln.tot[aria-pressed=true]{background:var(--sky)}
 
 <style>
 .swr{position:relative;border-radius:18px;overflow:hidden;background:var(--card)}
-.swr .lc{position:relative;z-index:1;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.swr .lc{position:relative;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .swx{position:absolute;right:16px;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:#d93a2b;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .15s;pointer-events:none;z-index:0}
 .swr.open .swx{opacity:1;pointer-events:auto;z-index:61}
 .ktoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:62;width:max-content;justify-content:space-between;white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100vw - 32px)}
 .ktoast[hidden]{display:none}.ktoast button{border:0;background:transparent;color:#ff9b78;font:inherit;font-weight:800;padding:8px;min-height:40px;cursor:pointer}
-.kst{position:relative;margin-top:14px;max-width:460px;margin-left:auto;margin-right:auto;padding-top:calc((var(--n) - 1)*38px);touch-action:pan-y pinch-zoom}
-.kst .lc{transition:transform .28s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+.kst{position:relative;margin-top:14px;max-width:460px;margin-left:auto;margin-right:auto;padding-top:calc((var(--n) - 1)*38px);touch-action:pan-y}
+.kst .lc{transition:transform .28s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .kst .lc[data-d="0"]{position:relative;z-index:3;box-shadow:0 -4px 14px rgba(0,0,0,.18)!important}
 .kst .lc.ach{position:absolute;left:0;right:0;height:150px;justify-content:flex-start;padding-top:9px;cursor:pointer;box-shadow:0 -3px 10px rgba(0,0,0,.12)!important}
 .kst .lc.ach h3{font-size:16px}.kst .lc.ach .num,.kst .lc.ach .own{display:none}
@@ -692,7 +692,7 @@ html.dark .radd{background:#24402f;color:#d7f0e0}html.dark .ist.nw{background:#2
 .adv{margin:22px 0 8px;border:1px dashed var(--line);border-radius:16px;padding:10px 14px 14px;background:var(--card)}
 .advl{display:block;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .adv a{display:flex;flex-direction:column;gap:2px;color:var(--ink);text-decoration:none}
-.advw{overflow:hidden;border-radius:12px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.advw{overflow:hidden;border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .advt{display:flex;will-change:transform}
 .advt.anim{transition:transform .7s cubic-bezier(.4,0,.2,1)}
 .advs{flex:0 0 100%;min-width:100%}
@@ -719,6 +719,9 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .del{background:#fff;border:2px solid #f0c9c2;color:#c22;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600}
 </style>
 <style>
+html{touch-action:pan-x pan-y}main.pzt{transition:transform .45s cubic-bezier(.3,1.35,.5,1)}main{transform-origin:50% 0}
+@keyframes arVal{0%{transform:translateY(var(--up,-140px)) rotate(-25deg)}50%{transform:translateY(0) rotate(6deg) scale(1.25,.72)}66%{transform:translateY(-24px) rotate(-5deg) scale(.94,1.1)}82%{transform:translateY(0) scale(1.1,.9)}92%{transform:translateY(-5px)}100%{transform:none}}
+.fab.val svg{animation:arVal .95s cubic-bezier(.45,0,.55,1)}@media (prefers-reduced-motion:reduce){.fab.val svg{animation:none}main.pzt{transition:none}}
 .fab{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:fixed;right:14px;bottom:150px;z-index:5;width:56px;height:56px;transition:transform .3s ease,opacity .3s;border-radius:50%;border:0;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.25);padding:6px}
 .fab svg{width:100%;height:100%}.fab.weg{transform:translateX(90px);opacity:0;pointer-events:none}.fab.left.weg{transform:translateX(-90px)}
 .fab.left .bub{right:auto;left:62px;border-radius:12px 12px 12px 2px}
@@ -1080,7 +1083,7 @@ const eur=v=>'€'+v.toFixed(2).replace('.',',');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 // ---- foutmeldingen zichtbaar maken (voor het opsporen van problemen)
 const FOUTEN=[];
-const VERSIES=[['2.36','24 december 2026','Inzoomen met twee vingers werkt nu overal in de app'],['2.35','24 december 2026','Radar wijst je één keer op Allergieën en op Makkelijk lezen'],['2.34','24 december 2026','Teksten zijn eenvoudiger (B1). Allergiewaarschuwingen staan nu ook bij Bonussen en bij recepten'],['2.33','24 december 2026','Bij Alles in één winkel staat in grijs hoeveel producten een winkel niet heeft'],['2.32','24 december 2026','Bij Alles in één winkel zie je in rood hoeveel duurder de andere winkels zijn'],['2.31','24 december 2026','Bij Bonussen staat de bijwerktijd nu klein op één regel'],['2.30','24 december 2026','Telefoon gekanteld: de app blijft passend en wordt niet te groot'],['2.29','24 december 2026','Op een tablet wordt alles vanzelf groter, passend bij het scherm'],['2.28','24 december 2026','Makkelijk lezen: schermen als Instellingen en Radar passen nu weer, met de sluitknop in beeld'],['2.27','24 december 2026','Nieuw onder het tandwiel: Makkelijk lezen. Alles wordt groter en duidelijker'],['2.26','24 december 2026','De groene actietekst is kleiner en niet meer vetgedrukt'],['2.25','24 december 2026','Acties zoals 3 voor €6 staan nu als groene tekst onder de prijs, zonder balkje'],['2.24','24 december 2026','Stops in je route: op de telefoon 1, 2, 3 en op de computer B, C, D, net als in Google Maps (A is je startpunt)'],['2.23','24 december 2026','De winkels in je route hebben nu letters: A, B, C, net als in Google Maps'],['2.22','24 december 2026','Ook bij Bonussen: geel is de bonus, groen een actie zoals 1+1 gratis. Kleinere knoppen bovenaan'],['2.21','24 december 2026','Groen alleen nog bij acties zoals 1+1 gratis of 2 voor €5; procenten zitten al in de prijs'],['2.20','24 december 2026','Rustigere labels: geel is de bonusprijs, groen is de actie'],['2.19','24 december 2026','Radar staat niet meer over de bonuslabels, en schuin scrollen opent het kruisje niet meer'],['2.18','24 december 2026','De pijltjes bij je producten zijn weg'],['2.17','24 december 2026','Groen balkje achter een product met een actie, zoals 1+1 gratis'],['2.16','24 december 2026','Het pijltje staat nu vóór het bonuslabel'],['2.15','24 december 2026','Weghalen gaat nu in twee stappen: veeg naar links en tik op het rode kruisje'],['2.14','24 december 2026','De rondleiding doe je nu zelf: Radar wijst een knop aan en jij tikt erop. Met een nieuwe stap over vegen om te verwijderen'],['2.13','24 december 2026','Product weghalen: veeg het naar links. Het kruisje is weg, en je kunt het nog ongedaan maken'],['2.12','24 december 2026','Het pijltje staat alleen nog bij bonussen met extra uitleg'],['2.11','24 december 2026','Op de website iets kleiner en breder, zodat er meer op je scherm past'],['2.10','24 december 2026','Rustigere lijst: winkels, merk en tips zitten nu achter het pijltje bij elk product'],['2.9','22 december 2026','Winkel uit je route overslaan: veeg naar links en tik op het kruisje. Radar geeft nu ook tips over je route'],['2.8','22 december 2026','Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan'],['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
+const VERSIES=[['2.37','24 december 2026','Inzoomen met twee vingers: laat je los, dan gaat alles terug naar normaal en valt Radar naar beneden'],['2.36','24 december 2026','Inzoomen met twee vingers werkt nu overal in de app'],['2.35','24 december 2026','Radar wijst je één keer op Allergieën en op Makkelijk lezen'],['2.34','24 december 2026','Teksten zijn eenvoudiger (B1). Allergiewaarschuwingen staan nu ook bij Bonussen en bij recepten'],['2.33','24 december 2026','Bij Alles in één winkel staat in grijs hoeveel producten een winkel niet heeft'],['2.32','24 december 2026','Bij Alles in één winkel zie je in rood hoeveel duurder de andere winkels zijn'],['2.31','24 december 2026','Bij Bonussen staat de bijwerktijd nu klein op één regel'],['2.30','24 december 2026','Telefoon gekanteld: de app blijft passend en wordt niet te groot'],['2.29','24 december 2026','Op een tablet wordt alles vanzelf groter, passend bij het scherm'],['2.28','24 december 2026','Makkelijk lezen: schermen als Instellingen en Radar passen nu weer, met de sluitknop in beeld'],['2.27','24 december 2026','Nieuw onder het tandwiel: Makkelijk lezen. Alles wordt groter en duidelijker'],['2.26','24 december 2026','De groene actietekst is kleiner en niet meer vetgedrukt'],['2.25','24 december 2026','Acties zoals 3 voor €6 staan nu als groene tekst onder de prijs, zonder balkje'],['2.24','24 december 2026','Stops in je route: op de telefoon 1, 2, 3 en op de computer B, C, D, net als in Google Maps (A is je startpunt)'],['2.23','24 december 2026','De winkels in je route hebben nu letters: A, B, C, net als in Google Maps'],['2.22','24 december 2026','Ook bij Bonussen: geel is de bonus, groen een actie zoals 1+1 gratis. Kleinere knoppen bovenaan'],['2.21','24 december 2026','Groen alleen nog bij acties zoals 1+1 gratis of 2 voor €5; procenten zitten al in de prijs'],['2.20','24 december 2026','Rustigere labels: geel is de bonusprijs, groen is de actie'],['2.19','24 december 2026','Radar staat niet meer over de bonuslabels, en schuin scrollen opent het kruisje niet meer'],['2.18','24 december 2026','De pijltjes bij je producten zijn weg'],['2.17','24 december 2026','Groen balkje achter een product met een actie, zoals 1+1 gratis'],['2.16','24 december 2026','Het pijltje staat nu vóór het bonuslabel'],['2.15','24 december 2026','Weghalen gaat nu in twee stappen: veeg naar links en tik op het rode kruisje'],['2.14','24 december 2026','De rondleiding doe je nu zelf: Radar wijst een knop aan en jij tikt erop. Met een nieuwe stap over vegen om te verwijderen'],['2.13','24 december 2026','Product weghalen: veeg het naar links. Het kruisje is weg, en je kunt het nog ongedaan maken'],['2.12','24 december 2026','Het pijltje staat alleen nog bij bonussen met extra uitleg'],['2.11','24 december 2026','Op de website iets kleiner en breder, zodat er meer op je scherm past'],['2.10','24 december 2026','Rustigere lijst: winkels, merk en tips zitten nu achter het pijltje bij elk product'],['2.9','22 december 2026','Winkel uit je route overslaan: veeg naar links en tik op het kruisje. Radar geeft nu ook tips over je route'],['2.8','22 december 2026','Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan'],['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
 const APPV=VERSIES[0][0];
 setTimeout(()=>{try{const el=document.getElementById('appversie');if(el)el.textContent='Versie '+APPV+' · '+VERSIES[0][1]+' · '+VERSIES[0][2];
  const oud=localStorage.getItem('br-versie');localStorage.setItem('br-versie',APPV);
@@ -2383,10 +2386,23 @@ function arChips(t){const box=$('#rchips');if(!box)return;const want={lijst:'Laa
 function arAlgVraag(){if(ls.get('br-algvraag',false)||ALGAAN.length)return;ls.set('br-algvraag',true);
  setTimeout(()=>{try{tip('allergie','Let je op allergieën, of eet je vegetarisch? Stel het in. Dan waarschuw ik je bij producten en recepten.',[['Instellen',()=>{openInst();setTimeout(()=>{const a=$('#algs');if(a)a.scrollIntoView({block:'center'})},200)}],'later'],true)}catch(e){}},900)}
 // twee keer inzoomen: Makkelijk lezen aanraden
-{let n=0,was=1,dpr=devicePixelRatio;const chk=()=>{if(document.documentElement.classList.contains('groot')||ls.get('br-zoomvraag',false))return;
- const vv=window.visualViewport,sc=vv?vv.scale:1;let up=false;if(sc>1.15&&was<=1.15)up=true;was=sc;if(devicePixelRatio>dpr+0.05)up=true;dpr=devicePixelRatio;
- if(up&&++n>=2){ls.set('br-zoomvraag',true);setTimeout(()=>{try{tip('zoom','Lees je liever met grotere letters? Zet Makkelijk lezen aan. Dan wordt alles groter en duidelijker.',[['Zet aan',()=>{const b=$('#sw-groot');if(b)b.click()}],'later'],true)}catch(e){}},600)}};
- if(window.visualViewport)visualViewport.addEventListener('resize',chk);addEventListener('resize',chk)}
+{let n=0;window.arZoomTel=()=>{if(document.documentElement.classList.contains('groot')||ls.get('br-zoomvraag',false))return;
+ if(++n>=2){ls.set('br-zoomvraag',true);setTimeout(()=>{try{tip('zoom','Lees je liever met grotere letters? Zet Makkelijk lezen aan. Dan wordt alles groter en duidelijker.',[['Zet aan',()=>{const b=$('#sw-groot');if(b)b.click()}],'later'],true)}catch(e){}},1100)}};
+ let dpr=devicePixelRatio;addEventListener('resize',()=>{if(devicePixelRatio>dpr+0.05)arZoomTel();dpr=devicePixelRatio})}
+// eigen inzoomen met twee vingers: loslaten = terug naar normaal, en Radar valt naar beneden
+{const m=document.querySelector('main');let d0=0,sc=1,mx=1,on=false;
+ const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),fsvg=()=>document.querySelector('#fab svg');
+ document.addEventListener('gesturestart',e=>e.preventDefault());
+ document.addEventListener('touchstart',e=>{if(e.touches.length!==2||!m)return;on=true;d0=dist(e.touches)||1;sc=1;mx=1;const r=m.getBoundingClientRect();
+  m.classList.remove('pzt');m.style.transformOrigin=((e.touches[0].clientX+e.touches[1].clientX)/2-r.left)+'px '+((e.touches[0].clientY+e.touches[1].clientY)/2-r.top)+'px';
+  const f=fsvg();if(f)f.parentElement.classList.remove('val')},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!on||e.touches.length<2)return;e.preventDefault();sc=Math.min(3,Math.max(1,dist(e.touches)/d0));mx=Math.max(mx,sc);
+  m.style.transform='scale('+sc+')';const f=fsvg();if(f){f.style.transition='none';f.style.transform='translateY('+(-(sc-1)*80)+'px) rotate('+((sc-1)*-14)+'deg)'}},{passive:false});
+ const los=e=>{if(!on||e.touches.length>=2)return;on=false;m.classList.add('pzt');m.style.transform='';
+  const f=fsvg();if(f){const up=Math.min(-70,-(sc-1)*80);f.style.transform='';f.style.transition='';
+   if(mx>1.1){const fb=f.parentElement;f.style.setProperty('--up',up+'px');fb.classList.remove('val');void fb.offsetWidth;fb.classList.add('val');clearTimeout(los.t);los.t=setTimeout(()=>fb.classList.remove('val'),1000)}}
+  if(mx>1.15&&window.arZoomTel)arZoomTel();sc=1;setTimeout(()=>m.classList.remove('pzt'),500)};
+ document.addEventListener('touchend',los);document.addEventListener('touchcancel',los)}
 // eerste keer Bonussen: winkels kiezen
 function arWinkVraag(){if(ls.get('br-winkvraag',false))return;ls.set('br-winkvraag',true);
  setTimeout(()=>{try{tip('winkels','Bij welke winkels kom je? Zet de winkels uit waar je nooit komt. Dan klopt de vergelijking beter.',[['Kies winkels',()=>{openInst();setTimeout(()=>{const w=$('#iwink');if(w&&w.getAttribute('aria-expanded')!=='true')w.click()},150)}],'later'],true)}catch(e){}},900)}
