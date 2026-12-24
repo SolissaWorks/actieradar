@@ -1220,8 +1220,27 @@ function ranked(t){const ws=words(t),qn=norm(t),lw=ws[ws.length-1]||'';
  return r.sort((a,b)=>b.s-a.s)}
 let keuze=ls.get('br-keuze',{});
 const mcache=new Map();
+// ---- PROEF: hoort dit product echt bij wat je typte?
+const PNIET='gevuld gevulde coupon cadeaukaart apparaat schaaf snijder houder haverdrink vochtig smaak geurkaars geurverspreider wasparfum speelgoed kookboek diervoer dieren sausje shot likeur smoothie groentesmoothie cadeautas luis pita rosewood dagschotel ovenschotel stamppot kroketje'.split(' ');
+const PMERK='croky lays doritos pringles cheetos duyvis hertog magnum'.split(' ');
+const PPER={spinazie:'quiche',bloem:'lenor luchtverf wasverz geurbooster bloemen fromage chevre bloemkool',komkommer:'spinazie salade',kokosmelk:'soda special',cola:'berenburg pandy daniels',wraps:'zalm zalmwraps',croissants:'deeg croissantdeeg',shampoo:'droogshampoo hond',pizza:'topping bodems kaas',koffie:'ice ijskoffie ijs iced cappuccino latte macchiato creamer melk koek filterzakjes filters caramel wiener choco',eieren:'salade paas chocolade koek',ei:'salade paas chocolade',gehakt:'broodje pizzatopping vivera gehaktballetje plantaardig vegan vega vegetarisch rulgehakt kruiden mix',havermout:'drink sugar koek',ham:'pizza salade kaas croissant',kaas:'grillworst ovengratin geiten brie yopokki pizza chips saus salade broodje stengels fondue koek vegan smeer',chocolade:'ijs melk pasta drink',ketchup:'augurk augurken chips',brood:'stok stokbrood knoflook beschuit mix trommel beleg croutons rogge roggebrood',appels:'druif dubbelfrisss peer gestoofde gember sap moes taart flap',appel:'gember sap moes taart flap',tomaten:'saus soep puree blokjes gezeefd gepeld ketchup pizza gedroogde',thee:'ice ijsthee doek lepel licht',paprika:'groentespread tuc poeder chips saus gegrild',uien:'gebakken ringen soep',aardappelen:'zoete aardappelsterren airfryer puree schijfjes gratin salade specialiteit',knoflook:'garnalen paturain hummus champignons saus brood poeder boter croutons',champignons:'soep saus',bananen:'split venz chips brood shake',kipfilet:'burger krokante gourmet salade vegan beleg broodbeleg',zalm:'bot kattenvoer salade wrap wrapje quiche',melk:'chocolade karne kokos koffie amandel haver soja rijst poeder reep',boter:'pinda koek waffle wafel croissant',rijst:'hazelnootpasta wafel wafels melk pap azijn noten salade',pasta:'speculoos kruidenpasta crunchy miso harissa caramel caramelpasta kerrie pesto saus salade tand hazelnoot choco',suiker:'tonic royal appelmoes digestive gelei vrij klontjes vanille basterd',water:'micellair tonijn tonijnstukken soda meloen ijs kers',friet:'halloumi saus kruiden',wortels:'taart sap',yoghurt:'drink dressing saus reep',olie:'tonijnfilets duopasta frito tomato hout vitamine davitamon olijven cerignola bad'};
+const pokC=new Map();
+function pOk(q,pn){const key=q+'|'+pn;let v=pokC.get(key);if(v!==undefined)return v;v=pOk0(norm(q),norm(pn));if(pokC.size<60000)pokC.set(key,v);return v}
+function pOk0(q,pn){const qw=q.split(/[^a-z0-9]+/).filter(x=>x.length>1),pw=pn.split(/[^a-z0-9]+/).filter(Boolean);if(!qw.length||!pw.length)return true;
+ const w=qw[qw.length-1],sw=stem(w),inQ=x=>q.includes(x),heeft=m=>pw.some(x=>x===m||(m.length>=4&&(x.startsWith(m)||x.endsWith(m))));
+ const VERV=/^(s|n|en|es|tjes|jes|capsules?|pads?|poeder|bonen|cups?|blokjes?|plakken|schijfjes|rollen?|tabletten|delen|reepjes|stukjes|vlokken|filet|filets|zakjes|puntjes|bol(len)?|spray|stick|roller|gel|melk)$/;
+ const vol=pw.some(x=>x===w||stem(x)===sw||(w.length>=4&&x.endsWith(w))||(sw.length>=4&&x.endsWith(sw))),deel=pw.some(x=>w.length>=4&&x.startsWith(w)&&VERV.test(x.slice(w.length))),fout=pw.some(x=>w.length>=4&&x.startsWith(w)&&x!==w),rel=vol||deel;if(!rel&&fout)return false;
+ if(PNIET.some(m=>heeft(m)&&!inQ(m)))return false;
+ const cq=catOf(q),cp=catOf(pn),NG='Niet geclassificeerd';
+ if(cq!=='Snoep & chips'&&PMERK.some(m=>pw.includes(m)&&!inQ(m)))return false;
+ for(const k of [w,q]){const l=PPER[k];if(l&&l.split(' ').some(m=>heeft(m)&&!inQ(m)))return false}
+ if(!rel&&qw.length===1)return cq!==NG&&cq===cp;
+ if(cq!==NG&&cp!==NG&&cq!==cp)return false;
+ if(cq==='Fruit & groenten'&&qw.length===1&&pw.includes('en'))return false;
+ return true}
+
 function match(n){const key=norm(n);if(mcache.has(key))return mcache.get(key);let res;const k=keuze[key];
- if(k==='-')res=[];else{const p=k&&P.find(p=>p.n===k);if(p)res=[p];else{const r=ranked(n);if(!r.length)res=[];else{const top=r[0].s;res=r.filter(x=>x.s>=top-0.01).map(x=>x.p)}}}
+ if(k==='-')res=[];else{const p=k&&P.find(p=>p.n===k);if(p)res=[p];else{const r=ranked(n).filter(x=>pOk(n,x.p.n));if(!r.length)res=[];else{const top=r[0].s;res=r.filter(x=>x.s>=top-0.01).map(x=>x.p)}}}
  mcache.set(key,res);return res}
 // lijkt het op iets? voor "bedoel je misschien"
 function lookalikes(n){const ws=words(n);if(!ws.length)return[];
@@ -1666,7 +1685,7 @@ function planPrijs(P_){const d=vandaag(),open=new Set(items.filter(i=>!i.done).m
  return{t:Math.round(t*100)/100,n,m}}
 function lijstTot(open,bar){if(!open.length&&!bar)return'';const {t,n}=lijstPrijs(),z=open.length-n;return `<div class="ltot${bar?' met':''}" role="status">${bar?`<div class="ltb">${bar}</div>`:''}${open.length?`<div class="ltr"><span><b>Totaal op je lijst</b><small>${open.length} ${open.length===1?'item':'items'}${z?' · '+z+' zonder prijs':''}</small></span><b class="lt">${t>0?'≈ '+eur(t):'geen prijs'}</b></div>`:''}</div>`}
 function lijstPrijs(){let t=0,n=0;items.filter(i=>!i.done).forEach(i=>{if(epVan(i)){t+=epVan(i)*qOf(i);n++;return}const r={i,m:match(i.n)};const b=cheapest(r);if(b){t+=kost(b.x,qOf(i),r);n++}});return{t,n}}
-function bespVoor(i){const r={i,m:match(i.n)};const b=cheapest(r),q=qOf(i);if(epVan(i))return{v:0,p:Math.round(epVan(i)*q*100)/100};return{v:b?Math.round(bespQ(r,b.x,q)*100)/100:0,p:b?Math.round(kost(b.x,q,r)*100)/100:0}}
+function bespVoor(i){if(i.done&&i.pkp!=null)return{v:i.pkv||0,p:i.pkp};const r={i,m:match(i.n)};const b=cheapest(r),q=qOf(i);if(epVan(i))return{v:0,p:Math.round(epVan(i)*q*100)/100};return{v:b?Math.round(bespQ(r,b.x,q)*100)/100:0,p:b?Math.round(kost(b.x,q,r)*100)/100:0}}
 function saveSpaar(){spaar=spaar.slice(-600);uitg=uitg.slice(-800);koop=koop.slice(-1500);ls.set('br-koop',koop);ls.set('br-spaar',spaar);ls.set('br-uitg',uitg);ls.set('br-freq',freq);ls.set('br-bud',bud);{const g=dstr(new Date(Date.now()-14*864e5));for(const k in plan)if(k<g||(!plan[k].note&&!(plan[k].items||[]).length))delete plan[k]}ls.set('br-plan',plan);
  if(db&&uid)db.doc('data/users/'+uid+'/spaar').set({log:spaar,uitg,freq,bud,koop,plan,punten,outfit,rondes,eigen:eigen.map(r=>{const{added,al,...x}=r;return x})}).catch(()=>{})}
 function noteCheck(i){const k=norm(i.n);
@@ -2101,8 +2120,8 @@ function asPrices(n,mk){if(!AS)return null;{const nn=norm(n).trim();if(SYN[nn])n
  const qs=words(n),res={};if(qs.length){const last=qs[qs.length-1],per={};
   const qst=qs.map(stem);for(const e of asCand(qs,qst)){let sc=0,ok=true;const est=e.st||(e.st=e.w.map(x=>x?stem(x):''));for(let qi=0;qi<qs.length;qi++){const w=qs[qi],sw=qst[qi];let m=0;for(let j=0;j<e.w.length;j++){const x=e.w[j],sx=est[j];const v=(x===w||(sx.length>=3&&sx===sw))?3:(w.length>=4&&x.length>w.length+2&&(x.endsWith(w)||sx.endsWith(sw)))?2:x.startsWith(w)?1:0;if(v>m){m=v;if(m===3)break}}if(!m){ok=false;break}sc+=m}
    if(ok){const qset=qs.join(' ');for(const x of e.w){if(!x||qs.some(w=>x===w||w.includes(x)))continue;if(ANDERS.some(a=>x.includes(a)&&!qset.includes(a))){sc-=5;break}}if(sc<=0)continue}
-   if(!ok)continue;const lw=e.w.filter(Boolean).pop()||'';if(lw===last||stem(lw)===stem(last))sc+=2;sc-=0.25*Math.max(0,e.w.filter(Boolean).length-qs.length);
-   e.o.forEach(o=>{if(mk&&!(mk==='huismerk'?isHuis(e.n,o.c):mk==='a-merk'?!isHuis(e.n,o.c):norm(e.n).includes(norm(mk))))return;const L=per[o.c]||(per[o.c]={b:-1,l:[]});if(sc>L.b){L.b=sc;L.l=[]}if(sc===L.b&&L.l.length<40)L.l.push({p:o.p,pn:e.n+(e.s?' ('+e.s+')':'')})})}
+   if(!ok||!pOk(n,e.n))continue;const lw=e.w.filter(Boolean).pop()||'';if(lw===last||stem(lw)===stem(last))sc+=2;sc-=0.25*Math.max(0,e.w.filter(Boolean).length-qs.length);
+   e.o.forEach(o=>{if(o.p<0.1)return;if(mk&&!(mk==='huismerk'?isHuis(e.n,o.c):mk==='a-merk'?!isHuis(e.n,o.c):norm(e.n).includes(norm(mk))))return;const L=per[o.c]||(per[o.c]={b:-1,l:[]});if(sc>L.b){L.b=sc;L.l=[]}if(sc===L.b&&L.l.length<40)L.l.push({p:o.p,pn:e.n+(e.s?' ('+e.s+')':'')})})}
   // per winkel: de best passende producten, en daarvan de middelste prijs (niet het kleinste of grootste pak)
   for(const c in per){const l=per[c].l.sort((x,y)=>x.p-y.p);res[c]=l[Math.floor((l.length-1)/2)]}}
  asCache.set(k,res);return res}
@@ -2141,7 +2160,7 @@ function srcTxt(x,c){if(!x)return scope==='bonus'?'Niet in de bonus bij deze win
 function dealN(d){d=String(d||'').toLowerCase();let m=d.match(/(\d+)\s*\+\s*(\d+)\s*gratis/);if(m)return{N:+m[1]+ +m[2],pay:+m[1],gratis:1};
  if(/2e\s*(?:artikel\s*)?gratis|tweede\s*gratis/.test(d))return{N:2,pay:1,gratis:1};if(/2e\s*(?:artikel\s*)?halve\s*prijs|tweede\s*halve/.test(d))return{N:2,pay:1.5,gratis:1};
  m=d.match(/(\d+)\s*(?:stuks\s*)?voor\s*€/);if(m&&+m[1]>1)return{N:+m[1],pay:null};return null}
-function normPrijs(x,r,dn){const reg=x.reg>0?x.reg:0;if(dn&&dn.gratis)return x.p*dn.N/dn.pay;return reg>x.p&&reg<=x.p*2?reg:0}
+function normPrijs(x,r,dn){const reg=x.reg>0?x.reg:0;if(dn&&dn.gratis)return x.p*dn.N/dn.pay;return reg>x.p&&reg<=x.p*(dn&&dn.N>1?4:2)?reg:0}
 function kost(x,q,r){if(!x)return 0;if(x.src!=='bonus')return x.p*q;const dn=dealN(x.d);if(!dn||dn.N<=1)return x.p*q;const full=Math.floor(q/dn.N)*dn.N,rest=q-full,nm=normPrijs(x,r,dn)||x.p;return full*x.p+rest*nm}
 function bespQ(r,x,q){if(!x||x.src!=='bonus')return 0;const dn=dealN(x.d),nm=normPrijs(x,r,dn);if(!nm)return besp(r,x)*q;return Math.max(0,nm*q-kost(x,q,r))}
 function dealTip(x,q){if(!x||x.src!=='bonus')return'';const dn=dealN(x.d);if(!dn||dn.N<=1)return'';const rest=q%dn.N;if(!rest)return`<span class="dtip ok">✓ actie telt mee</span>`;const nog=dn.N-rest;return`<span class="dtip">+${nog} erbij = actie</span>`}
@@ -3080,46 +3099,76 @@ async function saveList(){
 setStore('Pasjes worden op dit apparaat bewaard.');
 renderChains();renderList();renderCards();
 const h0=location.hash.slice(1);if(tabs.includes(h0))show(h0);
-// ---- PROEF: thuis een notitieblok, in de winkel afvinken (1 of 2 winkels)
+// ---- PROEF: opschrijven, winkel kiezen (bij Besparen), afvinken
 document.documentElement.classList.add('notitie');
-let pWs=ls.get('br-proefw',[]),pTab=0,pIds=new Set(ls.get('br-proefi',[]));
-const pR=i=>({i,m:match(i.n)});
-const pK=(i,c)=>{if(epVan(i))return{k:epVan(i)*qOf(i),x:{src:'eigen',pn:''}};const r=pR(i),x=prijsBij(r,c);if(x)return{k:kost(x,qOf(i),r),x};const e=est(r);return e?{k:e.p*qOf(i),x:e}:null};
+let pWs=ls.get('br-proefw',[]),pTab=0,pIds=new Set(ls.get('br-proefi',[])),pHm=ls.get('br-proefhm',true)!==false,pMeer=false,pUit=new Set(),pBezig=false;
+// wat kost dit product bij deze winkel? bonus, merk en huismerk naast elkaar
+function pK(i,c){const q=qOf(i),r={i,m:match(i.n)};if(epVan(i))return{k:epVan(i)*q,x:{src:'eigen',pn:'je eigen prijs'}};
+ const z=(x,h)=>x&&{x,k:kost(x,q,r),h:!!h},x0=prijsBij(r,c);
+ if(i.mk){if(x0)return{...z(x0),bo:x0.src==='bonus'?z(x0):null};const e=est(r);return e?{k:e.p*q,x:e}:null}
+ let bo=null,bh=null;r.m.forEach(p=>p.o.forEach(o=>{if(o.c!==c)return;const h=o.m==='huismerk'||isHuis(p.n,c),y=z({p:o.p,src:'bonus',d:o.d,k:o.k,m:o.m,pn:p.n,reg:p.reg,re:p.re},h);if(h){if(!bh||y.k<bh.k)bh=y}else if(!bo||y.k<bo.k)bo=y}));
+ const nr=mk=>{const a=asPrices(i.n,mk);return a&&a[c]?{p:a[c].p,src:'normaal',pn:a[c].pn}:null};
+ const H=z(nr('huismerk'),1),M=z(nr('a-merk')),A=z(nr()),E=x0&&x0.src==='normaal'?z(x0):null;
+ // even groot of groter pak nodig om te winnen: per kilo of liter mag het niet duurder zijn
+ const lager=(a,b)=>{if(!b)return true;if(!a||!(a.k<b.k-.001))return false;const u=qty(a.x.pn),v=qty(b.x.pn);return !(u&&v&&u.u===v.u&&perK(a.k,u)>perK(b.k,v)*1.02)};
+ let huis=H;if(bh&&(!huis||bh.k<=huis.k))huis=bh;const merk=bo||M||E||(A&&!isHuis(A.x.pn,c)?A:null);
+ const wil=i.pm||(pHm?'laagst':'merk');let g=wil==='bonus'&&(bo||bh)?bo||bh:wil==='bonus'?(pHm&&lager(huis,merk)?huis:merk||huis):wil==='huis'?huis||merk:wil==='merk'?merk||huis:merk&&huis?(lager(huis,merk)?huis:merk):merk||huis;g=g||A;
+ if(!g){const e=est(r);return e?{k:e.p*q,x:e}:null}
+ const an=g===huis?merk:huis,b=bo||bh;return{...g,bo:b,an:an&&an!==g?an:null,lg:an&&lager(an,g)}}
 const pEcht=z=>z&&z.x.src!=='schatting';
+const pAct=x=>{if(!x)return'';const a=actKort(x.d);if(a)return a.replace(/(\d)\s*\+\s*(\d)/,'$1+$2');return x.reg>x.p*1.04&&x.reg<=x.p*4?Math.round((1-x.p/x.reg)*100)+'% korting':'aanbieding'};
+const pWinst=b=>{const x=b.x;return x.reg>x.p&&x.reg<=x.p*4?1-x.p/x.reg:dealN(x.d)?.gratis?.4:0};
 function pDeel(i,ws){if(ws.length<2)return ws[0];if(i.done&&i.pw&&ws.includes(i.pw))return i.pw;const a=pK(i,ws[0]),b=pK(i,ws[1]);if(!pEcht(b))return ws[0];if(!pEcht(a))return ws[1];return b.k<a.k-.001?ws[1]:ws[0]}
-function pOpties(){const op=items.filter(i=>!i.done),cs=[...on].filter(c=>CH[c]),T=new Map(op.map(i=>[i.id,Object.fromEntries(cs.map(c=>[c,pK(i,c)]))]));
- const een=cs.map(c=>{let t=0,g=0;op.forEach(i=>{const z=T.get(i.id)[c];if(z)t+=z.k;if(!pEcht(z))g++});return{ws:[c],t,g}}).filter(o=>o.g<op.length).sort((a,b)=>a.g-b.g>op.length/3?1:b.g-a.g>op.length/3?-1:a.t-b.t);
- let twee=null;for(let a=0;a<cs.length;a++)for(let b=a+1;b<cs.length;b++){let t=0,g=0,na=0,nb=0;op.forEach(i=>{const x=T.get(i.id)[cs[a]],y=T.get(i.id)[cs[b]],ex=pEcht(x),ey=pEcht(y);if(!ex&&!ey){if(x)t+=x.k;g++;na++;return}if(!ex||(ey&&y.k<x.k-.001)){t+=y.k;nb++}else{t+=x.k;na++}});if(na&&nb&&(!twee||g<twee.g||(g===twee.g&&t<twee.t)))twee={ws:[cs[a],cs[b]],t,g}}
- if(twee&&een[0]&&!(een[0].t-twee.t>=1))twee=null;return{een,twee}}
+function pOpties(){const op=items.filter(i=>!i.done),cs=[...on].filter(c=>CH[c]),T=new Map(op.map(i=>[i.id,Object.fromEntries(cs.map(c=>[c,pK(i,c)]))])),half=op.length/2;
+ let een=cs.map(c=>{let t=0,g=0;const b=[];op.forEach(i=>{const z=T.get(i.id)[c];if(z){t+=z.k;if(z.bo)b.push({i,b:z.bo})}if(!pEcht(z))g++});b.sort((x,y)=>pWinst(y.b)-pWinst(x.b));return{ws:[c],t,g,b}}).filter(o=>o.g<op.length);
+ een.sort((a,b)=>(a.g>half)-(b.g>half)||a.t-b.t);
+ let twee=null;for(let a=0;a<cs.length;a++)for(let b=a+1;b<cs.length;b++){let t=0,g=0,na=0,nb=0;const B=[];op.forEach(i=>{const x=T.get(i.id)[cs[a]],y=T.get(i.id)[cs[b]],ex=pEcht(x),ey=pEcht(y);if(!ex&&!ey){if(x)t+=x.k;g++;na++;return}const w=!ex||(ey&&y.k<x.k-.001)?y:x;w===y?nb++:na++;t+=w.k;if(w.bo)B.push({i,b:w.bo})});if(na&&nb&&(!twee||g<twee.g||(g===twee.g&&t<twee.t)))twee={ws:[cs[a],cs[b]],t,g,b:B}}
+ if(twee&&een[0]&&!(een[0].t-twee.t>=1))twee=null;if(twee)twee.b.sort((x,y)=>pWinst(y.b)-pWinst(x.b));
+ const mb=een.reduce((m,o)=>o.g<=half&&(!m||o.b.length>m.b.length)?o:m,null);return{een,twee,mb:mb&&mb.b.length>1?mb:null}}
 const pGo=document.createElement('button');pGo.type='button';pGo.id='pgo';
-const pSh=document.createElement('div');pSh.id='pwk';pSh.hidden=true;
-const pSt=document.createElement('div');pSt.id='pst';pSt.hidden=true;document.body.append(pSh,pSt);
-$('#groups').after(pGo);
-function pKnop(){const n=items.filter(i=>!i.done).length;pGo.hidden=!n&&!pWs.length;pGo.innerHTML=pWs.length?`Verder met boodschappen<small>Bij ${pWs.map(c=>esc(CH[c].n)).join(' en ')}</small>`:'Ik ga boodschappen doen<small>Kies je winkel en vink af</small>'}
-let pMeer=false;
-async function pKies(){pSh.hidden=false;pSh.innerHTML='<div class="vel" role="dialog" aria-modal="true" aria-label="Naar welke winkel?"><h2>Naar welke winkel?</h2><p>Even de prijzen ophalen…</p></div>';if(!AS){loadAS();for(let k=0;k<60&&!AS;k++)await new Promise(r=>setTimeout(r,100))}else await new Promise(r=>setTimeout(r,30));if(pSh.hidden)return;
- const{een,twee}=pOpties(),b0=een[0],rij=(o,best,sub)=>`<button type="button" class="pw${best?' best':''}" data-pw="${o.ws.join(',')}"><span class="a">${o.ws.map(c=>esc(CH[c].n)).join(' + ')}<small>${sub}${o.g?` · ${o.g} zonder prijs hier`:''}</small></span><b>≈ ${eur(o.t)}</b></button>`,km=c=>{const k=kmTxt(kmVan(c));return k?' · '+k:''};
- pSh.firstChild.innerHTML=`<h2>Naar welke winkel?</h2><p>Dit kost je hele lijst daar ongeveer.</p>${b0?(pMeer?een:een.slice(0,3)).map((o,k)=>rij(o,!k,(k?(o.t-b0.t>.004?eur(o.t-b0.t)+' duurder':'minder prijzen bekend'):'goedkoopst in één winkel')+km(o.ws[0]))).join(''):'<p>Er zijn geen prijzen gevonden voor je lijst.</p>'}${twee?rij(twee,true,'twee winkels · scheelt '+eur(b0.t-twee.t)):''}${!pMeer&&een.length>3?'<button type="button" class="sl" data-pm="1">Toon alle winkels</button>':''}<button type="button" class="sl" data-px="1">Nog niet</button>`}
+const pKz=document.createElement('div');pKz.id='pkz';const pVg=document.createElement('button');pVg.type='button';pVg.id='pvg';
+const pSt=document.createElement('div');pSt.id='pst';pSt.hidden=true;document.body.append(pSt);
+$('#groups').after(pGo);$('#v-best').prepend(pKz,pVg);
+function pKnop(){const op=items.filter(i=>!i.done),n=op.filter(i=>match(i.n).some(p=>p.o.some(o=>on.has(o.c)&&mkOk(o,i.mk)))).length;pGo.hidden=!op.length&&!pWs.length;const h=pWs.length?`Verder met boodschappen<small>Bij ${pWs.map(c=>esc(CH[c].n)).join(' en ')}</small>`:`Kies je winkel<small>${n?`${n} van je ${op.length} ${n===1?'product is':'producten zijn'} ergens in de bonus`:'Zie wat je lijst per winkel kost'}</small>`;if(pGo.innerHTML!==h)pGo.innerHTML=h}
+function pVglTxt(){const v=document.documentElement.classList.contains('vgl');pVg.textContent=v?'Terug naar winkel kiezen':'Vergelijk per product';pVg.setAttribute('aria-expanded',v)}
+async function pKies(){if($('#v-best').hidden)return;const op=items.filter(i=>!i.done);$('#sub').textContent='Kies waar je boodschappen doet';pVglTxt();
+ if(!op.length){pKz.innerHTML='<h2>Waar ga je heen?</h2><p>Zet eerst iets op je lijst. Dan zie je hier wat het per winkel kost.</p>';return}
+ if(!AS){if(pBezig)return;pBezig=true;pKz.innerHTML='<h2>Waar ga je heen?</h2><p role="status">Even de prijzen ophalen…</p>';loadAS();for(let k=0;k<100&&!AS;k++)await new Promise(r=>setTimeout(r,100));pBezig=false;if($('#v-best').hidden)return}
+ const{een,twee,mb}=pOpties(),b0=een[0],km=c=>{const k=kmTxt(kmVan(c));return k||''};
+ let lijst=pMeer?een:een.slice(0,3);if(!pMeer&&mb&&!lijst.includes(mb))lijst=[een[0],een[1],mb];
+ const kaart=(o,lab,cl)=>{const id=o.ws.join(','),all=pUit.has(id),B=all?o.b:o.b.slice(0,2),rest=o.b.length-2;return `<div class="pw ${cl}"><button type="button" class="kz" data-pw="${id}"><span class="lb">${lab.map(l=>`<em>${l}</em>`).join('')}</span><span class="r1"><b>${o.ws.map(c=>esc(CH[c].n)).join(' + ')}${o.ws.length<2&&km(o.ws[0])?`<small>${km(o.ws[0])}</small>`:''}</b><i>≈ ${eur(o.t)}</i></span><span class="bz">${o.b.length?`${o.b.length} van je ${op.length} in de bonus`:'Niets van je lijst in de bonus'}</span>${B.map(y=>`<span class="ax"><span>${esc(y.i.n)}</span><em>${esc(pAct(y.b.x))}</em></span>`).join('')}${o.g?`<span class="gs">${o.g} ${o.g===1?'prijs':'prijzen'} geschat</span>`:''}</button>${rest>0?`<button type="button" class="mr" data-pa="${id}" aria-expanded="${all}">${all?'Minder acties':`Nog ${rest} ${rest===1?'actie':'acties'}`}</button>`:''}</div>`};
+ pKz.innerHTML=`<h2>Waar ga je heen?</h2><button type="button" class="hms" role="switch" aria-checked="${pHm}" data-phm="1"><span>Huismerk is ook goed</span><i class="tg"></i></button>${lijst.map(o=>{const l=[];if(o===b0)l.push('Goedkoopst');if(o===mb)l.push('Meeste bonussen');return kaart(o,l,o===b0?'g':o===mb?'m':'')}).join('')||'<p>Er zijn geen prijzen gevonden voor je lijst.</p>'}${twee?kaart(twee,[`Twee winkels · scheelt ${eur(b0.t-twee.t)}`],'g'):''}${!pMeer&&een.length>lijst.length?'<button type="button" class="sl" data-pm="1">Toon alle winkels</button>':''}`}
 function pBewaar(){ls.set('br-proefw',pWs);ls.set('br-proefi',[...pIds])}
-function pStart(ws){const al=pWs.length;pWs=ws;pTab=0;if(!al)pIds=new Set(items.filter(i=>!i.done).map(i=>i.id));pBewaar();pSh.hidden=true;pSt.hidden=false;document.body.style.overflow='hidden';pToon();pKnop()}
+function pStart(ws){const al=pWs.length;pWs=ws;pTab=0;if(!al)pIds=new Set(items.filter(i=>!i.done).map(i=>i.id));pBewaar();pSt.hidden=false;document.body.style.overflow='hidden';pToon();pKnop();if(!AS){loadAS();(async()=>{for(let k=0;k<100&&!AS;k++)await new Promise(r=>setTimeout(r,100));if(AS&&!pSt.hidden)pToon()})()}}
 function pDicht(){pSt.hidden=true;document.body.style.overflow='';renderList();pKnop()}
-function pToon(){const al=items.filter(i=>!i.done||pIds.has(i.id)),klaar=al.filter(i=>i.done).length,per=pWs.map(c=>al.filter(i=>pDeel(i,pWs)===c));if(pTab>=pWs.length)pTab=0;const c=pWs[pTab],mijn=per[pTab]||[],op=mijn.filter(i=>!i.done),af=mijn.filter(i=>i.done),ander=pWs.length>1?1-pTab:-1,openA=ander<0?0:per[ander].filter(i=>!i.done).length;
+function pToon(){if(!pWs.length)return;const al=items.filter(i=>!i.done||pIds.has(i.id)),klaar=al.filter(i=>i.done).length,per=pWs.map(c=>al.filter(i=>pDeel(i,pWs)===c));if(pTab>=pWs.length)pTab=0;const c=pWs[pTab],mijn=per[pTab]||[],op=mijn.filter(i=>!i.done),af=mijn.filter(i=>i.done),ander=pWs.length>1?1-pTab:-1,openA=ander<0?0:per[ander].filter(i=>!i.done).length;
  let tot=0;al.forEach(i=>{const z=pK(i,pDeel(i,pWs));if(z)tot+=z.k});
  const ord=[...CATN,'Niet geclassificeerd'];op.sort((a,b)=>ord.indexOf(catOf(a.n))-ord.indexOf(catOf(b.n)));
- const rij=i=>{const z=pK(i,c),bo=z&&z.x.src==='bonus',q=qOf(i),act=bo?actKort(z.x.d):'';return `<button type="button" class="rg" role="checkbox" aria-checked="${!!i.done}" data-pv="${esc(i.id)}"><span class="o" aria-hidden="true">✓</span><span class="m"><span>${esc(i.n)}${q>1?' '+q+'×':''}</span><small>${bo?`<span class="ac">${esc(act||'bonus')}</span> · `:''}${!z?'geen prijs bekend':z.x.src==='schatting'?'geschat, geen prijs bij deze winkel':esc(z.x.pn||'')}</small></span>${z?`<span class="pz${bo?' bo':''}">${z.x.src==='schatting'?'≈ ':''}${eur(z.k)}</span>`:''}</button>`};
- const y=pSt.querySelector('.li')?.scrollTop||0,door=!op.length&&openA;
+ const Z=new Map(mijn.map(i=>[i.id,pK(i,c)])),rij=i=>{const z=Z.get(i.id),bo=z&&z.x.src==='bonus',q=qOf(i),dn=bo&&dealN(z.x.d),vol=dn&&dn.N>1&&q%dn.N?Math.ceil(q/dn.N)*dn.N:0,id=esc(i.id);let ex='';
+  if(!i.done&&z){if(vol)ex+=`<button type="button" data-pv2="${id}|${vol}">Neem er ${vol} voor de actie</button>`;
+   if(!i.mk){const nb=z.bo&&z.x.src!=='bonus';if(nb)ex+=`<button type="button" data-pmk="${id}|bonus"><span class="ac">Bonus: ${esc(pAct(z.bo.x))}</span> ${esc(z.bo.x.pn)} · ${eur(z.bo.k)}</button>`;
+    if(i.pm){const d=pK({...i,pm:undefined},c);if(d&&d.x.pn!==z.x.pn)ex+=`<button type="button" data-pmk="${id}|">Terug naar ${esc(d.x.pn)} · ${eur(d.k)}</button>`}
+    else if(z.an&&z.an.h&&z.lg)ex+=`<button type="button" data-pmk="${id}|huis">Huismerk goedkoper: <b>${eur(z.an.k)}</b></button>`}}
+  return `<div class="prg${z&&z.bo&&!i.done?' pbon':''}"><button type="button" class="ht" role="checkbox" aria-checked="${!!i.done}" data-pv="${id}"><span class="o" aria-hidden="true">✓</span><span class="m"><span>${esc(i.n)}${q>1?' '+q+'×':''}</span>${bo?`<span class="ac">${esc(pAct(z.x))}${z.x.k?' · met kaart':''}</span>`:''}<small>${!z?'geen prijs bekend':z.x.src==='schatting'?'geschat, geen prijs bij deze winkel':esc(z.x.pn||'')}</small></span>${z?`<span class="pz${bo?' bo':''}">${z.x.src==='schatting'?'≈ ':''}${eur(z.k)}</span>`:''}</button>${ex?`<div class="ex">${ex}</div>`:''}</div>`};
+ const inB=op.filter(i=>Z.get(i.id)&&Z.get(i.id).bo),geen=op.filter(i=>!inB.includes(i)),y=pSt.querySelector('.li')?.scrollTop||0,door=!op.length&&openA;
  pSt.innerHTML=`<div class="pk"><div><h2>Bij ${esc(CH[c].n)}<small>${klaar} van de ${al.length} in je mandje</small></h2><button type="button" data-pa="1">Andere winkel</button><button type="button" data-pt="1" aria-label="Terug naar je lijst">✕</button></div></div><div class="bk"><i style="width:${al.length?Math.round(klaar/al.length*100):0}%"></i></div>
- <div class="li">${pWs.length>1?`<div class="tb">${pWs.map((w,k)=>`<button type="button" data-ptab="${k}" aria-pressed="${k===pTab}">${esc(CH[w].n)} · ${per[k].filter(i=>!i.done).length}</button>`).join('')}</div>`:''}${op.map(rij).join('')}${!op.length?`<div class="nt" role="status">${openA?`Klaar bij ${esc(CH[c].n)}! Nog ${openA} bij ${esc(CH[pWs[ander]].n)}.`:'Je hebt alles! Tik op Klaar.'}</div>`:''}${af.length?`<h3>In je mandje</h3>${af.map(rij).join('')}`:''}</div>
+ <div class="li">${pWs.length>1?`<div class="tb">${pWs.map((w,k)=>`<button type="button" data-ptab="${k}" aria-pressed="${k===pTab}">${esc(CH[w].n)} · ${per[k].filter(i=>!i.done).length}</button>`).join('')}</div>`:''}${inB.length?`<h3>In de bonus</h3>${inB.map(rij).join('')}`:''}${geen.length?`${inB.length?'<h3>Gewone prijs</h3>':''}${geen.map(rij).join('')}`:''}${!op.length?`<div class="nt" role="status">${openA?`Klaar bij ${esc(CH[c].n)}! Nog ${openA} bij ${esc(CH[pWs[ander]].n)}.`:'Je hebt alles! Tik op Klaar.'}</div>`:''}${af.length?`<h3>In je mandje</h3>${af.map(rij).join('')}`:''}</div>
  <div class="vt"><div><span>Totaal${pWs.length>1?' bij twee winkels':''}<b>≈ ${eur(tot)}</b></span>${door?`<button type="button" data-ptab="${ander}">Door naar ${esc(CH[pWs[ander]].n)}</button>`:'<button type="button" data-pk="1">Klaar</button>'}</div></div>`;pSt.querySelector('.li').scrollTop=y}
-pGo.addEventListener('click',()=>{pMeer=false;if(pWs.length)pStart(pWs);else pKies()});
-pSh.addEventListener('click',e=>{if(e.target===pSh||e.target.closest('[data-px]')){pSh.hidden=true;return}if(e.target.closest('[data-pm]')){pMeer=true;pKies();return}const w=e.target.closest('[data-pw]');if(w)pStart(w.dataset.pw.split(','))});
-pSt.addEventListener('click',e=>{const v=e.target.closest('[data-pv]');if(v){const i=items.find(x=>x.id===v.dataset.pv);if(!i)return;const c=pWs[pTab];i.done=!i.done;i.door=naam||'';if(i.done){i.pw=c;if(!i.w){i.w=c;i.pz=1}}noteCheck(i);if(!i.done){if(i.pz)delete i.w;delete i.pz;delete i.pw}pIds.add(i.id);pBewaar();persist();pToon();const n=pSt.querySelector(`[data-pv="${CSS.escape(i.id)}"]`);if(n)n.focus({preventScroll:true});return}
- const t=e.target.closest('[data-ptab]');if(t){pTab=+t.dataset.ptab;pToon();pSt.querySelector('.li').scrollTop=0;return}
- if(e.target.closest('[data-pa]')){pMeer=false;pKies();return}if(e.target.closest('[data-pt]')){pDicht();return}
- if(e.target.closest('[data-pk]')){pWs=[];pIds=new Set();pBewaar();if(items.some(i=>i.done))afrOpen=true;pDicht()}});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!pSh.hidden)pSh.hidden=true;else if(!pSt.hidden)pDicht()});
-new MutationObserver(()=>{pKnop();if(!pSt.hidden&&!pSt.contains(document.activeElement))pToon()}).observe($('#groups'),{childList:true});
-pWs=pWs.filter(c=>CH[c]);pKnop();
+pGo.addEventListener('click',()=>{if(pWs.length)pStart(pWs);else{document.documentElement.classList.remove('vgl');show('best');scrollTo(0,0)}});
+pVg.addEventListener('click',()=>{document.documentElement.classList.toggle('vgl');pVglTxt();scrollTo(0,0)});
+pKz.addEventListener('click',e=>{const t=s=>e.target.closest(s);if(t('[data-phm]')){pHm=!pHm;ls.set('br-proefhm',pHm);pKies();return}if(t('[data-pm]')){pMeer=true;pKies();return}const a=t('[data-pa]');if(a){const k=a.dataset.pa;pUit.has(k)?pUit.delete(k):pUit.add(k);pKies();return}const w=t('[data-pw]');if(w)pStart(w.dataset.pw.split(','))});
+pSt.addEventListener('click',e=>{const s=q=>e.target.closest(q),v2=s('[data-pv2]');if(v2){const[a,n]=v2.dataset.pv2.split('|'),i=items.find(x=>x.id===a);if(i){i.q=+n;persist();pToon()}return}
+ const mk=s('[data-pmk]');if(mk){const[a,w]=mk.dataset.pmk.split('|'),i=items.find(x=>x.id===a);if(i){if(w)i.pm=w;else delete i.pm;persist();pToon()}return}
+ const v=s('[data-pv]');if(v){const i=items.find(x=>x.id===v.dataset.pv);if(!i)return;const c=pWs[pTab];
+  if(!i.done){const z=pK(i,c);i.pw=c;if(!i.w){i.w=c;i.pz=1}if(z){const r={i,m:match(i.n)};i.pkp=Math.round(z.k*100)/100;i.pkv=z.x.src==='bonus'?Math.round(bespQ(r,z.x,qOf(i))*100)/100:0}}
+  i.done=!i.done;i.door=naam||'';noteCheck(i);if(!i.done){if(i.pz)delete i.w;delete i.pz;delete i.pw;delete i.pkp;delete i.pkv}pIds.add(i.id);pBewaar();persist();pToon();const n=pSt.querySelector(`[data-pv="${CSS.escape(i.id)}"]`);if(n)n.focus({preventScroll:true});return}
+ const t=s('[data-ptab]');if(t){pTab=+t.dataset.ptab;pToon();pSt.querySelector('.li').scrollTop=0;return}
+ if(s('[data-pa]')){document.documentElement.classList.remove('vgl');pDicht();show('best');scrollTo(0,0);return}if(s('[data-pt]')){pDicht();show('lijst');return}
+ if(s('[data-pk]')){pWs=[];pIds=new Set();pBewaar();if(items.some(i=>i.done))afrOpen=true;pDicht();show('lijst')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pSt.hidden)pDicht()});
+new MutationObserver(()=>{pKnop();if(!pSt.hidden&&!pSt.contains(document.activeElement))pToon();if(!$('#v-best').hidden)pKies()}).observe($('#groups'),{childList:true});
+new MutationObserver(()=>{if(!$('#v-best').hidden)pKies()}).observe($('#v-best'),{attributes:true,attributeFilter:['hidden']});
+pWs=(Array.isArray(pWs)?pWs:[]).filter(c=>CH[c]);pKnop();pVglTxt();
 
 setTimeout(()=>{if(items.length)loadAS()},2500);
 setTimeout(()=>vraagBonus(),3000);
@@ -3224,16 +3273,20 @@ html.notitie .ltot:not(.met){display:none!important}
 html.notitie #groups .it{padding-left:16px;min-height:48px;cursor:default}
 #pgo{display:block;width:100%;border:0;border-radius:18px;background:var(--bl,#ffc4a0);color:var(--blt,#5c240b);font:inherit;font-weight:900;font-size:18px;padding:13px 76px 13px 18px;min-height:62px;text-align:left;position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:3;margin:12px 0 0;box-shadow:0 4px 16px rgba(0,0,0,.14)}
 #pgo small{display:block;font-size:13px;font-weight:700;opacity:.85}
-#pgo[hidden],#pwk[hidden],#pst[hidden]{display:none!important}
+#pgo[hidden],#pst[hidden]{display:none!important}
 body:has(#v-lijst:not([hidden]) #pgo:not([hidden])) .fab{right:26px!important;bottom:calc(83px + env(safe-area-inset-bottom))!important;width:52px;height:52px}
 body:has(#v-lijst:not([hidden]) #pgo:not([hidden])) .fab .bub{display:none}
-#pwk{position:fixed;inset:0;z-index:60;background:rgba(20,26,42,.45);display:flex;align-items:flex-end;justify-content:center}
-#pwk .vel{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box}
-#pwk h2{margin:0;font-size:22px;font-weight:900}#pwk p{margin:2px 0 12px;color:var(--soft);font-size:14px}
-#pwk .pw{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:16px;padding:11px 14px;margin:0 0 8px;font:inherit;min-height:62px}
-#pwk .pw .a{flex:1;font-weight:800;font-size:17px}#pwk .pw small{display:block;font-size:13px;font-weight:600;color:var(--soft)}#pwk .pw b{font-size:19px;font-weight:900;white-space:nowrap}
-#pwk .pw.best{border-color:var(--save)}#pwk .pw.best small{color:var(--save)}
-#pwk .sl{display:block;width:100%;border:0;background:transparent;color:var(--soft);font:inherit;font-weight:700;min-height:46px}
+html.notitie:not(.vgl) #v-best>*:not(#pkz):not(#pvg){display:none!important}html.vgl #pkz{display:none}
+#pkz h2{margin:4px 0 10px;font-size:22px;font-weight:900}#pkz p{color:var(--soft)}
+#pkz .hms{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15.5px;min-height:46px;padding:0 4px;margin:0 0 8px;text-align:left}#pkz .hms>span{flex:1}
+#pkz .hms .tg{flex:none;width:48px;height:28px;border-radius:14px;background:#8b8794;position:relative;transition:background .2s}#pkz .hms .tg::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}#pkz .hms[aria-checked=true] .tg{background:#1e7d46}#pkz .hms[aria-checked=true] .tg::after{transform:translateX(20px)}
+#pkz .pw{border:2px solid var(--line);background:var(--card);border-radius:18px;margin:0 0 10px;overflow:hidden}#pkz .pw.g{border-color:var(--save)}#pkz .pw.m{border-color:var(--bl2,#f3a57a)}
+#pkz .kz{display:block;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;padding:12px 14px}#pkz .kz>span{display:block}
+#pkz .lb em{display:inline-block;font-style:normal;font-size:13px;font-weight:900;border-radius:8px;padding:2px 9px;margin:0 6px 5px 0;background:var(--tag);color:#4a1d08}#pkz .pw.g .lb em{background:#dff3e6;color:#17633a}html.dark #pkz .pw.m .lb em{color:#0f1a33}
+#pkz .kz .r1{display:flex;align-items:baseline;gap:10px}#pkz .r1 b{flex:1;font-size:19px;font-weight:900}#pkz .r1 small{font-size:13px;font-weight:600;color:var(--soft);margin-left:7px}#pkz .r1 i{font-style:normal;font-weight:900;font-size:19px;white-space:nowrap}
+#pkz .bz{font-size:14.5px;font-weight:800;margin:3px 0 4px}#pkz .kz .ax{display:flex;gap:8px;font-size:14px;margin:2px 0}#pkz .ax em{font-style:normal;font-weight:800;color:var(--save)}#pkz .gs{font-size:13px;color:var(--soft);margin-top:4px}
+#pkz .mr{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--soft);font:inherit;font-size:14px;font-weight:700;min-height:44px;text-align:left;padding:0 14px}
+#pkz .sl,#pvg{display:block;width:100%;border:0;background:transparent;color:var(--soft);font:inherit;font-weight:700;font-size:15px;min-height:46px;text-decoration:underline}
 #pst{position:fixed;inset:0;z-index:55;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
 #pst .pk{background:var(--card);padding:calc(12px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line)}
 #pst .pk>div{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}#pst .pk h2{margin:0;font-size:22px;font-weight:900;flex:1;line-height:1.15}#pst .pk h2 small{display:block;font-size:13.5px;font-weight:600;color:var(--soft)}
@@ -3241,12 +3294,15 @@ body:has(#v-lijst:not([hidden]) #pgo:not([hidden])) .fab .bub{display:none}
 #pst .bk{height:6px;background:var(--line)}#pst .bk i{display:block;height:100%;background:var(--save);border-radius:0 4px 4px 0;transition:width .35s ease}
 #pst .li{flex:1;overflow:auto;padding:10px 14px 20px;width:100%;max-width:668px;margin:0 auto;box-sizing:border-box}
 #pst .tb{display:flex;gap:8px;margin:0 0 10px}#pst .tb button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--soft);border-radius:14px;min-height:48px;font:inherit;font-weight:800;font-size:15px}#pst .tb button[aria-pressed=true]{border-color:var(--bl2,#f3a57a);color:var(--ink)}
-#pst .rg{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:11px 14px;margin:0 0 8px;min-height:62px;font:inherit}
-#pst .rg .o{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--soft);box-sizing:border-box;display:grid;place-items:center;color:transparent;font-weight:900}
-#pst .rg .m{flex:1;min-width:0;font-weight:800;font-size:18px;overflow-wrap:anywhere}#pst .rg .m small{display:block;font-size:12.5px;font-weight:600;color:var(--soft)}#pst .rg .m .ac{color:var(--save);font-weight:800}
-#pst .rg .pz{font-weight:900;font-size:16px;white-space:nowrap}#pst .rg .pz.bo{background:var(--tag);border-radius:10px;padding:3px 8px}html.dark #pst .rg .pz.bo{color:#0f1a33}
-#pst .rg[aria-checked=true]{opacity:.6}#pst .rg[aria-checked=true] .o{background:var(--save);border-color:var(--save);color:#fff}#pst .rg[aria-checked=true] .m>span{text-decoration:line-through}
-#pst h3{font-size:14px;color:var(--soft);margin:16px 4px 8px}#pst .nt{background:var(--sky);color:#0f2a35;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px;font-weight:700}
+#pst .prg{border:1px solid var(--line);background:var(--card);border-radius:16px;margin:0 0 8px;overflow:hidden}#pst .prg.pbon{border-color:var(--bl2,#f3a57a)}
+#pst .ht{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:11px 14px;min-height:62px;font:inherit}
+#pst .o{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--soft);box-sizing:border-box;display:grid;place-items:center;color:transparent;font-weight:900}
+#pst .m{flex:1;min-width:0;font-weight:800;font-size:18px;overflow-wrap:anywhere}#pst .m small{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+#pst .ac{color:var(--save);font-weight:800;background:none;border:0;box-shadow:none;padding:0;font-size:15px}#pst .m .ac{display:block}#pst .ex .ac{font-size:inherit}
+#pst .pz{font-weight:900;font-size:16px;white-space:nowrap}#pst .pz.bo{background:var(--tag);border-radius:10px;padding:3px 8px}html.dark #pst .pz.bo{color:#0f1a33}
+#pst .ex{padding:0 14px 8px 57px}#pst .ex button{display:block;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px;min-height:40px;padding:4px 0}
+#pst .ht[aria-checked=true]{opacity:.6}#pst .ht[aria-checked=true] .o{background:var(--save);border-color:var(--save);color:#fff}#pst .ht[aria-checked=true] .m>span:first-child{text-decoration:line-through}
+#pst h3{font-size:14px;color:var(--soft);margin:14px 4px 8px}#pst h3:first-child{margin-top:4px}#pst .nt{background:var(--sky);color:#0f2a35;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px;font-weight:700}
 #pst .vt{background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(12px + env(safe-area-inset-bottom))}#pst .vt>div{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
 #pst .vt span{flex:1;font-size:13px;color:var(--soft);font-weight:700}#pst .vt span b{display:block;font-size:22px;font-weight:900;color:var(--ink)}
 #pst .vt button{border:0;border-radius:14px;background:#1e7d46;color:#fff;font:inherit;font-weight:900;font-size:16px;min-height:52px;padding:0 18px}
