@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(!window.claude)document.documentElement.classList.add('web')}catch(e){}</script>
+<style>@media (max-width:760px){html.web{zoom:.9}html.web .wrap,html.web main{padding-left:10px;padding-right:10px}}</style>
 <meta name="description" content="Jouw boodschappenlijst, met alle bonussen van deze week erbij. Elke dag bijgewerkt bij 12 supermarkten en 4 drogisterijen, zonder account.">
 <title>Actieradar</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1065,7 +1067,7 @@ const eur=v=>'€'+v.toFixed(2).replace('.',',');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 // ---- foutmeldingen zichtbaar maken (voor het opsporen van problemen)
 const FOUTEN=[];
-const VERSIES=[['2.10','24 december 2026','Rustigere lijst: winkels, merk en tips zitten nu achter het pijltje bij elk product'],['2.9','22 december 2026','Winkel uit je route overslaan: veeg naar links en tik op het kruisje. Radar geeft nu ook tips over je route'],['2.8','22 december 2026','Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan'],['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
+const VERSIES=[['2.11','24 december 2026','Op de website iets kleiner en breder, zodat er meer op je scherm past'],['2.10','24 december 2026','Rustigere lijst: winkels, merk en tips zitten nu achter het pijltje bij elk product'],['2.9','22 december 2026','Winkel uit je route overslaan: veeg naar links en tik op het kruisje. Radar geeft nu ook tips over je route'],['2.8','22 december 2026','Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan'],['2.7','22 december 2026','De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is'],['2.6','22 december 2026','De route staat nu bovenaan bij Bonussen, de winkels onderaan'],['2.5','22 december 2026','Bonussen staan nu bovenaan, de winkelkeuze eronder'],['2.4','22 december 2026','Slimmer zoeken: melk, koffie, kaas en meer vinden nu de juiste producten'],['2.3','22 december 2026','Bonussen-pagina vernieuwd: zelf winkels kiezen, route en "x van de y hier het goedkoopst"'],['2.2','22 december 2026','Advertenties wisselen vanzelf'],['2.1','22 december 2026','Alle supermarktaanbiedingen via PrijsProfeet']];
 const APPV=VERSIES[0][0];
 setTimeout(()=>{try{const el=document.getElementById('appversie');if(el)el.textContent='Versie '+APPV+' · '+VERSIES[0][1]+' · '+VERSIES[0][2];
  const oud=localStorage.getItem('br-versie');localStorage.setItem('br-versie',APPV);
