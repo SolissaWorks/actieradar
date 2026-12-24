@@ -1429,23 +1429,23 @@ function toonGnr(){const n=gebruikersnr();const b=$('#gnr');if(b)b.textContent=n
 try{setTimeout(toonGnr,0)}catch(e){}
 document.addEventListener('click',e=>{if(!e.target.closest('#gnrcopy'))return;const n=gebruikersnr();try{navigator.clipboard.writeText(n).then(()=>scrToast('Gebruikersnummer gekopieerd'),()=>scrToast(n))}catch(x){scrToast(n)}});
 let rowOpen=null,veegOpen=null;
-function renderList(){
+function renderList(){pBepaal();
  const open=items.filter(i=>!i.done), done=items.filter(i=>i.done);{const v=$('#voorl');if(v)v.hidden=!open.length}
  $('#sub').textContent=(naam?'Hoi '+naam+'! ':'')+(open.length?open.length+(open.length===1?' item':' items')+' op je lijst':(items.length?'Alles is afgevinkt!':'Je lijst is leeg'));
  const vis=showDone?items:open;
- const g={},WK=sortW?winkelVan(vis):null; vis.forEach(i=>{const k=sortW?WK.get(i.id).k:catOf(i.n);(g[k]=g[k]||[]).push(i)});
- const order=sortW?winkelOrde(g):[...CATN,'Niet geclassificeerd'].filter(c=>g[c]);
- const col=c=>sortW?(WNAAM[c]?CH[WNAAM[c]].c:'#b0b0b0'):(CAT[c]?CAT[c][0]:'#b0b0b0');
+ const g={},WK=sortW?winkelVan(vis):null; vis.forEach(i=>{const k=pGroep(i);(g[k]=g[k]||[]).push(i)});
+ const order=pOrde(g)||[...CATN,'Niet geclassificeerd'].filter(c=>g[c]);
+ const col=c=>pTwee()?(WNAAM[c]?CH[WNAAM[c]].c:'#b0b0b0'):(CAT[c]?CAT[c][0]:'#b0b0b0');
  const sub=c=>{if(!sortW||(!WNAAM[c]&&c!=='Eigen prijs'))return'';const t=g[c].filter(i=>!i.done).reduce((a,i)=>a+(WK.get(i.id).p||0),0);return t>0?`<span class="gt">≈ ${eur(t)}</span>`:''};
  document.querySelectorAll('#lsrt [data-srt]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.srt==='winkel')===sortW));$('#lsrt').hidden=!items.length;
  const bar=done.length?`<div class="dbar"><span>${done.length} van ${items.length} afgevinkt</span><button data-sd="1">${showDone?'Verberg afgevinkt':'Toon hele lijst'}</button></div>${afrOpen?`<div class="afr"><p><b>Klaar met boodschappen?</b> Je hebt ${done.length} ${done.length===1?'product':'producten'} afgevinkt${(()=>{const t=done.reduce((a,i)=>{const u=uitg.find(x=>x.id===i.id);return a+(u?u.p:0)},0);return t>0?', samen ongeveer <b>'+eur(t)+'</b>':''})()}. Ze gaan van je lijst en je krijgt een bonnetje. Wat nog niet is afgevinkt, blijft staan.</p>${(()=>{const ws=new Set(done.map(i=>{const b=cheapest({i,m:match(i.n)});return b?b.c:''}).filter(Boolean));return ws.size>1?`<p style="margin:0 0 8px"><b>Je kocht bij ${ws.size} winkels.</b> Hoe wil je je bonnetje?</p><div class="seg" style="margin:0 0 12px"><button type="button" data-afrm="een" aria-pressed="${afrMode==='een'}">Eén bonnetje</button><button type="button" data-afrm="per" aria-pressed="${afrMode==='per'}">Per winkel</button></div>`:''})()}<div class="kkr"><button type="button" class="btn" data-afrja="1" style="flex:1">Ja, afronden</button><button type="button" class="btn tweede" data-afrnee="1">Nog niet</button></div></div>`:`<div class="afrr"><button type="button" class="afrb" data-afr="1">✓ Boodschappen afronden</button><button type="button" class="afrw" data-clr="1" aria-label="Afgevinkte producten weghalen zonder bonnetje" title="Afgevinkte producten weghalen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`}`:'';
  $('#groups').innerHTML=(order.length?order.map(c=>{const n=g[c].filter(i=>!i.done).length;return `<div class="grp ${shut.has(c)?'shut':''}">
   <button class="gh" data-g="${esc(c)}" aria-expanded="${!shut.has(c)}"><i style="background:${col(c)}"></i>${esc(c)} <span class="c">${showDone&&n!==g[c].length?n+' van '+g[c].length:g[c].length}</span>${sub(c)}<span class="ch">⌄</span></button>
-  <div class="items">${g[c].map(i=>{const b=i.done?null:bestFor(i.n,i.mk);return `<div class="it ${i.done?'done':''}${!i.done&&rowOpen===i.id?' open':''}${veegOpen===i.id?' sw vast" style="--sx:-84px':''}" data-row="${i.id}"><button type="button" class="ck" role="checkbox" aria-checked="${!!i.done}" data-t="${i.id}" aria-label="${esc(i.n)} ${i.done?'niet meer afgevinkt':'afvinken'}"></button><span class="nmw"><span class="nml">${icoHtml(i.n)}<span class="nm">${esc(i.n)}</span>${i.done?(qOf(i)>1?`<span class="qb">${qOf(i)}×</span>`:''):(aantOpen===i.id?`<span class="qs"><button type="button" data-qm="${i.id}" aria-label="Eén minder">−</button><b>${qOf(i)}</b><button type="button" data-qp="${i.id}" aria-label="Eén meer">+</button></span>`:`<button type="button" class="qb${qOf(i)>1?' meer':''}" data-qo="${i.id}" aria-label="Aantal ${esc(i.n)}: ${qOf(i)}. Tik om te wijzigen">${qOf(i)}×</button>`)}</span>${iniHtml(chainsOf(i.n,i.mk,i.a))}</span>${i.done?'':`<button type="button" class="ro${b&&!epVan(i)&&(()=>{const bx={src:'bonus',d:b.o.d,p:b.o.p};return stukTxt(bx,{i})+dealTip(bx,qOf(i))})()?' rx':''}" data-ro="${i.id}" aria-expanded="${rowOpen===i.id}" aria-label="${rowOpen===i.id?'Minder':'Meer'} over ${esc(i.n)}: winkels, merk en tips">⌄</button>`}${!i.done&&(epVan(i)||epOpen===i.id)?epHtml(i):!i.done&&(i.w||sortW)?wkChip(i):b?`<span class="bnk"><span class="bn" data-wkp="${i.id}" role="button" tabindex="0" aria-label="Bonus ${eur(b.o.p)}. Winkel kiezen voor ${esc(i.n)}">${eur(b.o.p)}</span>${(()=>{const dd=dealDot(b.o.d,qOf(i),i.id),nog=dd.includes('ddot nog'),ver=dd.includes('ddot ver'),dn=dealN(b.o.d),vol=dn?Math.ceil(qOf(i)/dn.N)*dn.N||dn.N:0;return `<span class="akr${nog||ver?' tik':''}"${nog?` data-qp="${i.id}" role="button" tabindex="0" aria-label="Neem er één bij, dan telt de actie"`:ver?` data-dvol="${i.id}|${vol}" role="button" tabindex="0" aria-label="Voor deze actie heb je er ${vol} nodig"`:''}>${actBalk(b.o.d)}${nog?dd.replace('<button type="button" class="ddot nog"','<span class="ddot nog"').replace('</button>','</span>').replace(/ data-qp="[^"]*"/,''):dd}</span>`})()}</span>`:(!i.done&&i.a&&CH[i.a.c]?`<button type="button" class="np" data-wkp="${i.id}" aria-label="Winkel kiezen voor ${esc(i.n)}">${eur(i.a.p)} ${esc(CH[i.a.c].n)}</button>`:(i.done?'':epHtml(i)))}${i.done?'':`<button type="button" class="mk${i.mk?' on':''}" data-mk="${i.id}" aria-label="Merk of prijs aanpassen voor ${esc(i.n)}">${esc(i.mk?mkShort(i.mk):'merk')} · €</button>`}<button type="button" class="del" data-del="${i.id}" aria-label="${esc(i.n)} verwijderen" tabindex="-1">×</button>${i.done?'':algHtml(i.n)}${i.done?'':huisRegel(i,b)}${!i.done&&b&&!epVan(i)?(()=>{const bx={src:'bonus',d:b.o.d,p:b.o.p},m=stukTxt(bx,{i})+dealTip(bx,qOf(i));return m?`<span class="meta">${m}</span>`:''})():''}</div>`}).join('')}</div></div>`}).join('')
+  <div class="items">${g[c].map(i=>{const b=i.done?null:bestFor(i.n,i.mk);return `<div class="it ${i.done?'done':''}${!i.done&&rowOpen===i.id?' open':''}${veegOpen===i.id?' sw vast" style="--sx:-84px':''}" data-row="${i.id}"><button type="button" class="ck" role="checkbox" aria-checked="${!!i.done}" data-t="${i.id}" aria-label="${esc(i.n)} ${i.done?'niet meer afgevinkt':'afvinken'}"></button><span class="nmw"><span class="nml">${icoHtml(i.n)}<span class="nm">${esc(i.n)}</span>${i.done?(qOf(i)>1?`<span class="qb">${qOf(i)}×</span>`:''):(aantOpen===i.id?`<span class="qs"><button type="button" data-qm="${i.id}" aria-label="Eén minder">−</button><b>${qOf(i)}</b><button type="button" data-qp="${i.id}" aria-label="Eén meer">+</button></span>`:`<button type="button" class="qb${qOf(i)>1?' meer':''}" data-qo="${i.id}" aria-label="Aantal ${esc(i.n)}: ${qOf(i)}. Tik om te wijzigen">${qOf(i)}×</button>`)}</span>${iniHtml(chainsOf(i.n,i.mk,i.a))}</span>${i.done?'':`<button type="button" class="ro${b&&!epVan(i)&&(()=>{const bx={src:'bonus',d:b.o.d,p:b.o.p};return stukTxt(bx,{i})+dealTip(bx,qOf(i))})()?' rx':''}" data-ro="${i.id}" aria-expanded="${rowOpen===i.id}" aria-label="${rowOpen===i.id?'Minder':'Meer'} over ${esc(i.n)}: winkels, merk en tips">⌄</button>`}${!i.done&&epOpen===i.id?epHtml(i):true?pRij(i):b?`<span class="bnk"><span class="bn" data-wkp="${i.id}" role="button" tabindex="0" aria-label="Bonus ${eur(b.o.p)}. Winkel kiezen voor ${esc(i.n)}">${eur(b.o.p)}</span>${(()=>{const dd=dealDot(b.o.d,qOf(i),i.id),nog=dd.includes('ddot nog'),ver=dd.includes('ddot ver'),dn=dealN(b.o.d),vol=dn?Math.ceil(qOf(i)/dn.N)*dn.N||dn.N:0;return `<span class="akr${nog||ver?' tik':''}"${nog?` data-qp="${i.id}" role="button" tabindex="0" aria-label="Neem er één bij, dan telt de actie"`:ver?` data-dvol="${i.id}|${vol}" role="button" tabindex="0" aria-label="Voor deze actie heb je er ${vol} nodig"`:''}>${actBalk(b.o.d)}${nog?dd.replace('<button type="button" class="ddot nog"','<span class="ddot nog"').replace('</button>','</span>').replace(/ data-qp="[^"]*"/,''):dd}</span>`})()}</span>`:(!i.done&&i.a&&CH[i.a.c]?`<button type="button" class="np" data-wkp="${i.id}" aria-label="Winkel kiezen voor ${esc(i.n)}">${eur(i.a.p)} ${esc(CH[i.a.c].n)}</button>`:(i.done?'':epHtml(i)))}${i.done?'':`<button type="button" class="mk${i.mk?' on':''}" data-mk="${i.id}" aria-label="Merk of prijs aanpassen voor ${esc(i.n)}">${esc(i.mk?mkShort(i.mk):'merk')} · €</button>`}<button type="button" class="del" data-del="${i.id}" aria-label="${esc(i.n)} verwijderen" tabindex="-1">×</button>${i.done?'':algHtml(i.n)}${pEx(i)}${false?(()=>{const bx={src:'bonus',d:b.o.d,p:b.o.p},m=stukTxt(bx,{i})+dealTip(bx,qOf(i));return m?`<span class="meta">${m}</span>`:''})():''}</div>`}).join('')}</div></div>`}).join('')
   :(items.length?'<div class="empty">Alles is afgevinkt. Goed gedaan!</div>':arLeeg()))+lijstTot(open,bar);
  const mine=new Set();items.forEach(i=>match(i.n).forEach(p=>mine.add(p)));
  $('#sugg').innerHTML=P.filter(p=>p.o.some(o=>on.has(o.c))&&!mine.has(p)).slice(0,6).map(p=>`<button data-s="${esc(p.n)}">+ ${esc(p.n)}</button>`).join('');
- arGo();if(document.querySelector('#groups .hmr')&&$('#tour').hidden&&!thS('huis').klaar){setTimeout(()=>{try{if(document.querySelector('#groups .hmr')&&tip('huismerk','Wist je dat? Soms is het huismerk zonder actie goedkoper dan een A-merk met 1+1. Ik reken het voor je uit per kilo of liter. Tik op het grijze regeltje voor uitleg.',[],true))tipKlaar('huis')}catch(e){}},1500)}{const so=ls.get('br-sugopen',false)===true,has=!!$('#sugg').innerHTML;$('#sugt').hidden=!has;$('#sugg').hidden=!has||!so;$('#sugt').setAttribute('aria-expanded',so);$('#sugt span').textContent=so?'▴':'▾'}
+ arGo();pBalk();if(false&&document.querySelector('#groups .hmr')&&$('#tour').hidden&&!thS('huis').klaar){setTimeout(()=>{try{if(document.querySelector('#groups .hmr')&&tip('huismerk','Wist je dat? Soms is het huismerk zonder actie goedkoper dan een A-merk met 1+1. Ik reken het voor je uit per kilo of liter. Tik op het grijze regeltje voor uitleg.',[],true))tipKlaar('huis')}catch(e){}},1500)}{const so=ls.get('br-sugopen',false)===true,has=!!$('#sugg').innerHTML;$('#sugt').hidden=!has;$('#sugg').hidden=!has||!so;$('#sugt').setAttribute('aria-expanded',so);$('#sugt span').textContent=so?'▴':'▾'}
  if(typeof renderWk==='function'){renderWk();renderVast();renderShare();renderKoop();renderPlan();if(typeof renderSamen==='function')renderSamen()}
  {const hn=$('#hint');if(hn)hn.hidden=items.length>0}
 }
@@ -1644,7 +1644,7 @@ $('#groups').addEventListener('submit',e=>{const f=e.target.closest('[data-epf]'
 $('#lsrt').addEventListener('click',e=>{const b=e.target.closest('[data-srt]');if(!b)return;sortW=b.dataset.srt==='winkel';ls.set('br-sortw',sortW);renderList()});
 $('#groups').addEventListener('click',e=>{
  {if(e.target.closest('[data-afr]')){afrOpen=true;renderList();return}if(e.target.closest('[data-afrnee]')){afrOpen=false;renderList();return}
-  if(e.target.closest('[data-afrja]')){afrOpen=false;rondAf();setTimeout(arHulpTip,2500);return}{const m=e.target.closest('[data-afrm]');if(m){afrMode=m.dataset.afrm;ls.set('br-afrmode',afrMode);renderList();return}}}
+  if(e.target.closest('[data-afrja]')){afrOpen=false;rondAf();pReset();setTimeout(arHulpTip,2500);return}{const m=e.target.closest('[data-afrm]');if(m){afrMode=m.dataset.afrm;ls.set('br-afrmode',afrMode);renderList();return}}}
  {const wp=e.target.closest('[data-wkp]');if(wp){openWk(wp.dataset.wkp);return}}
  {const eb=e.target.closest('[data-ep]');if(eb){epOpen=eb.dataset.ep;renderList();setTimeout(()=>{const x=document.querySelector('.epf input');if(x){x.focus();x.select()}},30);return}
   if(e.target.closest('.epf'))return;if(epOpen){epOpen=null;renderList();if(!e.target.closest('[data-row]'))return}}
@@ -1657,9 +1657,9 @@ $('#groups').addEventListener('click',e=>{
  if(e.target.closest('[data-clr]')){const weg=items.filter(i=>i.done);if(!weg.length)return;items=items.filter(i=>!i.done);persist();renderList();meld(weg.length===1?weg[0].n+' weggehaald':weg.length+' afgevinkte producten weggehaald',['Ongedaan maken',()=>{const ids=new Set(items.map(i=>i.id));items=items.concat(weg.filter(i=>!ids.has(i.id)));persist();renderList()}],7000);return}
  if(e.target.closest('[data-sd]')){showDone=!showDone;ls.set('br-showdone',showDone);renderList();return}
  {const ro=e.target.closest('[data-ro]');if(ro){rowOpen=rowOpen===ro.dataset.ro?null:ro.dataset.ro;renderList();return}}
- const row=e.target.closest('[data-row]'); if(!row)return;if(document.documentElement.classList.contains('notitie')&&!row.classList.contains('done'))return;
+ const row=e.target.closest('[data-row]'); if(!row)return;
  const i=items.find(x=>x.id===row.dataset.row); if(!i)return;
- i.done=!i.done; i.door=naam||''; persist(); noteCheck(i); if(i.done)arWegTip();
+ pTik(i);i.done=!i.done; i.door=naam||''; persist(); noteCheck(i); if(i.done)arWegTip();
  row.classList.toggle('done',i.done); row.classList.add('pop');
  const ck=row.querySelector('.ck'); ck.setAttribute('aria-checked',i.done);
  setTimeout(()=>{renderList();watch('check')},showDone?250:400);
@@ -1683,7 +1683,7 @@ function periode(){if(!bud)return null;const now=new Date();now.setHours(0,0,0,0
 function planPrijs(P_){const d=vandaag(),open=new Set(items.filter(i=>!i.done).map(i=>norm(i.n))),gezien=new Set();let t=0,n=0,m=0;
  for(const k in plan){if(k<d||k>P_.z)continue;const x=plan[k];if(k===d&&x.gezet)continue;(x.items||[]).forEach(nm=>{const kk=norm(nm);if(open.has(kk)||gezien.has(k+kk))return;gezien.add(k+kk);m++;const b=cheapest({i:{n:nm,mk:null},m:match(nm)});if(b){t+=b.x.p;n++}})}
  return{t:Math.round(t*100)/100,n,m}}
-function lijstTot(open,bar){if(!open.length&&!bar)return'';const {t,n}=lijstPrijs(),z=open.length-n;return `<div class="ltot${bar?' met':''}" role="status">${bar?`<div class="ltb">${bar}</div>`:''}${open.length?`<div class="ltr"><span><b>Totaal op je lijst</b><small>${open.length} ${open.length===1?'item':'items'}${z?' · '+z+' zonder prijs':''}</small></span><b class="lt">${t>0?'≈ '+eur(t):'geen prijs'}</b></div>`:''}</div>`}
+function lijstTot(open,bar){if(!open.length&&!bar)return'';const {t,n}=pTotaal(),z=open.length-n;return `<div class="ltot${bar?' met':''}" role="status">${bar?`<div class="ltb">${bar}</div>`:''}${open.length?`<div class="ltr"><span><b>Nog te halen</b><small>${open.length} ${open.length===1?'item':'items'}${z?' · '+z+' zonder prijs':''}</small></span><b class="lt">${t>0?'≈ '+eur(t):'geen prijs'}</b></div>`:''}</div>`}
 function lijstPrijs(){let t=0,n=0;items.filter(i=>!i.done).forEach(i=>{if(epVan(i)){t+=epVan(i)*qOf(i);n++;return}const r={i,m:match(i.n)};const b=cheapest(r);if(b){t+=kost(b.x,qOf(i),r);n++}});return{t,n}}
 function bespVoor(i){if(i.done&&i.pkp!=null)return{v:i.pkv||0,p:i.pkp};const r={i,m:match(i.n)};const b=cheapest(r),q=qOf(i);if(epVan(i))return{v:0,p:Math.round(epVan(i)*q*100)/100};return{v:b?Math.round(bespQ(r,b.x,q)*100)/100:0,p:b?Math.round(kost(b.x,q,r)*100)/100:0}}
 function saveSpaar(){spaar=spaar.slice(-600);uitg=uitg.slice(-800);koop=koop.slice(-1500);ls.set('br-koop',koop);ls.set('br-spaar',spaar);ls.set('br-uitg',uitg);ls.set('br-freq',freq);ls.set('br-bud',bud);{const g=dstr(new Date(Date.now()-14*864e5));for(const k in plan)if(k<g||(!plan[k].note&&!(plan[k].items||[]).length))delete plan[k]}ls.set('br-plan',plan);
@@ -2245,7 +2245,7 @@ kz=`<h2 class="s wkzh">Winkels</h2>`+kz;const sg=`<div class="seg seg2 segtop"><
  }
  $('#bestv').innerHTML=h+kz;
 }
-$('#bestv').addEventListener('click',e=>{if(e.target.closest('a'))return;const ws=e.target.closest('[data-ws]');if(ws){const c=ws.dataset.ws;bestUit.has(c)?bestUit.delete(c):bestUit.add(c);ls.set('br-bestuit',[...bestUit]);cmpOpen=null;renderBest();return}const bk=e.target.closest('[data-bck]');if(bk){const i=items.find(x=>x.id===bk.dataset.bck);if(!i)return;i.done=!i.done;i.door=naam||'';bestKeep.add(i.id);persist();noteCheck(i);bk.setAttribute('aria-checked',i.done);setTimeout(()=>{renderList();renderBest();watch('check')},200);return}const cm=e.target.closest('[data-cmp]');if(cm){cmpOpen=cmpOpen===cm.dataset.cmp?null:cm.dataset.cmp;renderBest();return}const rk=e.target.closest('[data-rk]');if(rk){rkOpen=rkOpen===rk.dataset.rk?null:rk.dataset.rk;cmpOpen=null;renderBest();return}const t=e.target.closest('[data-st]');if(t){oneSel=t.dataset.st;renderBest();return}const sc=e.target.closest('[data-sc]');if(sc){scope=sc.dataset.sc;ls.set('br-scope',scope);renderBest();return}const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;renderBest()}});
+$('#bestv').addEventListener('click',e=>{if(e.target.closest('a'))return;const ws=e.target.closest('[data-ws]');if(ws){const c=ws.dataset.ws;bestUit.has(c)?bestUit.delete(c):bestUit.add(c);ls.set('br-bestuit',[...bestUit]);cmpOpen=null;renderBest();return}const bk=e.target.closest('[data-bck]');if(bk){const i=items.find(x=>x.id===bk.dataset.bck);if(!i)return;pTik(i);i.done=!i.done;i.door=naam||'';bestKeep.add(i.id);persist();noteCheck(i);bk.setAttribute('aria-checked',i.done);setTimeout(()=>{renderList();renderBest();watch('check')},200);return}const cm=e.target.closest('[data-cmp]');if(cm){cmpOpen=cmpOpen===cm.dataset.cmp?null:cm.dataset.cmp;renderBest();return}const rk=e.target.closest('[data-rk]');if(rk){rkOpen=rkOpen===rk.dataset.rk?null:rk.dataset.rk;cmpOpen=null;renderBest();return}const t=e.target.closest('[data-st]');if(t){oneSel=t.dataset.st;renderBest();return}const sc=e.target.closest('[data-sc]');if(sc){scope=sc.dataset.sc;ls.set('br-scope',scope);renderBest();return}const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;renderBest()}});
 // ---- winkel in de route overslaan: naar links vegen en op het kruisje tikken; Radar kiest dan de goedkoopste andere winkel
 var laatsteRoute=null;
 function slaOver(k){if(!CH[k])return;bestUit.add(k);ls.set('br-bestuit',[...bestUit]);cmpOpen=null;renderBest();
@@ -3097,13 +3097,14 @@ async function saveList(){
  busy=false; if(again){again=false;saveList()}
 }
 setStore('Pasjes worden op dit apparaat bewaard.');
-renderChains();renderList();renderCards();
-const h0=location.hash.slice(1);if(tabs.includes(h0))show(h0);
-// ---- PROEF: opschrijven, winkel kiezen (bij Besparen), afvinken
-document.documentElement.classList.add('notitie');
-let pWs=ls.get('br-proefw',[]),pTab=0,pIds=new Set(ls.get('br-proefi',[])),pHm=ls.get('br-proefhm',true)!==false,pMeer=false,pUit=new Set(),pBezig=false;
+// ---- PROEF: een lijst, met een winkel erboven. De prijzen en acties horen bij die winkel.
+document.documentElement.classList.add('pwinkel');
+// pWin: null = de goedkoopste winkel; anders {ws:[...],vast:true (zelf gekozen) of false (vastgezet bij het eerste vinkje)}
+let pWin=ls.get('br-proefwin',null),pHm=ls.get('br-proefhm',true)!==false,pMeer=false,pUit=new Set(),pNu=null,pLaad=0;
 // wat kost dit product bij deze winkel? bonus, merk en huismerk naast elkaar
-function pK(i,c){const q=qOf(i),r={i,m:match(i.n)};if(epVan(i))return{k:epVan(i)*q,x:{src:'eigen',pn:'je eigen prijs'}};
+const pC=new Map();let pCas=0;
+function pK(i,c){const st=(AS?1:0)+'|'+P.length;if(pCas!==st||pC.size>9000){pC.clear();pCas=st}const key=[i.n,qOf(i),i.mk||'',i.pm||'',i.ep||'',i.a?i.a.c+i.a.p:'',keuze[norm(i.n)]||'',pHm,c].join('|');let v=pC.get(key);if(v===undefined){v=pK0(i,c);pC.set(key,v)}return v}
+function pK0(i,c){const q=qOf(i),r={i,m:match(i.n)};if(epVan(i))return{k:epVan(i)*q,x:{src:'eigen',pn:'je eigen prijs'}};
  const z=(x,h)=>x&&{x,k:kost(x,q,r),h:!!h},x0=prijsBij(r,c);
  if(i.mk){if(x0)return{...z(x0),bo:x0.src==='bonus'?z(x0):null};const e=est(r);return e?{k:e.p*q,x:e}:null}
  let bo=null,bh=null;r.m.forEach(p=>p.o.forEach(o=>{if(o.c!==c)return;const h=o.m==='huismerk'||isHuis(p.n,c),y=z({p:o.p,src:'bonus',d:o.d,k:o.k,m:o.m,pn:p.n,reg:p.reg,re:p.re},h);if(h){if(!bh||y.k<bh.k)bh=y}else if(!bo||y.k<bo.k)bo=y}));
@@ -3125,51 +3126,60 @@ function pOpties(){const op=items.filter(i=>!i.done),cs=[...on].filter(c=>CH[c])
  let twee=null;for(let a=0;a<cs.length;a++)for(let b=a+1;b<cs.length;b++){let t=0,g=0,na=0,nb=0;const B=[];op.forEach(i=>{const x=T.get(i.id)[cs[a]],y=T.get(i.id)[cs[b]],ex=pEcht(x),ey=pEcht(y);if(!ex&&!ey){if(x)t+=x.k;g++;na++;return}const w=!ex||(ey&&y.k<x.k-.001)?y:x;w===y?nb++:na++;t+=w.k;if(w.bo)B.push({i,b:w.bo})});if(na&&nb&&(!twee||g<twee.g||(g===twee.g&&t<twee.t)))twee={ws:[cs[a],cs[b]],t,g,b:B}}
  if(twee&&een[0]&&!(een[0].t-twee.t>=1))twee=null;if(twee)twee.b.sort((x,y)=>pWinst(y.b)-pWinst(x.b));
  const mb=een.reduce((m,o)=>o.g<=half&&(!m||o.b.length>m.b.length)?o:m,null);return{een,twee,mb:mb&&mb.b.length>1?mb:null}}
-const pGo=document.createElement('button');pGo.type='button';pGo.id='pgo';
-const pKz=document.createElement('div');pKz.id='pkz';const pVg=document.createElement('button');pVg.type='button';pVg.id='pvg';
-const pSt=document.createElement('div');pSt.id='pst';pSt.hidden=true;document.body.append(pSt);
-$('#groups').after(pGo);$('#v-best').prepend(pKz,pVg);
-function pKnop(){const op=items.filter(i=>!i.done),n=op.filter(i=>match(i.n).some(p=>p.o.some(o=>on.has(o.c)&&mkOk(o,i.mk)))).length;pGo.hidden=!op.length&&!pWs.length;const h=pWs.length?`Verder met boodschappen<small>Bij ${pWs.map(c=>esc(CH[c].n)).join(' en ')}</small>`:`Kies je winkel<small>${n?`${n} van je ${op.length} ${n===1?'product is':'producten zijn'} ergens in de bonus`:'Zie wat je lijst per winkel kost'}</small>`;if(pGo.innerHTML!==h)pGo.innerHTML=h}
-function pVglTxt(){const v=document.documentElement.classList.contains('vgl');pVg.textContent=v?'Terug naar winkel kiezen':'Vergelijk per product';pVg.setAttribute('aria-expanded',v)}
-async function pKies(){if($('#v-best').hidden)return;const op=items.filter(i=>!i.done);$('#sub').textContent='Kies waar je boodschappen doet';pVglTxt();
- if(!op.length){pKz.innerHTML='<h2>Waar ga je heen?</h2><p>Zet eerst iets op je lijst. Dan zie je hier wat het per winkel kost.</p>';return}
- if(!AS){if(pBezig)return;pBezig=true;pKz.innerHTML='<h2>Waar ga je heen?</h2><p role="status">Even de prijzen ophalen…</p>';loadAS();for(let k=0;k<100&&!AS;k++)await new Promise(r=>setTimeout(r,100));pBezig=false;if($('#v-best').hidden)return}
- const{een,twee,mb}=pOpties(),b0=een[0],km=c=>{const k=kmTxt(kmVan(c));return k||''};
+const pNaam=ws=>ws.map(c=>CH[c].n).join(' + ');
+const pTwee=()=>!!(pNu&&pNu.ws&&pNu.ws.length>1);
+// voor elke keer dat de lijst getekend wordt: welke winkel geldt?
+function pBepaal(){const op=items.filter(i=>!i.done);if(!AS&&items.length&&!pLaad){pLaad=1;loadAS();(async()=>{for(let k=0;k<150&&!AS;k++)await new Promise(r=>setTimeout(r,100));pLaad=2;renderList()})()}
+ if(pWin&&(!Array.isArray(pWin.ws)||!pWin.ws.length||pWin.ws.some(c=>!CH[c]||!on.has(c))))pWin=null;
+ if(pWin&&!pWin.vast&&!items.some(i=>i.done))pZet(null);
+ const klaar=!!AS||pLaad===2;pNu={klaar,ws:null,o:null};if(!klaar)return;
+ pNu.o=op.length?pOpties():{een:[],twee:null,mb:null};const b=pNu.o.een[0];pNu.ws=pWin?pWin.ws:b?b.ws:null;
+ if(pTwee())pNu.ws.forEach(c=>WNAAM[CH[c].n]=c)}
+function pZet(w){pWin=w;ls.set('br-proefwin',w)}
+const pGroep=i=>pTwee()?CH[pDeel(i,pNu.ws)].n:catOf(i.n);
+const pOrde=g=>pTwee()?pNu.ws.map(c=>CH[c].n).filter(n=>g[n]):null;
+const pSom=()=>{let t=0;if(pNu&&pNu.ws)items.filter(i=>!i.done).forEach(i=>{const z=pK(i,pDeel(i,pNu.ws));if(z)t+=z.k});return t};
+function pTotaal(){return{t:pSom(),n:items.filter(i=>!i.done&&pNu&&pNu.ws&&pK(i,pDeel(i,pNu.ws))).length}}
+// prijs en actie achter een product
+function pRij(i){if(i.done)return i.pkp?`<span class="bnk"><span class="bn nb">${eur(i.pkp)}</span></span>`:'';if(epVan(i))return epHtml(i);if(!pNu||!pNu.klaar)return'';const z=pNu.ws&&pK(i,pDeel(i,pNu.ws));if(!z)return epHtml(i);
+ const bo=z.x.src==='bonus',ges=z.x.src==='schatting';if(!bo)return `<span class="bnk"><span class="bn nb${ges?' ges':''}"${ges?' title="Geschat: geen prijs bekend bij deze winkel"':''}>${ges?'≈ ':''}${eur(z.k)}</span></span>`;
+ const dd=dealDot(z.x.d,qOf(i),i.id),nog=dd.includes('ddot nog'),ver=dd.includes('ddot ver'),dn=dealN(z.x.d),vol=dn?Math.ceil(qOf(i)/dn.N)*dn.N||dn.N:0;
+ return `<span class="bnk"><span class="bn">${eur(z.k)}</span><span class="akr${nog||ver?' tik':''}"${nog?` data-qp="${i.id}" role="button" tabindex="0" aria-label="${esc(pAct(z.x))}. Neem er één bij, dan telt de actie"`:ver?` data-dvol="${i.id}|${vol}" role="button" tabindex="0" aria-label="Voor deze actie heb je er ${vol} nodig"`:''}><span class="pact">${esc(pAct(z.x))}</span>${nog?dd.replace('<button type="button" class="ddot nog"','<span class="ddot nog"').replace('</button>','</span>').replace(/ data-qp="[^"]*"/,''):dd}</span></span>`}
+// een rustig regeltje eronder: ander merk in de bonus, of huismerk goedkoper; opengeklapt: welk product het is
+function pEx(i){if(i.done||epVan(i)||!pNu||!pNu.ws)return'';const c=pDeel(i,pNu.ws),z=pK(i,c);if(!z)return'';let h='';const k=(w,t)=>`<button type="button" class="hmr" data-pmk="${i.id}|${w}">${t}</button>`;
+ if(!i.mk){if(z.bo&&z.x.src!=='bonus')h=k('bonus',`Ook in de bonus: <b>${esc(pAct(z.bo.x))}</b>, ${eur(z.bo.k)}`);
+  if(i.pm){const d=pK({...i,pm:undefined},c);if(d&&d.x.pn!==z.x.pn)h+=k('',`${d.k<z.k-.001?'Terug naar goedkopere':'Terug naar merk'}: <b>${eur(d.k)}</b>`)}
+  else if(z.an&&z.an.h&&z.lg)h+=k('huis',`Huismerk goedkoper: <b>${eur(z.an.k)}</b>`)}
+ if(rowOpen===i.id)h=`<span class="pwat">${z.x.src==='schatting'?'Geschatte prijs. Bij '+esc(CH[c].n)+' is geen prijs bekend.':'Bij '+esc(CH[c].n)+': '+esc(z.x.pn||i.n)}${z.x.k?' · alleen met klantenkaart':''}</span>`+h;return h}
+const pBk=document.createElement('button');pBk.type='button';pBk.id='pbk';pBk.setAttribute('aria-haspopup','dialog');$('#groups').before(pBk);
+const pSh=document.createElement('div');pSh.id='psh';pSh.hidden=true;document.body.append(pSh);
+function pBalk(){const op=items.filter(i=>!i.done);pBk.hidden=!op.length;if(!op.length)return;pBk.disabled=!pNu.klaar||!pNu.ws;
+ if(!pNu.klaar){pBk.innerHTML='<span>Winkel zoeken…<small>Even de prijzen ophalen</small></span>';return}if(!pNu.ws){pBk.innerHTML='<span>Geen winkel gevonden<small>Er zijn geen prijzen voor je lijst</small></span>';return}
+ const{een,mb,twee}=pNu.o,b0=een[0],id=pNu.ws.join(','),nu=een.find(o=>o.ws.join(',')===id),nb=op.filter(i=>{const z=pK(i,pDeel(i,pNu.ws));return z&&z.bo}).length,t=pSom(),is0=b0&&b0.ws.join(',')===id;
+ const l1=is0?`Goedkoopste winkel · ${nb||'geen'} ${nb===1?'bonus':'bonussen'}`:pTwee()?`Twee winkels · ${nb||'geen'} ${nb===1?'bonus':'bonussen'}`:`${nb} van je ${op.length} in de bonus`;
+ const l2=is0&&mb&&mb!==b0&&mb.b.length>nb?`${esc(pNaam(mb.ws))} heeft er ${mb.b.length}`:!is0&&b0&&b0.t<t-.05?`${esc(pNaam(b0.ws))} is ${eur(t-b0.t)} goedkoper`:'';
+ pBk.innerHTML=`<span>${esc(pNaam(pNu.ws))}<small>${l1}</small>${l2?`<small>${l2}</small>`:''}</span><b>≈ ${eur(t)}</b><i aria-hidden="true">▾</i>`}
+function pKaarten(){const op=items.filter(i=>!i.done),{een,twee,mb}=pNu.o,b0=een[0],km=c=>kmTxt(kmVan(c))||'',nuId=(pNu.ws||[]).join(',');
  let lijst=pMeer?een:een.slice(0,3);if(!pMeer&&mb&&!lijst.includes(mb))lijst=[een[0],een[1],mb];
- const kaart=(o,lab,cl)=>{const id=o.ws.join(','),all=pUit.has(id),B=all?o.b:o.b.slice(0,2),rest=o.b.length-2;return `<div class="pw ${cl}"><button type="button" class="kz" data-pw="${id}"><span class="lb">${lab.map(l=>`<em>${l}</em>`).join('')}</span><span class="r1"><b>${o.ws.map(c=>esc(CH[c].n)).join(' + ')}${o.ws.length<2&&km(o.ws[0])?`<small>${km(o.ws[0])}</small>`:''}</b><i>≈ ${eur(o.t)}</i></span><span class="bz">${o.b.length?`${o.b.length} van je ${op.length} in de bonus`:'Niets van je lijst in de bonus'}</span>${B.map(y=>`<span class="ax"><span>${esc(y.i.n)}</span><em>${esc(pAct(y.b.x))}</em></span>`).join('')}${o.g?`<span class="gs">${o.g} ${o.g===1?'prijs':'prijzen'} geschat</span>`:''}</button>${rest>0?`<button type="button" class="mr" data-pa="${id}" aria-expanded="${all}">${all?'Minder acties':`Nog ${rest} ${rest===1?'actie':'acties'}`}</button>`:''}</div>`};
- pKz.innerHTML=`<h2>Waar ga je heen?</h2><button type="button" class="hms" role="switch" aria-checked="${pHm}" data-phm="1"><span>Huismerk is ook goed</span><i class="tg"></i></button>${lijst.map(o=>{const l=[];if(o===b0)l.push('Goedkoopst');if(o===mb)l.push('Meeste bonussen');return kaart(o,l,o===b0?'g':o===mb?'m':'')}).join('')||'<p>Er zijn geen prijzen gevonden voor je lijst.</p>'}${twee?kaart(twee,[`Twee winkels · scheelt ${eur(b0.t-twee.t)}`],'g'):''}${!pMeer&&een.length>lijst.length?'<button type="button" class="sl" data-pm="1">Toon alle winkels</button>':''}`}
-function pBewaar(){ls.set('br-proefw',pWs);ls.set('br-proefi',[...pIds])}
-function pStart(ws){const al=pWs.length;pWs=ws;pTab=0;if(!al)pIds=new Set(items.filter(i=>!i.done).map(i=>i.id));pBewaar();pSt.hidden=false;document.body.style.overflow='hidden';pToon();pKnop();if(!AS){loadAS();(async()=>{for(let k=0;k<100&&!AS;k++)await new Promise(r=>setTimeout(r,100));if(AS&&!pSt.hidden)pToon()})()}}
-function pDicht(){pSt.hidden=true;document.body.style.overflow='';renderList();pKnop()}
-function pToon(){if(!pWs.length)return;const al=items.filter(i=>!i.done||pIds.has(i.id)),klaar=al.filter(i=>i.done).length,per=pWs.map(c=>al.filter(i=>pDeel(i,pWs)===c));if(pTab>=pWs.length)pTab=0;const c=pWs[pTab],mijn=per[pTab]||[],op=mijn.filter(i=>!i.done),af=mijn.filter(i=>i.done),ander=pWs.length>1?1-pTab:-1,openA=ander<0?0:per[ander].filter(i=>!i.done).length;
- let tot=0;al.forEach(i=>{const z=pK(i,pDeel(i,pWs));if(z)tot+=z.k});
- const ord=[...CATN,'Niet geclassificeerd'];op.sort((a,b)=>ord.indexOf(catOf(a.n))-ord.indexOf(catOf(b.n)));
- const Z=new Map(mijn.map(i=>[i.id,pK(i,c)])),rij=i=>{const z=Z.get(i.id),bo=z&&z.x.src==='bonus',q=qOf(i),dn=bo&&dealN(z.x.d),vol=dn&&dn.N>1&&q%dn.N?Math.ceil(q/dn.N)*dn.N:0,id=esc(i.id);let ex='';
-  if(!i.done&&z){if(vol)ex+=`<button type="button" data-pv2="${id}|${vol}">Neem er ${vol} voor de actie</button>`;
-   if(!i.mk){const nb=z.bo&&z.x.src!=='bonus';if(nb)ex+=`<button type="button" data-pmk="${id}|bonus"><span class="ac">Bonus: ${esc(pAct(z.bo.x))}</span> ${esc(z.bo.x.pn)} · ${eur(z.bo.k)}</button>`;
-    if(i.pm){const d=pK({...i,pm:undefined},c);if(d&&d.x.pn!==z.x.pn)ex+=`<button type="button" data-pmk="${id}|">Terug naar ${esc(d.x.pn)} · ${eur(d.k)}</button>`}
-    else if(z.an&&z.an.h&&z.lg)ex+=`<button type="button" data-pmk="${id}|huis">Huismerk goedkoper: <b>${eur(z.an.k)}</b></button>`}}
-  return `<div class="prg${z&&z.bo&&!i.done?' pbon':''}"><button type="button" class="ht" role="checkbox" aria-checked="${!!i.done}" data-pv="${id}"><span class="o" aria-hidden="true">✓</span><span class="m"><span>${esc(i.n)}${q>1?' '+q+'×':''}</span>${bo?`<span class="ac">${esc(pAct(z.x))}${z.x.k?' · met kaart':''}</span>`:''}<small>${!z?'geen prijs bekend':z.x.src==='schatting'?'geschat, geen prijs bij deze winkel':esc(z.x.pn||'')}</small></span>${z?`<span class="pz${bo?' bo':''}">${z.x.src==='schatting'?'≈ ':''}${eur(z.k)}</span>`:''}</button>${ex?`<div class="ex">${ex}</div>`:''}</div>`};
- const inB=op.filter(i=>Z.get(i.id)&&Z.get(i.id).bo),geen=op.filter(i=>!inB.includes(i)),y=pSt.querySelector('.li')?.scrollTop||0,door=!op.length&&openA;
- pSt.innerHTML=`<div class="pk"><div><h2>Bij ${esc(CH[c].n)}<small>${klaar} van de ${al.length} in je mandje</small></h2><button type="button" data-pa="1">Andere winkel</button><button type="button" data-pt="1" aria-label="Terug naar je lijst">✕</button></div></div><div class="bk"><i style="width:${al.length?Math.round(klaar/al.length*100):0}%"></i></div>
- <div class="li">${pWs.length>1?`<div class="tb">${pWs.map((w,k)=>`<button type="button" data-ptab="${k}" aria-pressed="${k===pTab}">${esc(CH[w].n)} · ${per[k].filter(i=>!i.done).length}</button>`).join('')}</div>`:''}${inB.length?`<h3>In de bonus</h3>${inB.map(rij).join('')}`:''}${geen.length?`${inB.length?'<h3>Gewone prijs</h3>':''}${geen.map(rij).join('')}`:''}${!op.length?`<div class="nt" role="status">${openA?`Klaar bij ${esc(CH[c].n)}! Nog ${openA} bij ${esc(CH[pWs[ander]].n)}.`:'Je hebt alles! Tik op Klaar.'}</div>`:''}${af.length?`<h3>In je mandje</h3>${af.map(rij).join('')}`:''}</div>
- <div class="vt"><div><span>Totaal${pWs.length>1?' bij twee winkels':''}<b>≈ ${eur(tot)}</b></span>${door?`<button type="button" data-ptab="${ander}">Door naar ${esc(CH[pWs[ander]].n)}</button>`:'<button type="button" data-pk="1">Klaar</button>'}</div></div>`;pSt.querySelector('.li').scrollTop=y}
-pGo.addEventListener('click',()=>{if(pWs.length)pStart(pWs);else{document.documentElement.classList.remove('vgl');show('best');scrollTo(0,0)}});
-pVg.addEventListener('click',()=>{document.documentElement.classList.toggle('vgl');pVglTxt();scrollTo(0,0)});
-pKz.addEventListener('click',e=>{const t=s=>e.target.closest(s);if(t('[data-phm]')){pHm=!pHm;ls.set('br-proefhm',pHm);pKies();return}if(t('[data-pm]')){pMeer=true;pKies();return}const a=t('[data-pa]');if(a){const k=a.dataset.pa;pUit.has(k)?pUit.delete(k):pUit.add(k);pKies();return}const w=t('[data-pw]');if(w)pStart(w.dataset.pw.split(','))});
-pSt.addEventListener('click',e=>{const s=q=>e.target.closest(q),v2=s('[data-pv2]');if(v2){const[a,n]=v2.dataset.pv2.split('|'),i=items.find(x=>x.id===a);if(i){i.q=+n;persist();pToon()}return}
- const mk=s('[data-pmk]');if(mk){const[a,w]=mk.dataset.pmk.split('|'),i=items.find(x=>x.id===a);if(i){if(w)i.pm=w;else delete i.pm;persist();pToon()}return}
- const v=s('[data-pv]');if(v){const i=items.find(x=>x.id===v.dataset.pv);if(!i)return;const c=pWs[pTab];
-  if(!i.done){const z=pK(i,c);i.pw=c;if(!i.w){i.w=c;i.pz=1}if(z){const r={i,m:match(i.n)};i.pkp=Math.round(z.k*100)/100;i.pkv=z.x.src==='bonus'?Math.round(bespQ(r,z.x,qOf(i))*100)/100:0}}
-  i.done=!i.done;i.door=naam||'';noteCheck(i);if(!i.done){if(i.pz)delete i.w;delete i.pz;delete i.pw;delete i.pkp;delete i.pkv}pIds.add(i.id);pBewaar();persist();pToon();const n=pSt.querySelector(`[data-pv="${CSS.escape(i.id)}"]`);if(n)n.focus({preventScroll:true});return}
- const t=s('[data-ptab]');if(t){pTab=+t.dataset.ptab;pToon();pSt.querySelector('.li').scrollTop=0;return}
- if(s('[data-pa]')){document.documentElement.classList.remove('vgl');pDicht();show('best');scrollTo(0,0);return}if(s('[data-pt]')){pDicht();show('lijst');return}
- if(s('[data-pk]')){pWs=[];pIds=new Set();pBewaar();if(items.some(i=>i.done))afrOpen=true;pDicht();show('lijst')}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!pSt.hidden)pDicht()});
-new MutationObserver(()=>{pKnop();if(!pSt.hidden&&!pSt.contains(document.activeElement))pToon();if(!$('#v-best').hidden)pKies()}).observe($('#groups'),{childList:true});
-new MutationObserver(()=>{if(!$('#v-best').hidden)pKies()}).observe($('#v-best'),{attributes:true,attributeFilter:['hidden']});
-pWs=(Array.isArray(pWs)?pWs:[]).filter(c=>CH[c]);pKnop();pVglTxt();
+ const kaart=(o,lab,cl)=>{const id=o.ws.join(','),all=pUit.has(id),B=all?o.b:o.b.slice(0,2),rest=o.b.length-2,nu=id===nuId;return `<div class="pw ${cl}${nu?' nu':''}"><button type="button" class="kz" data-pw="${id}" aria-pressed="${nu}"><span class="lb">${lab.map(l=>`<em>${l}</em>`).join('')}${nu?'<em class="hier">✓ Je lijst staat hierop</em>':''}</span><span class="r1"><b>${esc(pNaam(o.ws))}${o.ws.length<2&&km(o.ws[0])?`<small>${km(o.ws[0])}</small>`:''}</b><i>≈ ${eur(o.t)}</i></span><span class="bz">${o.b.length?`${o.b.length} van je ${op.length} in de bonus`:'Niets van je lijst in de bonus'}</span>${B.map(y=>`<span class="ax"><span>${esc(y.i.n)}</span><em>${esc(pAct(y.b.x))}</em></span>`).join('')}${o.g?`<span class="gs">${o.g} ${o.g===1?'prijs':'prijzen'} geschat</span>`:''}</button>${rest>0?`<button type="button" class="mr" data-pa="${id}" aria-expanded="${all}">${all?'Minder acties':`Nog ${rest} ${rest===1?'actie':'acties'}`}</button>`:''}</div>`};
+ const y=pSh.querySelector('.vel')?.scrollTop||0;
+ pSh.innerHTML=`<div class="vel" role="dialog" aria-modal="true" aria-labelledby="pshh"><div class="kp"><h2 id="pshh">Bij welke winkel?</h2><button type="button" data-px="1" aria-label="Sluiten">✕</button></div><button type="button" class="hms" role="switch" aria-checked="${pHm}" data-phm="1"><span>Huismerk is ook goed</span><i class="tg"></i></button>${lijst.map(o=>{const l=[];if(o===b0)l.push('Goedkoopst');if(o===mb)l.push('Meeste bonussen');return kaart(o,l,o===b0?'g':o===mb?'m':'')}).join('')}${twee?kaart(twee,[`Twee winkels · scheelt ${eur(b0.t-twee.t)}`],'g'):''}${!pMeer&&een.length>lijst.length?'<button type="button" class="sl" data-pm="1">Toon alle winkels</button>':''}</div>`;pSh.querySelector('.vel').scrollTop=y}
+function pOpen(){pMeer=false;pSh.innerHTML='';pKaarten();pSh.hidden=false;document.body.style.overflow='hidden';pSh.querySelector('[data-px]').focus({preventScroll:true})}
+function pSluit(){pSh.hidden=true;document.body.style.overflow='';pBk.focus({preventScroll:true})}
+pBk.addEventListener('click',pOpen);
+pSh.addEventListener('click',e=>{if(e.target===pSh||e.target.closest('[data-px]')){pSluit();return}const t=s=>e.target.closest(s);if(t('[data-phm]')){pHm=!pHm;ls.set('br-proefhm',pHm);renderList();pKaarten();return}if(t('[data-pm]')){pMeer=true;pKaarten();return}
+ const a=t('[data-pa]');if(a){const k=a.dataset.pa;pUit.has(k)?pUit.delete(k):pUit.add(k);pKaarten();return}
+ const w=t('[data-pw]');if(w){const b0=pNu.o.een[0],id=w.dataset.pw;pZet(b0&&b0.ws.join(',')===id&&!items.some(i=>i.done)?null:{ws:id.split(','),vast:true});renderList();pSluit()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pSh.hidden)pSluit()});
+$('#groups').addEventListener('click',e=>{const m=e.target.closest('[data-pmk]');if(!m)return;e.stopImmediatePropagation();const[a,w]=m.dataset.pmk.split('|'),i=items.find(x=>x.id===a);if(!i)return;if(w)i.pm=w;else delete i.pm;persist();renderList()},true);
+// afvinken: prijs en winkel vastleggen, zodat het bonnetje klopt
+function pTik(i){if(!i.done){if(!pNu||!pNu.ws)return;const c=pDeel(i,pNu.ws),z=pK(i,c);if(!pWin)pZet({ws:pNu.ws,vast:false});i.pz=i.w||'';i.w=c;i.pw=c;if(z){i.pkp=Math.round(z.k*100)/100;i.pkv=z.x.src==='bonus'?Math.round(bespQ({i,m:match(i.n)},z.x,qOf(i))*100)/100:0}}
+ else if(i.pw){if(i.pz)i.w=i.pz;else delete i.w;delete i.pz;delete i.pw;delete i.pkp;delete i.pkv}}
+const pReset=()=>{pZet(null);renderList()};
+renderList();
 
+renderChains();renderList();renderCards();
+const h0=location.hash.slice(1);if(tabs.includes(h0))show(h0);
 setTimeout(()=>{if(items.length)loadAS()},2500);
 setTimeout(()=>vraagBonus(),3000);
 setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if($('#v-best').hidden)watch('add',[])},4000);
@@ -3264,48 +3274,24 @@ if(!t||!l||!v)return;var thuis=t.parentNode,na=t.nextSibling;
 function plaats(){var dock=!v.hidden&&!t.hidden;if(dock){if(t.parentNode!==l.parentNode||t.nextSibling!==l)l.parentNode.insertBefore(t,l);t.classList.add('dock')}else{t.classList.remove('dock');if(t.parentNode!==thuis)thuis.insertBefore(t,na&&na.parentNode===thuis?na:null)}}
 var mo=new MutationObserver(plaats);mo.observe(t,{attributes:true,attributeFilter:['hidden']});mo.observe(v,{attributes:true,attributeFilter:['hidden']});plaats()})();</script>
 <style>
-/* ---- PROEF: notitieblok + winkelstand */
-html.notitie #groups .it>:not(.nmw):not(.del){display:none!important}
-html.notitie #groups .it .nmw>:not(.nml){display:none!important}
-html.notitie #groups .it .qb:not(.meer){display:none!important}
-html.notitie #go,html.notitie #lsrt,html.notitie .ltot .ltr,html.notitie #groups .hmr{display:none!important}
-html.notitie .ltot:not(.met){display:none!important}
-html.notitie #groups .it{padding-left:16px;min-height:48px;cursor:default}
-#pgo{display:block;width:100%;border:0;border-radius:18px;background:var(--bl,#ffc4a0);color:var(--blt,#5c240b);font:inherit;font-weight:900;font-size:18px;padding:13px 76px 13px 18px;min-height:62px;text-align:left;position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:3;margin:12px 0 0;box-shadow:0 4px 16px rgba(0,0,0,.14)}
-#pgo small{display:block;font-size:13px;font-weight:700;opacity:.85}
-#pgo[hidden],#pst[hidden]{display:none!important}
-body:has(#v-lijst:not([hidden]) #pgo:not([hidden])) .fab{right:26px!important;bottom:calc(83px + env(safe-area-inset-bottom))!important;width:52px;height:52px}
-body:has(#v-lijst:not([hidden]) #pgo:not([hidden])) .fab .bub{display:none}
-html.notitie:not(.vgl) #v-best>*:not(#pkz):not(#pvg){display:none!important}html.vgl #pkz{display:none}
-#pkz h2{margin:4px 0 10px;font-size:22px;font-weight:900}#pkz p{color:var(--soft)}
-#pkz .hms{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15.5px;min-height:46px;padding:0 4px;margin:0 0 8px;text-align:left}#pkz .hms>span{flex:1}
-#pkz .hms .tg{flex:none;width:48px;height:28px;border-radius:14px;background:#8b8794;position:relative;transition:background .2s}#pkz .hms .tg::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}#pkz .hms[aria-checked=true] .tg{background:#1e7d46}#pkz .hms[aria-checked=true] .tg::after{transform:translateX(20px)}
-#pkz .pw{border:2px solid var(--line);background:var(--card);border-radius:18px;margin:0 0 10px;overflow:hidden}#pkz .pw.g{border-color:var(--save)}#pkz .pw.m{border-color:var(--bl2,#f3a57a)}
-#pkz .kz{display:block;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;padding:12px 14px}#pkz .kz>span{display:block}
-#pkz .lb em{display:inline-block;font-style:normal;font-size:13px;font-weight:900;border-radius:8px;padding:2px 9px;margin:0 6px 5px 0;background:var(--tag);color:#4a1d08}#pkz .pw.g .lb em{background:#dff3e6;color:#17633a}html.dark #pkz .pw.m .lb em{color:#0f1a33}
-#pkz .kz .r1{display:flex;align-items:baseline;gap:10px}#pkz .r1 b{flex:1;font-size:19px;font-weight:900}#pkz .r1 small{font-size:13px;font-weight:600;color:var(--soft);margin-left:7px}#pkz .r1 i{font-style:normal;font-weight:900;font-size:19px;white-space:nowrap}
-#pkz .bz{font-size:14.5px;font-weight:800;margin:3px 0 4px}#pkz .kz .ax{display:flex;gap:8px;font-size:14px;margin:2px 0}#pkz .ax em{font-style:normal;font-weight:800;color:var(--save)}#pkz .gs{font-size:13px;color:var(--soft);margin-top:4px}
-#pkz .mr{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--soft);font:inherit;font-size:14px;font-weight:700;min-height:44px;text-align:left;padding:0 14px}
-#pkz .sl,#pvg{display:block;width:100%;border:0;background:transparent;color:var(--soft);font:inherit;font-weight:700;font-size:15px;min-height:46px;text-decoration:underline}
-#pst{position:fixed;inset:0;z-index:55;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
-#pst .pk{background:var(--card);padding:calc(12px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line)}
-#pst .pk>div{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}#pst .pk h2{margin:0;font-size:22px;font-weight:900;flex:1;line-height:1.15}#pst .pk h2 small{display:block;font-size:13.5px;font-weight:600;color:var(--soft)}
-#pst .pk button{border:0;border-radius:12px;background:var(--bl,#ffc4a0);color:var(--blt,#5c240b);font:inherit;font-weight:800;font-size:14px;min-height:44px;padding:0 13px}
-#pst .bk{height:6px;background:var(--line)}#pst .bk i{display:block;height:100%;background:var(--save);border-radius:0 4px 4px 0;transition:width .35s ease}
-#pst .li{flex:1;overflow:auto;padding:10px 14px 20px;width:100%;max-width:668px;margin:0 auto;box-sizing:border-box}
-#pst .tb{display:flex;gap:8px;margin:0 0 10px}#pst .tb button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--soft);border-radius:14px;min-height:48px;font:inherit;font-weight:800;font-size:15px}#pst .tb button[aria-pressed=true]{border-color:var(--bl2,#f3a57a);color:var(--ink)}
-#pst .prg{border:1px solid var(--line);background:var(--card);border-radius:16px;margin:0 0 8px;overflow:hidden}#pst .prg.pbon{border-color:var(--bl2,#f3a57a)}
-#pst .ht{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:11px 14px;min-height:62px;font:inherit}
-#pst .o{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--soft);box-sizing:border-box;display:grid;place-items:center;color:transparent;font-weight:900}
-#pst .m{flex:1;min-width:0;font-weight:800;font-size:18px;overflow-wrap:anywhere}#pst .m small{display:block;font-size:13px;font-weight:600;color:var(--soft)}
-#pst .ac{color:var(--save);font-weight:800;background:none;border:0;box-shadow:none;padding:0;font-size:15px}#pst .m .ac{display:block}#pst .ex .ac{font-size:inherit}
-#pst .pz{font-weight:900;font-size:16px;white-space:nowrap}#pst .pz.bo{background:var(--tag);border-radius:10px;padding:3px 8px}html.dark #pst .pz.bo{color:#0f1a33}
-#pst .ex{padding:0 14px 8px 57px}#pst .ex button{display:block;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px;min-height:40px;padding:4px 0}
-#pst .ht[aria-checked=true]{opacity:.6}#pst .ht[aria-checked=true] .o{background:var(--save);border-color:var(--save);color:#fff}#pst .ht[aria-checked=true] .m>span:first-child{text-decoration:line-through}
-#pst h3{font-size:14px;color:var(--soft);margin:14px 4px 8px}#pst h3:first-child{margin-top:4px}#pst .nt{background:var(--sky);color:#0f2a35;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px;font-weight:700}
-#pst .vt{background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(12px + env(safe-area-inset-bottom))}#pst .vt>div{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
-#pst .vt span{flex:1;font-size:13px;color:var(--soft);font-weight:700}#pst .vt span b{display:block;font-size:22px;font-weight:900;color:var(--ink)}
-#pst .vt button{border:0;border-radius:14px;background:#1e7d46;color:#fff;font:inherit;font-weight:900;font-size:16px;min-height:52px;padding:0 18px}
-body:has(.ltot .afr) .fab{display:none!important}
+/* ---- PROEF: een lijst met een winkel erboven */
+html.pwinkel #go,html.pwinkel #lsrt{display:none!important}
+#pbk{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:0;border-radius:16px;background:var(--bl,#ffc4a0);color:var(--blt,#5c240b);font:inherit;text-align:left;padding:10px 15px;margin:6px 0 12px;min-height:62px;cursor:pointer}#pbk[hidden],#psh[hidden]{display:none!important}
+#pbk>span{flex:1;min-width:0;font-size:18px;font-weight:900;line-height:1.25}#pbk small{display:block;font-size:13.5px;font-weight:700}#pbk>b{font-size:20px;font-weight:900;white-space:nowrap}#pbk>i{font-style:normal;font-size:16px}
+#groups .bn.nb{text-align:right!important;background:transparent!important;color:var(--ink)!important}#groups .bn.ges{color:var(--soft)!important}#groups .pact{color:var(--save);font-weight:700}#groups .it.done .bn{opacity:.7}
+#groups .pwat{display:block;flex-basis:100%;width:100%;box-sizing:border-box;padding:2px 14px 6px 60px;font-size:13.5px;color:var(--soft)}
+#psh{position:fixed;inset:0;z-index:60;background:rgba(20,26,42,.45);display:flex;align-items:flex-end;justify-content:center}
+#psh .vel{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+#psh .kp{display:flex;align-items:center}#psh h2{flex:1;margin:0 4px;font-size:22px;font-weight:900}#psh .kp button{border:0;background:transparent;color:var(--ink);font-size:20px;width:46px;height:46px}
+#psh .hms{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15.5px;min-height:46px;padding:0 4px;margin:0 0 8px;text-align:left}#psh .hms>span{flex:1}
+#psh .hms .tg{flex:none;width:48px;height:28px;border-radius:14px;background:#8b8794;position:relative;transition:background .2s}#psh .hms .tg::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}#psh .hms[aria-checked=true] .tg{background:#1e7d46}#psh .hms[aria-checked=true] .tg::after{transform:translateX(20px)}
+#psh .pw{border:2px solid var(--line);background:var(--card);border-radius:18px;margin:0 0 10px;overflow:hidden}#psh .pw.g{border-color:var(--save)}#psh .pw.m{border-color:var(--bl2,#f3a57a)}
+#psh .kz{display:block;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;padding:12px 14px}#psh .kz>span{display:block}
+#psh .lb em{display:inline-block;font-style:normal;font-size:13px;font-weight:900;border-radius:8px;padding:2px 9px;margin:0 6px 5px 0;background:var(--tag);color:#4a1d08}#psh .pw.g .lb em{background:#dff3e6;color:#17633a}html.dark #psh .pw.m .lb em{color:#0f1a33}
+#psh .kz .r1{display:flex;align-items:baseline;gap:10px}#psh .r1 b{flex:1;font-size:19px;font-weight:900}#psh .r1 small{font-size:13px;font-weight:600;color:var(--soft);margin-left:7px}#psh .r1 i{font-style:normal;font-weight:900;font-size:19px;white-space:nowrap}
+#psh .bz{font-size:14.5px;font-weight:800;margin:3px 0 4px}#psh .kz .ax{display:flex;gap:8px;font-size:14px;margin:2px 0}#psh .ax em{font-style:normal;font-weight:800;color:var(--save)}#psh .gs{font-size:13px;color:var(--soft);margin-top:4px}
+#psh .mr{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--soft);font:inherit;font-size:14px;font-weight:700;min-height:44px;text-align:left;padding:0 14px}
+#psh .sl{display:block;width:100%;border:0;background:transparent;color:var(--soft);font:inherit;font-weight:700;font-size:15px;min-height:46px;text-decoration:underline}
+#psh .pw .lb em.hier{background:#d9eef5!important;color:#0f2a35!important}
 </style>
 </body></html>
