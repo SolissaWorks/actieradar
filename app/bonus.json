@@ -1,10 +1,13 @@
 {
- "bijgewerkt": "24 december 2026, 07:50",
- "geldig": "Drogisterijen: Kruidvat (folder 22-27 dec; niet opnieuw gecontroleerd met prijzen), Trekpleister (folder 15-27 dec en week 52 22-27 dec), Etos (week 52, t/m zo 27 december; luier- en babyacties vandaag op etos.nl gecontroleerd) en DA (week 52, 21 t/m 27 december). Etos Rascals 1 + 1 gratis en luierzakjes-korting alleen met Mijn Etos. Supermarktaanbiedingen komen via PrijsProfeet (bijgewerkt 24 december 2026 om 06:35).",
+ "bijgewerkt": "25 december 2026, 07:45",
+ "geldig": "Drogisterijen: Etos (week 52, t/m zo 27 december; luier-, Pampers- en babyacties vandaag op etos.nl gecontroleerd; Rascals 1 + 1 gratis en luierzakjes-korting alleen met Mijn Etos), Kruidvat (folder 21-27 dec; vandaag niet opnieuw gecontroleerd, officiële site toonde geen acties), Trekpleister (folder week 51 14-27 dec en week 52 21-27 dec; niet opnieuw gecontroleerd) en DA (folder 21 t/m 27 december; niet opnieuw gecontroleerd, da.nl niet bereikbaar). Supermarktaanbiedingen komen via PrijsProfeet (bijgewerkt 25 december 2026 om 06:38).",
  "bronnen": [
-  "https://www.etos.nl/aanbiedingen/luiers/",
+  "https://www.etos.nl/aanbiedingen/baby/",
   "https://www.etos.nl/aanbiedingen/baby/etos/",
   "https://www.etos.nl/aanbiedingen/pampers/",
+  "https://www.etos.nl/verschonen/luiers/",
+  "https://www.trekpleister.nl/dagacties",
+  "https://www.folderz.nl/winkels/da/folders-aanbiedingen",
   "https://www.kruidvat.nl/aanbiedingen/dezeweek",
   "https://www.folderz.nl/bekijk/aanbiedingen/kruidvat-folder-3971005",
   "https://www.folderz.nl/bekijk/aanbiedingen/kruidvat-folder-3957986",
@@ -316,6 +319,12 @@
      "Pampers Premium Protection 3 voor €27 (20 stuks)",
      9,
      0
+    ],
+    [
+     "etos",
+     "Pampers Premium Protection Maxi Economy Pack 2 voor €53,79 (70 stuks)",
+     26.9,
+     0
     ]
    ]
   ],
@@ -413,6 +422,24 @@
      "etos",
      "Etos Baby waterdoekjes 24x60 stuks 1 + 1 gratis (€47,76 per pak)",
      23.88,
+     0
+    ],
+    [
+     "etos",
+     "WaterWipes 1 + 1 gratis (2x 720 stuks, €53,99 per pak)",
+     27.0,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Sensitive 15x80 stuks 1 + 1 gratis (€54,99 per pak)",
+     27.5,
+     0
+    ],
+    [
+     "etos",
+     "Kenkô Natural billendoekjes 2e halve prijs (54 stuks, €4,49)",
+     3.37,
      0
     ]
    ]
@@ -548,6 +575,12 @@
      "Etos luierbroekjes XXL maat 7 mid pack 3 voor €16 (16 stuks)",
      5.33,
      0
+    ],
+    [
+     "etos",
+     "Pampers Baby Dry Pants maat 6 3 voor €27 (20 stuks)",
+     9,
+     0
     ]
    ]
   ],
@@ -576,6 +609,20 @@
      "Etos Baby & Kids luierzakjes 10% korting met Mijn Etos (€1,97)",
      1.97,
      1
+    ]
+   ]
+  ],
+  [
+   "Afwasmiddel",
+   "500 ml",
+   "afwasmiddel afwas schoonmaakmiddel schoonmaak difrax",
+   4.99,
+   [
+    [
+     "etos",
+     "Difrax LOVI ECO afwasmiddel 1 + 1 gratis (2x 500 ml)",
+     2.5,
+     0
     ]
    ]
   ]
