@@ -3346,7 +3346,7 @@ if(pWin&&!pWin.deel&&!items.some(i=>i.done))pZet(null);
 const pReset=()=>{if(!(pWin&&pWin.deel&&items.some(i=>!i.done)))pZet(null);renderList()};
 // ---- FOLDER-PROEF: 1 briefje (opschrijven) -> 2 folder (waar halen, afvinken) -> 3 kassabon
 var fSt;
-function fS(){if(fSt===undefined)fSt=ls.get('br-fstap','n')==='f'?'f':'n';const op=items.some(i=>!i.done),af=items.some(i=>i.done);if(!op&&af)return'f';if(!items.length)return'n';return fSt}
+function fS(){if(fSt===undefined)fSt=ls.get('br-fstap','n')==='f'?'f':'n';const op=items.some(i=>!i.done),af=items.some(i=>i.done);if(!items.length)return'n';return fSt}
 function fZet(s,top){fSt=s;ls.set('br-fstap',s);rowOpen=null;renderList();if(top!==false)scrollTo(0,0)}
 const FK={ah:['#00709e','#fff'],jumbo:['#f2b600','#1c1a10'],lidl:['#0050aa','#fff'],plus:['#c8102e','#fff'],aldi:['#1c3f94','#fff']};
 function fKl(c){if(FK[c])return FK[c];const h=(CH[c]&&CH[c].c)||'#14506e',m=/^#(..)(..)(..)$/.exec(h);if(!m)return['#14506e','#fff'];let v=m.slice(1).map(x=>parseInt(x,16));const L=a=>{const f=x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4;return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])};
@@ -3355,7 +3355,7 @@ const fEen=()=>!pNu||!pNu.ws?'':pD()?pKant:pNu.ws.length===1?pNu.ws[0]:'';
 const fKort=()=>items.length<=12;
 function fGroep(){if(fS()==='n')return'Briefje';const c=fEen();return c&&fKort()?CH[c].n:''}
 function fOrde(g){return g.Briefje?['Briefje']:fEen()&&fKort()&&g[CH[fEen()].n]?[CH[fEen()].n]:null}
-function fSort(L){if(fS()==='n')return L.filter(i=>!i.done);if(!pNu||!pNu.ws)return L;const b=i=>{const z=i.done?null:pK(i,pDeel(i,pNu.ws));return i.done?2:z&&z.x&&z.x.src==='bonus'?0:1};return L.map((i,k)=>({i,k,b:b(i)})).sort((a,b)=>a.b-b.b||a.k-b.k).map(x=>x.i)}
+function fSort(L){if(fS()==='n')return L;if(!pNu||!pNu.ws)return L;const b=i=>{if(i.done)return i.pka?0:1;const z=pK(i,pDeel(i,pNu.ws));return z&&z.x&&z.x.src==='bonus'?0:1};return L.map((i,k)=>({i,k,b:b(i)})).sort((a,b)=>a.b-b.b||a.k-b.k).map(x=>x.i)}
 const fGo=document.createElement('button');fGo.type='button';fGo.id='fgo';fGo.textContent='Waar haal ik dit?';$('#groups').after(fGo);fGo.addEventListener('click',()=>fZet('f'));
 const fTe=document.createElement('button');fTe.type='button';fTe.id='fte';fTe.innerHTML='<span aria-hidden="true">‹</span> Mijn briefje';pBk.before(fTe);fTe.addEventListener('click',()=>fZet('n'));
 function fCent(e){if(!e||e.querySelector('.fpr'))return;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const m=/€\s?(-?[\d.]+),(\d\d)/.exec(n.data);if(m){const s=document.createElement('span');s.className='fpr';s.innerHTML=`<span class="vh">€${m[1]},${m[2]}</span><span aria-hidden="true">${m[1]}<sup>${m[2]}</sup></span>`;const na=n.splitText(m.index);na.data=na.data.slice(m[0].length);n.after(s);return}}}
@@ -3380,7 +3380,7 @@ renderList();if(!$('#v-best').hidden)pOverzicht();
 function pHerlaad(){AS=null;asLoading=false;pLaad=0;renderList()}
 
 renderChains();renderList();renderCards();
-function fStart(){if(!items.some(i=>i.done)){fSt='n';ls.set('br-fstap','n')}show('lijst');history.replaceState(null,'','#lijst');scrollTo(0,0)}fStart();{let weg=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)weg=Date.now();else if(weg&&Date.now()-weg>18e5){const los=[...document.querySelectorAll('.bon')].every(e=>e.hidden),bezig=/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'');if(los&&!bezig)fStart()}})}
+function fStart(){showDone=true;if(!items.some(i=>i.done)){fSt='n';ls.set('br-fstap','n')}show('lijst');history.replaceState(null,'','#lijst');scrollTo(0,0)}fStart();{let weg=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)weg=Date.now();else if(weg&&Date.now()-weg>18e5){const los=[...document.querySelectorAll('.bon')].every(e=>e.hidden),bezig=/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'');if(los&&!bezig)fStart()}})}
 setTimeout(()=>{if(items.length)loadAS()},2500);
 setTimeout(()=>vraagBonus(),3000);
 setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if($('#v-best').hidden)watch('add',[])},4000);
@@ -3709,4 +3709,9 @@ html.fs-f #pbk .pand{border-radius:0!important;font:700 15px LF,sans-serif!impor
 aside.radar{border-radius:0!important}aside.radar .rh{background:#14506e!important;border-radius:0!important}aside.radar .rh b,aside.radar .rh h2,aside.radar .rh h3{font:900 28px/1 BC,sans-serif!important;text-transform:uppercase;color:#fff!important}aside.radar .rh *:not(svg):not(svg *):not(button){color:#fff!important}
 .instl section,.hl section{padding-left:14px!important;padding-right:14px!important}
 @media(max-width:350px){header .bag{display:none!important}}
+
+/* briefje: aangetikt = doorgestreept, blijft gewoon staan */
+html.fs-n #groups .it{cursor:pointer}html.fs-n #groups .it.done{opacity:1!important}html.fs-n #groups .it.done .nm{color:#74829a!important;text-decoration:line-through!important;text-decoration-thickness:2.5px!important;text-decoration-color:var(--inkt)!important}
+html.fs-n .ltot.met{display:block!important;position:static!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}html.fs-n .ltot.met .ltr{display:none!important}html.fs-n .ltot.met .ltb{padding:12px 14px 14px!important;color:var(--inkt)}html.fs-n .ltot.met .dbar *{color:var(--inkt)!important}html.fs-n .ltot.met .afrb{border-radius:0!important;background:#17784a!important;color:#fff!important;font:800 21px/1 BC,sans-serif!important;text-transform:uppercase;border:0!important;box-shadow:none!important}html.fs-n .ltot.met .dbar button,html.fs-n .ltot.met .afrw{background:transparent!important;border-radius:0!important}
+html.fs-n .ltot.met:has(.ltr){display:none!important}
 </style></body></html>
