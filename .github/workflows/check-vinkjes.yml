@@ -1,0 +1,31 @@
+name: Goedkeuringen verwerken (zonder AI)
+on:
+  issues:
+    types: [edited]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: check
+  cancel-in-progress: false
+jobs:
+  vinkjes:
+    # alleen vinkjes van de eigenaar, in een bericht dat de check zelf heeft gemaakt
+    if: github.event.sender.login == github.repository_owner && github.event.issue.user.login == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check.mjs vinkjes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "SolissaWorks"
+          git config user.email "SolissaWorks@users.noreply.github.com"
+          git add app/check.json tools/check-stand.json
+          git diff --cached --quiet || (git commit -m "Goedgekeurd via de check" && git pull --rebase && git push)
