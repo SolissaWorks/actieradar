@@ -3380,7 +3380,7 @@ renderList();if(!$('#v-best').hidden)pOverzicht();
 function pHerlaad(){AS=null;asLoading=false;pLaad=0;renderList()}
 
 renderChains();renderList();renderCards();
-const h0=location.hash.slice(1);if(tabs.includes(h0))show(h0);
+function fStart(){if(!items.some(i=>i.done)){fSt='n';ls.set('br-fstap','n')}show('lijst');history.replaceState(null,'','#lijst');scrollTo(0,0)}fStart();{let weg=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)weg=Date.now();else if(weg&&Date.now()-weg>18e5){const los=[...document.querySelectorAll('.bon')].every(e=>e.hidden),bezig=/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'');if(los&&!bezig)fStart()}})}
 setTimeout(()=>{if(items.length)loadAS()},2500);
 setTimeout(()=>vraagBonus(),3000);
 setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if($('#v-best').hidden)watch('add',[])},4000);
