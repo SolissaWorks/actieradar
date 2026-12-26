@@ -3026,7 +3026,7 @@ function fallback(t){
  if(/klantenkaart|bonuskaart|kaart toevoegen|pasje/.test(l))return 'Je klantenkaarten bewaar je bij Pasjes, onderaan in het menu. Tik op de plus en vul het nummer onder de streepjescode in. Bij de kassa laat je de kaart dan zo zien.\nKNOPPEN: Naar mijn pasjes';
  if(/allergie|allergisch|glutenvrij|lactose|vegetarisch|vegan|dieet/.test(l))return 'Onder het tandwiel, bij Allergieën en dieet, kies je waar je rekening mee wilt houden. Ik zet dan een waarschuwing bij producten op je lijst. Lees altijd ook het etiket, want ik weet niet alles.';
  if(/budget|uitgeven|uitgaven|hoeveel geld/.test(l))return 'Een budget stel je in onder het tandwiel: zet de uitgebreide stand aan, dan zie je bovenaan je lijst hoeveel er nog over is.';
- if(/voorlezen|lees (mijn|de) lijst|hardop/.test(l))return 'Onder je lijst staat de knop "Lees mijn lijst voor". Dan lees ik alles hardop voor.\nKNOPPEN: Naar mijn lijst';
+ if(/voorlezen|lees (mijn|de) lijst|hardop/.test(l))return 'Onder je lijst staat de knop "Voorlezen". Dan lees ik alles hardop voor.\nKNOPPEN: Naar mijn lijst';
  if(/hoe werkt|help|uitleg|wat kan je|wat kun je/.test(l))return 'Zet je boodschappen op de lijst. Ik zoek dan uit welke producten in de aanbieding zijn en waar je het voordeligst uit bent. Je klantenkaarten bewaar je bij Pasjes, en je eigen recepten bij Koken.\nKNOPPEN: Naar mijn lijst | Bekijk de bonussen | Wat is er in de bonus?';
  const ns=/\b(zet|voeg|nodig|lijst|heb|wil|moet|kopen|halen)\b/.test(l)?parse(t):[];if(ns.length){T.voeg_toe({items:ns});return 'Gedaan! Ik heb op je lijst gezet: '+ns.join(', ')+'.'}
  {const r=T.zoek_bonus({product:t});if(l.split(' ').length<=4&&r.length){const a=r[0].aanbiedingen[0];RLAATST=r[0].product;return a?`${r[0].product} is deze week in de aanbieding bij ${a.winkel}: ${prijsZin(a)}${a.kaart_nodig?' (met klantenkaart)':''}. Zal ik het op je lijst zetten?\nKNOPPEN: Ja, zet het op mijn lijst | Nee, dank je`:`${r[0].product} is deze week niet in de aanbieding bij jouw winkels. Zal ik het toch op je lijst zetten?\nKNOPPEN: Ja, zet het op mijn lijst | Nee, dank je`}}
@@ -3451,6 +3451,19 @@ function fTabs(){const kl=(e,n,q)=>{const w=Object.keys(CH).find(x=>CH[x].n===n)
  document.querySelectorAll('#bestv .phero b,#kout .rk2>b,#pwsl .r1 i').forEach(fCent);
  document.querySelectorAll('#pwsl .pw').forEach(e=>{const k=e.querySelector('[data-pw]');if(k&&CH[k.dataset.pw]){const c=fKl(k.dataset.pw);e.style.setProperty('--b',c[0]);e.style.setProperty('--bf',c[1])}})}
 {let w=0;const plan=()=>{if(w)return;w=requestAnimationFrame(()=>{w=0;fTabs()})};const m=new MutationObserver(plan);['#bestv','#kout','#pwsl','#bonl'].forEach(q=>{const e=$(q);if(e)m.observe(e,{childList:true,subtree:true})});plan()}
+// ---- onder de lijst: drie knoppen op een rij (voorlezen, delen, meer). De oude knoppen doen het werk nog, maar zijn verborgen
+const oI=d=>`<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
+ oV='<path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.5 6.500a8 8 0 0 1 0 11"/>',oS='<rect x="6" y="6" width="12" height="12"/>',oD='<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.800l7.6-4.400M8.2 13.200l7.6 4.4"/>',oM='<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',oL='<path d="M4 6h16M4 12h16M4 18h10"/>',oH='<path d="M12 20s-7-4.5-7-9.500A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.500c0 5-7 9.5-7 9.500z"/>',oW='<path d="M12 3a9 9 0 0 0-7.8 13.500L3 21l4.6-1.200A9 9 0 1 0 12 3z"/><path d="M8.2 12h.010M12 12h.010M15.8 12h.010"/>';
+const oRij=document.createElement('div');oRij.id='orij';oRij.innerHTML=`<button type="button" data-o="voor"></button><button type="button" data-o="deel" aria-haspopup="dialog">${oI(oD)}<span>Delen</span></button><button type="button" data-o="meer" aria-haspopup="dialog">${oI(oM)}<span>Meer</span></button>`;$('#hulpl').after(oRij);
+const oWs=document.createElement('div');oWs.className='bon';oWs.id='ows';oWs.hidden=true;oWs.setAttribute('role','dialog');oWs.setAttribute('aria-modal','true');oWs.setAttribute('aria-labelledby','owt');document.body.append(oWs);let oVan=null;
+function oStand(){const v=$('#voorl'),b=oRij.children[0],st=/Stop/.test(v.textContent);b.innerHTML=oI(st?oS:oV)+`<span>${st?'Stop':'Voorlezen'}</span>`;b.setAttribute('aria-label',st?'Stop met voorlezen':'Lees mijn lijst voor');b.hidden=v.hidden;oRij.children[1].hidden=$('#share').hidden}
+function oOpen(w){oVan=w;const bas=document.documentElement.classList.contains('basis'),R=w==='deel'?[['#wa',oW,'Stuur via WhatsApp'],['#delen',oD,'Deel op een andere manier']]:[['#advl',oL,bas?'Uitgebreide stand':'Terug naar de simpele stand'],['#hulpl',oH,'Regelingen en hulp in de buurt']];
+ oWs.innerHTML=`<div class="bonp"><div class="bonh"><div><h2 id="owt">${w==='deel'?'Lijst delen':'Meer opties'}</h2></div><button type="button" class="bonx" aria-label="Sluiten">×</button></div><div class="olijst">${R.map(r=>`<button type="button" data-ok="${r[0]}">${oI(r[1])}<span>${r[2]}</span></button>`).join('')}</div></div>`;oWs.hidden=false;oWs.querySelector('.bonx').focus()}
+function oDicht(terug){if(oWs.hidden)return;oWs.hidden=true;if(terug){const b=oRij.querySelector(`[data-o="${oVan}"]`);if(b)b.focus({preventScroll:true})}}
+oRij.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;if(b.dataset.o==='voor')$('#voorl').click();else oOpen(b.dataset.o)});
+oWs.addEventListener('click',e=>{const k=e.target.closest('[data-ok]');if(k){oDicht();$(k.dataset.ok).click();return}if(e.target===oWs||e.target.closest('.bonx'))oDicht(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')oDicht(true)});
+{const m=new MutationObserver(oStand);m.observe($('#voorl'),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden']});m.observe($('#share'),{attributes:true,attributeFilter:['hidden']})}oStand();
 
 renderList();if(!$('#v-best').hidden)pOverzicht();
 
@@ -3802,4 +3815,12 @@ html.fs-n #groups .it .nm{font:500 19px/1.25 LF,sans-serif!important}html.fs-n #
 .plrij{display:contents}html.fs-f .plrij{display:flex;align-items:center;border-bottom:1px solid var(--fl);background:transparent}html.fs-f #v-lijst .plrij .plek.plek{flex:1;min-width:0;width:auto!important;border-bottom:0!important;margin:0!important}html.fs-f .prtk{flex:none}
 
 html.fs-n #groups .plet{display:none}html.fs-f #groups .plet{grid-column:1/-1;margin:0!important;padding:2px 12px;background:transparent}.plet{font-family:LF,sans-serif!important;color:var(--fz,#4b5868)!important;opacity:1!important}#pwsl .plet{padding:0 12px}
+
+/* rijtje onder de lijst */
+#v-lijst #voorl,#v-lijst #advl,#v-lijst #share,#v-lijst #hulpl{display:none!important}
+#v-lijst #orij{order:7;display:flex;width:calc(100% - 144px);min-width:200px;max-width:420px;align-self:center;margin:10px auto 26px!important;background:var(--fv,#fff);border:1px solid var(--fl);color:var(--fi)}
+#orij button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:8px 2px;border:0;background:none;color:inherit;font:600 13.5px/1.1 LF,sans-serif;cursor:pointer}#orij button+button{border-left:1px solid var(--fl)}#orij button[hidden]{display:none}
+#ows .olijst{padding:4px 16px 18px;overflow:auto}#ows .olijst button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;border:0;border-bottom:1px solid var(--fl);background:none;color:var(--fi);font:600 17px/1.25 LF,sans-serif;text-align:left;cursor:pointer}#ows .olijst button:last-child{border-bottom:0}#ows .olijst svg{flex:none}
+html.groot #orij button{font-size:16px}html.groot #ows .olijst button{font-size:21px;min-height:66px}
+#ows .bonp{height:auto!important;min-height:0!important;max-height:85vh}
 </style></body></html>
