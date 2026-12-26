@@ -3848,4 +3848,19 @@ html:not(.dark) .rendier g{fill:#8a5f43!important}html:not(.dark) .rendier{opaci
 #vw .vwr,#vw .vwn a,#fb input,#fb textarea,#fb .seg,#fb .seg button,#fb [role=tablist],#fb [role=tab],#hulp a,#hulp .bonp button:not(.bonx),#plan input,#plan textarea,#plan .bonp button,#mks input{border-radius:0!important}
 #vw .regel{margin:14px 0;padding:14px 16px;background:#bfe5cd;color:#12321f;font:500 15px/1.5 LF,sans-serif}#vw .regel p{margin:0;color:inherit!important}#vw .regel ul{margin:8px 0;padding-left:20px}#vw .regel li{margin:5px 0}html.groot #vw .regel{font-size:19px}
 #mks .bonp p{padding-left:14px!important;padding-right:14px!important}#mks .bonh p{padding:0!important}
+
+/* ---- wat meer diepte: papier, markeerstift, licht op de folder. Rustig gehouden; witte letters houden genoeg contrast */
+html:not(.dark) body>header{background:linear-gradient(180deg,#b9dfee 0%,#d6edf5 60%,#e6f4f8 100%)!important}
+html.fs-n:not(.dark) #v-lijst #groups,html.fs-n:not(.dark) #v-lijst #addi{position:relative}
+html.fs-n:not(.dark) #v-lijst #groups::after,html.fs-n:not(.dark) #v-lijst #addi::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,rgba(90,70,30,.07),transparent 5%,transparent 94%,rgba(90,70,30,.08))}
+html.fs-n:not(.dark) #v-lijst #groups{box-shadow:0 1px 2px rgba(40,50,60,.2),0 12px 20px -6px rgba(40,50,60,.26)!important}
+html:not(.dark) .fmk{background:linear-gradient(178.6deg,transparent 7%,#ffe246 9%,#ffdc3c 52%,#ffe65a 90%,transparent 93%)!important;border-radius:5px 2px 6px 3px}
+#fgo,#bestv .btn,#v-koken .btn{background-image:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 32%,rgba(0,0,0,.13))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 8px rgba(70,25,5,.25)!important}
+#addi .add,#addi>button:last-of-type,nav.bot button[aria-selected=true]{background-image:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 40%,rgba(0,0,0,.12))!important}
+html.fs-f #v-lijst #groups .it.it{background-image:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%,rgba(0,0,0,.09))!important}
+html.fs-f #v-lijst #groups .gh.gh{background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 45%,rgba(0,0,0,.15))!important}
+html.fs-f #v-lijst #groups .ltot.ltot{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.13))!important;box-shadow:0 -5px 14px rgba(10,25,40,.2)!important}
+html.fs-f #pbk .pk1{background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%,rgba(0,0,0,.05))!important}
+#bestv .phero.phero{background-image:linear-gradient(165deg,rgba(255,255,255,.28),rgba(255,255,255,0) 50%,rgba(0,0,0,.05))!important}
+.bon .bonh{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%,rgba(0,0,0,.13))!important}
 </style></body></html>
