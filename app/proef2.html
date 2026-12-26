@@ -3823,4 +3823,12 @@ html.fs-n #groups .plet{display:none}html.fs-f #groups .plet{grid-column:1/-1;ma
 #ows .olijst{padding:4px 16px 18px;overflow:auto}#ows .olijst button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;border:0;border-bottom:1px solid var(--fl);background:none;color:var(--fi);font:600 17px/1.25 LF,sans-serif;text-align:left;cursor:pointer}#ows .olijst button:last-child{border-bottom:0}#ows .olijst svg{flex:none}
 html.groot #orij button{font-size:16px}html.groot #ows .olijst button{font-size:21px;min-height:66px}
 #ows .bonp{height:auto!important;min-height:0!important;max-height:85vh}
+
+/* compacter, behalve in de rustige weergave (grote letters) */
+html:not(.groot) body>header{padding-bottom:10px!important}html:not(.groot) body>header #title{font-size:26px!important}
+html:not(.groot) #fgo{min-height:48px!important;font-size:21px!important;padding:7px!important}html:not(.groot) #fgo small{font-size:12.5px!important;margin-top:4px!important}
+html:not(.groot) #orij button{min-height:50px;font-size:12.5px;padding:5px 2px}html:not(.groot) #orij svg{width:19px;height:19px}
+html.fs-f:not(.groot) #pbk .pk1{min-height:80px!important;padding:31px 6px 7px 11px!important}html.fs-f:not(.groot) #pbk .pk1 i{font-size:32px!important}
+html.fs-f:not(.groot) #groups .it{min-height:78px!important;padding-bottom:36px!important}html.fs-f:not(.groot) #groups .bn{font-size:27px!important}
+@media(max-width:360px){html.fs-f:not(.groot) #groups .it.fact{padding-bottom:52px!important}}
 </style></body></html>
