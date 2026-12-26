@@ -3467,6 +3467,8 @@ oRij.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)ret
 oWs.addEventListener('click',e=>{const k=e.target.closest('[data-ok]');if(k){oDicht();$(k.dataset.ok).click();return}if(e.target===oWs||e.target.closest('.bonx'))oDicht(true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')oDicht(true)});
 {const m=new MutationObserver(oStand);m.observe($('#voorl'),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden']});m.observe($('#share'),{attributes:true,attributeFilter:['hidden']})}oStand();
+// in de folder nog eens op 'Lijst' tikken: terug naar het briefje
+$('#t-lijst').addEventListener('click',()=>{if(!$('#v-lijst').hidden&&fS()==='f')fZet('n')},true);
 
 renderList();if(!$('#v-best').hidden)pOverzicht();
 
