@@ -49,6 +49,7 @@ const PAG = fs.existsSync(APP + '/proef2.html') ? 'proef2.html' : 'index.html';
 const MT = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript' };
 const srv = http.createServer((q, r) => {
   const u = path.posix.normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (u === '/config.json') { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{}') } // hier lezen we het bestand zelf
   if (u === '/check.json') { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"blok":[]}') }
   fs.readFile(path.join(APP, u), (e, d) => {
     if (e) { r.writeHead(404); return r.end() }
@@ -87,6 +88,8 @@ const haal = blok => pg.evaluate(([t, b]) => window.__app(t)(b), [String(lezen),
 
 const med = a => { a = [...a].sort((x, y) => x - y); return a[Math.floor(a.length / 2)] };
 const sprong = (a, b) => a > 0 && (b >= a * 3 || b <= a / 2), sl = x => x.w + '|' + x.c + '|' + x.nm;
+// aanbiedingen van PrijsProfeet niet leesbaar bewaren: deze map is openbaar
+const lk = x => x.bo ? 'h' + crypto.createHash('sha256').update(sl(x)).digest('hex').slice(0, 12) : sl(x);
 // een nieuwe versie van de app kiest zelf andere producten: die eerste keer telt als nieuw begin
 const versie = crypto.createHash('sha256').update(fs.readFileSync(APP + '/' + PAG)).digest('hex').slice(0, 10);
 const eerste = !Object.keys(st.laatst).length || st.versie !== versie, nieuw = [];
@@ -98,7 +101,7 @@ for (let ronde = 0; ronde < 6; ronde++) {
   const pw = {}; R.forEach(x => { if (x.pk > 0) (pw[x.w + x.eh] = pw[x.w + x.eh] || []).push(x.pk) });
   let n = 0;
   for (const x of R) {
-    const k = sl(x), oud = st.laatst[k], ok = st.goed[k], groep = pw[x.w + x.eh] || [], m = groep.length >= 4 ? med(groep) : 0;
+    const k = sl(x), oud = st.laatst[lk(x)], ok = st.goed[k], groep = pw[x.w + x.eh] || [], m = groep.length >= 4 ? med(groep) : 0;
     let waarom = '';
     if (x.p < .15) waarom = 'heel lage prijs';
     else if (!eerste && !x.bo && oud != null && sprong(oud, x.p)) waarom = 'was ' + euro(oud);
@@ -115,7 +118,7 @@ for (let ronde = 0; ronde < 6; ronde++) {
   if (!n) break;
 }
 await br.close(); srv.close();
-for (const x of R) st.laatst[sl(x)] = x.p;
+for (const x of R) st.laatst[lk(x)] = x.bo ? 1 : x.p;
 st.versie = versie;
 
 // ---- zijn de prijzen vers? elke waarschuwing komt één keer, tot het weer goed is
