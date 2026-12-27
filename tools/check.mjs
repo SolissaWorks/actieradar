@@ -19,7 +19,7 @@ const schoon = t => String(t).replace(/https?:\S*/g, ' ').replace(/[\u0000-\u001
 function bewaar() {
   // na 60 dagen zonder antwoord vraagt de check het opnieuw, als het dan nog speelt
   for (const id in st.open) if (NU - new Date(st.open[id].dag) > 60 * DAG) delete st.open[id];
-  fs.writeFileSync(STAND, JSON.stringify(st).replace(/,"(open|laatst|meld|aantal|test)":/g, ',\n"$1":') + '\n');
+  fs.writeFileSync(STAND, JSON.stringify(st).replace(/,"(open|laatst|meld|aantal|test|versie)":/g, ',\n"$1":') + '\n');
   fs.writeFileSync(UIT, JSON.stringify({ blok: Object.values(st.open).flatMap(x => x.w.map(w => [w, x.c, x.pn])) }) + '\n');
 }
 async function gh(m, pad, b) {
@@ -87,7 +87,9 @@ const haal = blok => pg.evaluate(([t, b]) => window.__app(t)(b), [String(lezen),
 
 const med = a => { a = [...a].sort((x, y) => x - y); return a[Math.floor(a.length / 2)] };
 const sprong = (a, b) => a > 0 && (b >= a * 3 || b <= a / 2), sl = x => x.w + '|' + x.c + '|' + x.nm;
-const eerste = !Object.keys(st.laatst).length, nieuw = [];
+// een nieuwe versie van de app kiest zelf andere producten: die eerste keer telt als nieuw begin
+const versie = crypto.createHash('sha256').update(fs.readFileSync(APP + '/' + PAG)).digest('hex').slice(0, 10);
+const eerste = !Object.keys(st.laatst).length || st.versie !== versie, nieuw = [];
 let R = [];
 // na elk twijfelgeval kiest de app het volgende product: ook dat wordt weer bekeken
 for (let ronde = 0; ronde < 6; ronde++) {
@@ -99,9 +101,10 @@ for (let ronde = 0; ronde < 6; ronde++) {
     const k = sl(x), oud = st.laatst[k], ok = st.goed[k], groep = pw[x.w + x.eh] || [], m = groep.length >= 4 ? med(groep) : 0;
     let waarom = '';
     if (x.p < .15) waarom = 'heel lage prijs';
-    else if (!x.bo && oud != null && sprong(oud, x.p)) waarom = 'was ' + euro(oud);
+    else if (!eerste && !x.bo && oud != null && sprong(oud, x.p)) waarom = 'was ' + euro(oud);
     else if (!x.bo && m && x.pk > 0 && x.pk < m / 10) waarom = 'veel goedkoper dan bij andere winkels';
-    else if (!eerste && oud == null && !x.breed && (x.u >= 1 || x.cat)) waarom = 'nieuw, naam wijkt af';
+    // een nieuwe naam alleen is geen reden: elke week zijn er andere aanbiedingen. Pas vragen als ook de prijs niet past
+    else if (!eerste && oud == null && !x.breed && (x.u >= 1 || x.cat) && m && x.pk > 0 && (x.pk < m / 3 || x.pk > m * 3)) waarom = 'nieuw, naam en prijs wijken af';
     if (!waarom || (ok != null && !sprong(ok, x.p))) continue;
     const id = crypto.createHash('sha256').update(x.c + '|' + x.nm + '|' + x.p).digest('hex').slice(0, 10);
     // hetzelfde product bij twee woorden (wraps en tortilla wraps) is één vraag
@@ -113,6 +116,7 @@ for (let ronde = 0; ronde < 6; ronde++) {
 }
 await br.close(); srv.close();
 for (const x of R) st.laatst[sl(x)] = x.p;
+st.versie = versie;
 
 // ---- zijn de prijzen vers? elke waarschuwing komt één keer, tot het weer goed is
 const letop = [], als = (naam, fout, tekst) => { if (!fout) { delete st.meld[naam]; return } if (st.meld[naam]) return; st.meld[naam] = dag; letop.push(tekst) };
