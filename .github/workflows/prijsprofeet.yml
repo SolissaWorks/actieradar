@@ -39,5 +39,5 @@ jobs:
       - run: |
           git config user.name "SolissaWorks"
           git config user.email "SolissaWorks@users.noreply.github.com"
-          if [ "$SERVER" = ja ]; then git add app/config.json; else git add app/bonus-pp.json; fi
+          git add app/config.json
           git diff --cached --quiet || (git commit -m "Aanbiedingen via PrijsProfeet bijgewerkt" && git checkout -- . && git pull --rebase && git push)
