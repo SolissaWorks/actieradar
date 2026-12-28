@@ -26,7 +26,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1
-      - run: node server/haal.mjs
+      - run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then SLEUTEL=$(node server/sleutel.mjs); echo "::add-mask::$SLEUTEL"; export CLOUDFLARE_API_TOKEN="$SLEUTEL"; fi
+          node server/haal.mjs
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: node tools/check.mjs
