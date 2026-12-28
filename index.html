@@ -3,213 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Actieradar: jouw boodschappenlijst weet waar het goedkoper kan</title>
-<meta name="description" content="Gratis boodschappenlijst die de aanbiedingen van supermarkten vergelijkt. Geen account nodig.">
-<meta name="theme-color" content="#dcf0f6">
+<title>Actieradar: zie op je boodschappenlijst waar het in de aanbieding is</title>
+<meta name="description" content="Gratis boodschappenlijst die elke dag de aanbiedingen van 12 supermarkten vergelijkt. Zonder account.">
+<meta name="theme-color" content="#f3f7fd">
 <link rel="canonical" href="https://actieradar.online/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Actieradar">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://actieradar.online/">
-<meta property="og:title" content="Actieradar: jouw boodschappenlijst weet waar het goedkoper kan">
-<meta property="og:description" content="Gratis boodschappenlijst die de aanbiedingen van supermarkten vergelijkt. Geen account nodig.">
-<meta property="og:image" content="https://actieradar.online/img/og.jpg">
+<meta property="og:title" content="Actieradar: zie op je boodschappenlijst waar het in de aanbieding is">
+<meta property="og:description" content="Gratis boodschappenlijst die elke dag de aanbiedingen van 12 supermarkten vergelijkt. Zonder account.">
+<meta property="og:image" content="https://actieradar.online/img/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Actieradar","url":"https://actieradar.online/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, web","inLanguage":"nl","description":"Gratis boodschappenlijst die de aanbiedingen van supermarkten vergelijkt.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Actieradar","url":"https://actieradar.online/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, web","inLanguage":"nl","description":"Gratis boodschappenlijst die elke dag de aanbiedingen van 12 supermarkten vergelijkt. Zonder account.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Nunito Sans';src:url(fonts/nunitosans.woff2) format('woff2');font-weight:200 1000;font-display:swap}
-body{margin:0;background:#fbf8f3}
-a{color:#c24a22}a:hover{color:#8f3214}
-.nav a{color:#34323f;text-decoration:none;font-weight:700}
-.nav a:hover{color:#c24a22}
-.dl{text-decoration:none}
-h1{font-size:60px}
-@media (max-width:640px){div[style*="flex: 1 1"],div[style*="flex: 0 1"]{flex:1 1 100%!important;min-width:0!important}div[style*="rotate(-6deg)"]{display:none!important}div[style*="min-height: 560px"]{min-height:0!important}div[style*="width: 290px"]{margin-bottom:-40px!important}div[style*="padding: 48px;"]{padding:28px!important}html,body{overflow-x:hidden}.nav{gap:14px!important;font-size:15px!important}.hide-s{display:none}}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--blauw:#0b5fe6;--diep:#0b1a45;--lucht:#e8f1fe;--mist:#f3f7fd;--oranje:#d14900;--grijs:#56627c;--lijn:#d5dfef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--diep);font:400 18px/1.6 Figtree,system-ui,sans-serif;text-wrap:pretty;overflow-wrap:break-word}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,74px)}h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:22px;line-height:1.25;font-weight:750;letter-spacing:-.01em}
+a{color:var(--blauw);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--oranje);outline-offset:3px;border-radius:6px}
+.b{max-width:1160px;margin:0 auto;padding-left:24px;padding-right:24px}
+.vak{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px)}
+.tekst{display:grid;gap:18px;max-width:34em}
+.knop{display:inline-block;background:var(--oranje);color:#fff;font-weight:750;font-size:18px;line-height:1.3;padding:16px 26px;border-radius:14px;text-decoration:none}.knop:hover{background:#b03e00}
+a.app-dicht,a.app-dicht:hover{background:var(--diep);cursor:not-allowed}
+/* kop */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding-top:16px;padding-bottom:16px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}.top nav a{color:var(--diep);text-decoration:none;font-weight:650;font-size:17px;padding:8px 0}.top nav a:hover{color:var(--blauw)}
+/* begin */
+.begin{background:var(--blauw);color:#fff;overflow:hidden}.begin :focus-visible{outline-color:#ffd34d}
+.begin .b{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
+.begin .tekst{gap:26px}.begin .tekst p{font-size:20px;line-height:1.55;max-width:29em}
+.begin .klein{font-size:17px!important}.begin .klein a{color:#fff;font-weight:650}
+.blok{position:relative;width:100%;max-width:410px;margin:86px auto 0;transform:rotate(-2.2deg)}
+.robot{position:absolute;width:118px;right:22px;top:-103px}.robot svg{display:block;overflow:visible}
+.briefje{position:relative;background:#fff;color:var(--diep);border-radius:6px 6px 14px 14px;padding:46px 22px 20px;box-shadow:0 30px 50px -18px rgba(3,24,78,.55)}
+.briefje::before{content:"";position:absolute;left:18px;right:18px;top:13px;height:14px;background:radial-gradient(circle,var(--blauw) 6.5px,transparent 7px) 0 0/22px 14px round}
+.briefje h2{font-size:26px;letter-spacing:-.015em;margin-bottom:8px}
+.briefje label{display:flex;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid var(--lijn);cursor:pointer}
+.briefje input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid #8a98b5;border-radius:7px;display:grid;place-items:center}
+.briefje input:checked{background:var(--blauw);border-color:var(--blauw)}.briefje input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.wat{font-weight:650;font-size:19px;background:linear-gradient(currentColor,currentColor) 0 54%/0 2px no-repeat;transition:background-size .25s}input:checked~.wat{background-size:100% 2px;color:var(--grijs)}
+@media (prefers-reduced-motion:reduce){.wat{transition:none}}
+.waar{margin-left:auto;font-size:16px;font-weight:600;color:#0d7a34;text-align:right}
+.stand{padding-top:14px;font-size:16px;color:var(--grijs)}
+.winkels{background:var(--lucht)}.winkels .b{padding-top:26px;padding-bottom:26px;font-size:18px}
+/* stappen */
+.stappen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:52px}
+.stappen li{display:grid;grid-template-rows:auto 1fr;gap:26px}.stappen h3{margin-bottom:6px}.stappen h3 span{color:var(--blauw)}
+.tel{width:100%;max-width:300px;border:9px solid var(--diep);border-radius:42px;overflow:hidden;background:var(--mist)}
+.tel.kort{border-bottom:0;border-radius:42px 42px 0 0;height:525px;align-self:end;margin:0 auto}
+.stappen .doos{background:var(--lucht);border-radius:24px;padding:34px 24px 0;overflow:hidden}
+/* twee kolommen */
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,96px);align-items:center}.twee .tel{margin:0 auto}
+.mist{background:var(--mist)}
+.zinnen{display:grid;gap:10px}.zinnen li{background:#fff;border:1px solid var(--lijn);border-radius:18px 18px 18px 4px;padding:11px 18px;width:fit-content;font-weight:600}
+.ook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px clamp(36px,7vw,96px)}
+.ook dl{display:grid;grid-template-columns:1fr 1fr;gap:30px 44px}.ook dt{font-weight:750;font-size:20px}.ook dd{color:var(--grijs)}
+.hulp{background:#ffe9a8}.hulp .b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px clamp(36px,7vw,96px);padding-top:56px;padding-bottom:56px;align-items:center}.hulp p{font-size:19px}
+/* adverteren */
+.adv{background:#fff;border:2px dashed #a9bbdb;border-radius:20px;padding:16px;max-width:400px;margin:0 auto;width:100%}
+.advl{font-size:15px;font-weight:700;color:var(--grijs);margin-bottom:10px}.advf{height:200px;border-radius:12px;background:var(--lucht);display:grid;place-items:center;color:var(--blauw);margin-bottom:12px}
+.adv b{display:block;font-size:20px;line-height:1.3}.adv .g{color:var(--grijs);font-size:17px}.adv .k{font-weight:700;margin-top:8px}
+.lijst{display:grid;gap:8px}.lijst li{padding-left:28px;position:relative}.lijst li::before{content:"";position:absolute;left:4px;top:.42em;width:7px;height:13px;border:solid var(--blauw);border-width:0 3px 3px 0;transform:rotate(45deg)}
+/* vragen */
+details{border-top:1px solid var(--lijn)}details:last-child{border-bottom:1px solid var(--lijn)}
+summary{cursor:pointer;font-weight:700;font-size:20px;line-height:1.35;padding:20px 40px 20px 0;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:26px;width:9px;height:9px;border:solid var(--blauw);border-width:0 3px 3px 0;transform:rotate(45deg)}details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding:0 40px 22px 0;max-width:40em}
+.slot{background:var(--diep);color:#fff}.slot .b{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}.slot a.app-dicht{background:#33426f}
+.qr{background:#fff;color:var(--diep);border-radius:16px;padding:14px;text-align:center;text-decoration:none;font-weight:700;font-size:16px}
+footer .b{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-top:28px;padding-bottom:40px;font-size:16px;color:var(--grijs)}footer a{color:var(--diep);margin-right:20px}
+@media (max-width:860px){
+ .begin .b,.twee,.ook,.hulp .b{grid-template-columns:minmax(0,1fr)}.begin .b{padding-top:44px;padding-bottom:64px;gap:20px}
+ .stappen{grid-template-columns:minmax(0,1fr);max-width:460px;margin-left:auto;margin-right:auto}.tel.kort{height:410px}.twee .tekst{order:-1}
+}
+@media (max-width:520px){body{font-size:17px}.b{padding-left:20px;padding-right:20px}.top nav{gap:0 18px}.top nav a{font-size:16px}.ook dl{grid-template-columns:minmax(0,1fr);gap:20px}.begin .tekst p{font-size:18px}}
+[hidden]{display:none!important}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c226ee4afced4aada274e3e0fa560210"}'></script><!-- End Cloudflare Web Analytics -->
-<style>
-/* tekst past zich aan de schermbreedte aan, zonder losse woorden op een regel */
-h1,h2,h3,[style*="font-weight: 900"]{text-wrap:balance}
-body,p,li,[style*="font-size: 17px"],[style*="font-size: 19px"],[style*="font-size: 20px"]{text-wrap:pretty;overflow-wrap:break-word}
-h1,[style*="font-size:60px"]{font-size:clamp(30px,7.6vw,60px)!important}
-[style*="font-size: 44px"]{font-size:clamp(27px,7vw,44px)!important}
-h2,[style*="font-size: 40px"]{font-size:clamp(25px,6.4vw,40px)!important}
-[style*="font-size: 34px"]{font-size:clamp(22px,5.6vw,34px)!important}
-@media (max-width:640px){
- [style*="font-size: 24px"]{font-size:19px!important}
- [style*="font-size: 22px"]{font-size:18px!important}
- [style*="font-size: 20px"],[style*="font-size: 19px"]{font-size:16.5px!important}
- [style*="font-size: 18px"],[style*="font-size: 17px"]{font-size:15.5px!important}
- [style*="letter-spacing: -0.8px"]{letter-spacing:-0.4px!important}
-}
-</style>
-<!-- APP DICHT: zet APP_DICHT op false om "Open de app" op de website weer aan te zetten -->
-<style>a.app-dicht{background:#7d7988!important;box-shadow:none!important;cursor:not-allowed}</style>
+<!-- APP DICHT: zet APP_DICHT op false om "Open Actieradar" op de website weer aan te zetten -->
 <script>
 (function(){var APP_DICHT=true;if(!APP_DICHT)return;
 document.addEventListener('DOMContentLoaded',function(){
-document.querySelectorAll('a[href="app/"]').forEach(function(a){
-if(a.querySelector('img')){a.parentNode&&(a.style.display='none');return}
+document.querySelectorAll('.app-open').forEach(function(e){e.hidden=true});
+document.querySelectorAll('.app-dicht-tekst').forEach(function(e){e.hidden=false});
+document.querySelectorAll('a.knop[href="app/"]').forEach(function(a){
 a.removeAttribute('href');a.classList.add('app-dicht');a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.textContent='App tijdelijk gesloten';});
 });})();
 </script>
 </head>
 <body>
-<div style="font-family: 'Nunito Sans', system-ui, sans-serif; color: #34323f; background: #fbf8f3; min-height: 100vh">
-
-<header style="background: #dcf0f6">
-<div style="max-width: 1180px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#top" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #34323f">
-<svg width="42" height="42" viewBox="0 0 704 704" aria-hidden="true"><defs><linearGradient id="lgka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3a"/><stop offset=".3" stop-color="#ff9d5c"/><stop offset=".5" stop-color="#ffe0cc"/><stop offset=".52" stop-color="#d5eaff"/><stop offset="1" stop-color="#9bcfff"/></linearGradient><linearGradient id="lgkb" x1="1" y1=".1" x2="0" y2=".3"><stop offset="0" stop-color="#8fc6ff"/><stop offset=".55" stop-color="#cfe6ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle cx="352" cy="352" r="336" fill="#fff"/><path d="M352 352H662A310 310 0 0 1 42 352Z" fill="url(#lgkb)"/><circle cx="352" cy="352" r="250" fill="none" stroke="url(#lgka)" stroke-width="26"/><circle cx="352" cy="352" r="322" fill="none" stroke="#ff6a0f" stroke-width="58"/><g transform="translate(352 352) scale(1.16) translate(-352 -352)"><path d="M352 176C365 283 416 340 526 352C416 364 365 421 352 528C339 421 288 364 178 352C288 340 339 283 352 176Z" fill="#ff6a0f"/><path d="M347 307H387Q401 307 401 321V357Q401 361 398 364L345 416Q340 420 335 416L292 373Q288 368 292 363L343 309Q345 307 347 307Z" fill="#fff"/><circle cx="376" cy="332" r="11.500" fill="#ff6a0f"/></g></svg>
-<svg height="24" viewBox="0 -10 1206 192" role="img" aria-label="Actieradar"><defs><linearGradient id="lgww" gradientUnits="userSpaceOnUse" x1="474" y1="79" x2="613" y2="176"><stop offset=".4" stop-color="#ff6a0f"/><stop offset=".95" stop-color="#02275c"/></linearGradient></defs><path d="M2 176 71.2 0H109.2L178.4 176H140.7L126.1 138.3H54.4L39.7 176ZM66.1 106.9H114.3L90.3 44.5Z" fill="#ff6a0f"/><path d="M252.4 179Q232.7 179 217.4 170.6Q202.1 162.2 193.4 147.3Q184.8 132.3 184.8 113.1Q184.8 93.8 193.4 78.9Q202 64.1 217.2 55.7Q232.3 47.3 251.9 47.3Q271.1 47.3 286.7 56.7Q302.3 66.2 309.5 83.8L277.1 95.3Q273.7 88.2 266.5 83.9Q259.3 79.6 250.3 79.6Q241.4 79.6 234.6 83.9Q227.8 88.1 223.9 95.7Q220 103.3 220 113.1Q220 123 223.9 130.5Q227.9 138 234.9 142.4Q241.9 146.7 250.8 146.7Q259.7 146.7 266.9 142.1Q274.1 137.5 277.5 129.9L310 141.3Q302.8 159.3 287.2 169.2Q271.7 179 252.4 179Z" fill="#ff6a0f"/><path d="M378.1 179Q356.9 179 346.1 168.6Q335.3 158.2 335.3 139V79.4H315.2V50.3H335.3V11.1H369.7V50.3H400.7V79.4H369.7V131.1Q369.7 139.2 373.1 143.2Q376.4 147.2 383.2 147.2Q385.6 147.2 388.6 146Q391.5 144.9 394.7 142.8L406.7 168.4Q400.6 173.1 393 176Q385.4 179 378.1 179Z" fill="#ff6a0f"/><path d="M426.3 176V50.3H460.7V176ZM443.6 30.8Q435.7 30.8 429.8 24.9Q423.9 19 423.9 11.1Q423.9 2.9 429.8 -2.8Q435.7 -8.6 443.6 -8.6Q451.8 -8.6 457.5 -2.8Q463.3 2.9 463.3 11.1Q463.3 19 457.5 24.9Q451.8 30.8 443.6 30.8Z" fill="#ff6a0f"/><path d="M545.5 179Q526.7 179 512.2 170.6Q497.7 162.2 489.5 147.4Q481.2 132.5 481.2 113.1Q481.2 93.8 489.7 78.9Q498.2 64.1 513 55.7Q527.7 47.3 547 47.3Q563.9 47.3 577.9 55.9Q591.9 64.6 600.3 81.3Q608.8 98.1 608.8 122.2H517.1Q518.4 134.4 527.6 141.7Q536.7 148.9 548.5 148.9Q558.6 148.9 565.1 144.5Q571.6 140.2 574.9 133.3L605.6 144.9Q600.4 155.7 591.8 163.4Q583.3 171.1 571.6 175.1Q560 179 545.5 179ZM518.7 97.3H571.8Q571 89.5 566.8 84.8Q562.6 80.1 557 77.9Q551.4 75.7 546 75.7Q540.7 75.7 534.8 77.8Q528.8 79.9 524.3 84.6Q519.8 89.3 518.7 97.3Z" fill="url(#lgww)"/><path d="M624.5 176V50.3H658.9V73.4Q666.7 61.6 678.7 55.7Q690.6 49.8 703.4 49.8V83.1Q691.8 83.1 681.7 85.9Q671.5 88.6 665.2 94.7Q658.9 100.7 658.9 110.3V176Z" fill="#02275c"/><path d="M758.4 179Q735.9 179 723.5 169Q711 158.9 711 140.5Q711 120.5 724.4 110.4Q737.7 100.3 761.8 100.3H791.7Q790 89 784.7 83Q779.3 76.9 769 76.9Q761.1 76.9 754.9 80.4Q748.6 83.9 744.2 90.8L714 80.5Q717.7 72.2 724.6 64.6Q731.5 56.9 742.4 52.1Q753.4 47.3 768.9 47.3Q788.1 47.3 801 54.6Q813.8 61.9 820.1 75Q826.4 88.2 826.2 106.3L825.5 176H793.5L793 161.8Q788.1 170.2 779.5 174.6Q770.8 179 758.4 179ZM764.6 151Q772.5 151 778.8 147.3Q785.1 143.7 788.8 137.9Q792.4 132 792.4 125.6V125H774Q758.4 125 752.3 128.8Q746.2 132.7 746.2 139.5Q746.2 144.9 751 147.9Q755.9 151 764.6 151Z" fill="#02275c"/><path d="M899.1 179Q881.7 179 869 171Q856.2 163 849.3 148.1Q842.3 133.2 842.3 113.1Q842.3 92.8 849.3 78.1Q856.2 63.3 869 55.3Q881.7 47.3 899.1 47.3Q911.3 47.3 920.9 52.3Q930.4 57.4 936.4 66.7V0H970.8V176H938.2L937.1 158.8Q931 168.4 921.3 173.7Q911.7 179 899.1 179ZM907.9 147.4Q916 147.4 922.2 143.4Q928.5 139.4 932.2 132.2Q936 124.9 936.4 115.8V110.6Q936 101.3 932.2 94.2Q928.5 87 922.1 83Q915.8 79 907.7 79Q899.1 79 892.3 83.4Q885.6 87.7 881.8 95.4Q878 103.1 878 113.1Q878 123.2 881.9 130.9Q885.8 138.6 892.6 143Q899.3 147.4 907.9 147.4Z" fill="#02275c"/><path d="M1036.5 179Q1014 179 1001.5 169Q989.1 158.9 989.1 140.5Q989.1 120.5 1002.4 110.4Q1015.8 100.3 1039.9 100.3H1069.8Q1068.1 89 1062.8 83Q1057.4 76.9 1047.1 76.9Q1039.2 76.9 1032.9 80.4Q1026.7 83.9 1022.3 90.8L992.1 80.5Q995.8 72.2 1002.7 64.6Q1009.6 56.9 1020.5 52.1Q1031.4 47.3 1047 47.3Q1066.2 47.3 1079.1 54.6Q1091.9 61.9 1098.2 75Q1104.5 88.2 1104.3 106.3L1103.6 176H1071.5L1071 161.8Q1066.2 170.2 1057.5 174.6Q1048.9 179 1036.5 179ZM1042.7 151Q1050.5 151 1056.9 147.3Q1063.2 143.7 1066.9 137.9Q1070.5 132 1070.5 125.6V125H1052.1Q1036.5 125 1030.4 128.8Q1024.2 132.7 1024.2 139.5Q1024.2 144.9 1029.1 147.9Q1033.9 151 1042.7 151Z" fill="#02275c"/><path d="M1127.1 176V50.3H1161.5V73.4Q1169.3 61.6 1181.3 55.7Q1193.2 49.8 1206 49.8V83.1Q1194.5 83.1 1184.3 85.9Q1174.1 88.6 1167.8 94.7Q1161.5 100.7 1161.5 110.3V176Z" fill="#02275c"/></svg>
-</a>
-<nav class="nav" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 16px">
-<a href="#hoe">Hoe het werkt</a>
-<a href="#radar">Radar</a>
-<a class="hide-s" href="#hulp">Hulp</a>
-<a href="#vragen">Vragen</a>
-<a class="dl" href="app/" style="background: #34323f; color: #ffffff; padding: 12px 20px; border-radius: 12px">Open de app</a>
-</nav>
-</div>
-
-<div id="top" style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
-<div style="flex: 1 1 460px; padding-bottom: 72px">
-<p style="margin: 0 0 16px; font-weight: 800; color: #2a7d9e; font-size: 17px">Gratis app voor je boodschappen</p>
-<h1 style="margin: 0; line-height: 1.05; font-weight: 900; letter-spacing: -1.5px">Jouw boodschappenlijst weet waar het goedkoper kan.</h1>
-<p style="margin: 24px 0 0; font-size: 20px; line-height: 1.55; max-width: 520px">Zet je boodschappen erop. Actieradar zoekt bij de supermarkten wie de beste aanbieding heeft, en vertelt je in gewone taal waar je wat het beste kunt halen.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
-<a class="dl" href="app/" style="background: #f2754a; color: #ffffff; font-weight: 800; font-size: 18px; padding: 16px 26px; border-radius: 14px; box-shadow: 0 4px 0 #c75a33">Open Actieradar</a>
-<a href="#hoe" style="padding: 16px 8px; font-weight: 800; font-size: 18px; color: #34323f">Zo werkt het</a>
-</div>
-<p style="margin: 20px 0 0; font-size: 15px; color: #5f5b6b">Geen account nodig · Gratis · Werkt op je telefoon</p>
-</div>
-<div style="flex: 1 1 440px; display: flex; justify-content: center; align-items: flex-end; gap: 0; position: relative; min-height: 560px">
-<div style="width: 250px; background: #1d1c22; border-radius: 40px; padding: 9px; transform: rotate(-6deg) translate(40px, 24px); box-shadow: 0 20px 40px rgba(40,40,60,.18)">
-<img src="img/voordeligst.jpg" alt="Het scherm Voordeligst met de totaalprijs en de besparing" style="display: block; width: 100%; border-radius: 32px">
-</div>
-<div style="width: 290px; background: #1d1c22; border-radius: 44px; padding: 10px; position: relative; z-index: 1; margin-bottom: -60px; box-shadow: 0 24px 48px rgba(40,40,60,.22)">
-<img src="img/lijst.jpg" alt="De boodschappenlijst in Actieradar met bonussen per supermarkt" style="display: block; width: 100%; border-radius: 35px">
-</div>
-</div>
-</div>
+<header class="b top">
+<a href="#begin" aria-label="Actieradar, naar boven"><img src="img/logo/logo-breed.svg" alt="Actieradar" width="169" height="42"></a>
+<nav aria-label="Menu"><a href="#hoe">Zo werkt het</a><a href="#radar">Radar</a><a href="#adverteren">Adverteren</a><a href="#vragen">Vragen</a></nav>
 </header>
+<main>
+<section class="begin" id="begin"><div class="b">
+<div class="tekst">
+<h1>Schrijf je briefje. Wij zoeken de aanbiedingen.</h1>
+<p>Actieradar is een gratis boodschappenlijst voor op je telefoon. Is een product in de aanbieding, dan zie je meteen bij welke supermarkt.</p>
+<div><a class="knop" href="app/">Open Actieradar</a></div>
+<p class="klein">Je hebt geen account nodig. <a href="#hoe">Bekijk hoe het werkt</a></p>
+</div>
+<div class="blok"><div class="robot"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="waves" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M50 9a10 10 0 0 1 8 8"/><path d="M52 3a16 16 0 0 1 12 12"/></g><path d="M40 22v-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="12" r="5" fill="#ffd34d"/><circle cx="38.500" cy="10.500" r="1.500" fill="#fff"/><rect x="12" y="22" width="56" height="42" rx="19" fill="#fff" stroke="#c9d6ea" stroke-width="1.4"/><rect x="18.500" y="28.500" width="43" height="29" rx="12.500" fill="#0b1638"/><g class="eyes" fill="none" stroke="#35e0f5" stroke-width="3" stroke-linecap="round"><path d="M27.500 42.500a4.600 4.600 0 0 1 9 0"/><path d="M43.500 42.500a4.600 4.600 0 0 1 9 0"/></g><path d="M35.500 48.500q4.500 4 9 0" stroke="#35e0f5" stroke-width="2.600" fill="none" stroke-linecap="round"/><rect x="5" y="35" width="8" height="16" rx="4" fill="#0a47ad"/><rect x="67" y="35" width="8" height="16" rx="4" fill="#0a47ad"/><rect x="29" y="63" width="22" height="9" rx="4.500" fill="#dfe8f6"/></svg></div>
+<div class="briefje"><h2>Mijn briefje</h2><ul id="briefje">
+<li><label><input type="checkbox"><span class="wat">Melk</span><span class="waar">Aldi</span></label></li>
+<li><label><input type="checkbox"><span class="wat">Kipfilet</span><span class="waar">Jumbo</span></label></li>
+<li><label><input type="checkbox"><span class="wat">Sinaasappels</span><span class="waar">Aldi</span></label></li>
+<li><label><input type="checkbox"><span class="wat">Kaas</span><span class="waar">Aldi</span></label></li>
+<li><label><input type="checkbox"><span class="wat">Komkommer</span><span class="waar">Aldi</span></label></li>
+<li><label><input type="checkbox"><span class="wat">Koffie</span><span class="waar">Albert Heijn</span></label></li>
+</ul><p class="stand" id="stand" role="status">Voorbeeld van 28 december 2026. Tik om af te vinken.</p></div></div>
+</div></section>
+<div class="winkels"><p class="b">Elke dag bijgewerkt voor <b>Albert Heijn, Jumbo, Lidl, Aldi, PLUS, Dirk, Vomar, Hoogvliet, DekaMarkt, Poiesz, Coop en SPAR</b>.</p></div>
 
-<section style="max-width: 1180px; margin: 0 auto; padding: 104px 24px 24px">
-<p style="margin: 0; font-size: 17px; color: #5f5b6b; text-align: center; line-height: 1.6">Vergelijkt de aanbiedingen van onder meer <b style="color: #34323f">Albert Heijn, Jumbo, Lidl, Aldi, PLUS, Dirk, Vomar, Hoogvliet, DekaMarkt, Poiesz, Coop en SPAR</b>.</p>
+<section class="b vak" id="hoe">
+<h2>Van briefje naar kassa</h2>
+<ol class="stappen">
+<li><div><h3><span>1.</span> Zet op je lijst wat je nodig hebt</h3><p>Typen of inspreken. Is er een aanbieding, dan staat de winkel er meteen onder.</p></div><div class="doos"><div class="tel kort"><img src="img/lijst.jpg?v=3" alt="Het scherm Mijn briefje met zes producten en bij elk product een supermarkt" width="720" height="1477" loading=lazy></div></div></li>
+<li><div><h3><span>2.</span> Tik op Waar haal ik dit?</h3><p>Je ziet wat je hele lijst kost: verdeeld over winkels, of alles bij één winkel.</p></div><div class="doos"><div class="tel kort"><img src="img/waar.jpg?v=3" alt="De lijst per winkel, met de totaalprijs bovenaan en de prijs per product" width="720" height="1477" loading=lazy></div></div></li>
+<li><div><h3><span>3.</span> Vink af en scan je pasje</h3><p>Je klantenkaarten zitten in dezelfde app, met de streepjescode groot in beeld.</p></div><div class="doos"><div class="tel kort"><img src="img/pasjes.jpg?v=3" alt="Het scherm Mijn pasjes met een klantenkaart en de streepjescode" width="720" height="1477" loading=lazy></div></div></li>
+</ol>
 </section>
 
-<section id="hoe" style="max-width: 1180px; margin: 0 auto; padding: 64px 24px">
-<h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900; letter-spacing: -0.8px">In drie stappen</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
-<div style="background: #ffffff; border: 1px solid #eee8de; border-radius: 20px; padding: 28px">
-<div style="width: 44px; height: 44px; border-radius: 22px; background: #f2754a; color: #ffffff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center">1</div>
-<h3 style="margin: 20px 0 8px; font-size: 22px; font-weight: 800">Maak je lijstje</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4857">Typ wat je nodig hebt of spreek het in. De app zet alles zelf in de goede groep, met een plaatje erbij.</p>
-</div>
-<div style="background: #ffffff; border: 1px solid #eee8de; border-radius: 20px; padding: 28px">
-<div style="width: 44px; height: 44px; border-radius: 22px; background: #f2754a; color: #ffffff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center">2</div>
-<h3 style="margin: 20px 0 8px; font-size: 22px; font-weight: 800">Zie waar het goedkoopst is</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4857">Bij elk product zie je of het in de aanbieding is, en bij Voordeligst waar je hele lijst het minst kost.</p>
-</div>
-<div style="background: #ffffff; border: 1px solid #eee8de; border-radius: 20px; padding: 28px">
-<div style="width: 44px; height: 44px; border-radius: 22px; background: #f2754a; color: #ffffff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center">3</div>
-<h3 style="margin: 20px 0 8px; font-size: 22px; font-weight: 800">Haal het en vink af</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4857">In de winkel vink je af wat je hebt. De app houdt bij wat je uitgeeft en hoeveel je hebt bespaard.</p>
-</div>
-</div>
-</section>
+<section class="mist"><div class="b vak twee">
+<div class="tel "><img src="img/koken.jpg?v=3" alt="Een recept met de prijs van de boodschappen en de prijs per persoon" width="720" height="1477" loading=lazy></div>
+<div class="tekst"><h2>Weet wat je avondeten kost</h2><p>Actieradar zoekt recepten die passen bij je lijst en bij de aanbiedingen van deze week. Bij elk recept staat een schatting van de prijs, ook per persoon.</p><p>Je kunt ook je eigen recepten bewaren en de ingrediënten op je lijst zetten.</p></div>
+</div></section>
 
-<section style="background: #ffffff; border-top: 1px solid #eee8de; border-bottom: 1px solid #eee8de">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 0 1 300px; margin: 0 auto">
-<div style="width: 280px; background: #1d1c22; border-radius: 42px; padding: 10px"><img src="img/voordeligst.jpg" alt="Het scherm Voordeligst met de prijs per winkel" style="display: block; width: 100%; border-radius: 33px"></div>
-</div>
-<div style="flex: 1 1 420px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.1">Elke dag de nieuwe bonussen</h2>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6">Folders doorbladeren hoeft niet meer. Actieradar zet de aanbiedingen van vandaag op een rij en rekent uit waar je hele lijst het voordeligst is. Per product, of in één winkel.</p>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6">Heb je een bonuskaart nodig? Dat staat er gewoon bij. Je kaarten zelf bewaar je ook in de app, met de streepjescode.</p>
-</div>
-</div>
-</section>
+<section id="radar"><div class="b vak twee">
+<div class="tekst"><h2>Vraag het aan Radar</h2><p>Radar is de robot in de app. Hij helpt je met je lijst en met de aanbiedingen. Typen of inspreken mag allebei.</p>
+<ul class="zinnen"><li>Laat de bonussen van vandaag zien</li><li>Waar is mijn lijst het goedkoopst?</li><li>Zet melk en eieren op mijn lijst</li></ul>
+<p>De app kan je lijst ook hardop voorlezen. Handig als lezen lastig is, of als je je handen vol hebt.</p></div>
+<div class="tel "><img src="img/radar.jpg?v=3" alt="Een gesprek met Radar, met drie voorbeeldvragen" width="720" height="1477" loading=lazy></div>
+</div></section>
 
-<section style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
-<div style="flex: 1 1 420px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.1">Je eigen recepten, met echte prijzen</h2>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6">Bewaar je favoriete gerechten. De app rekent uit wat ze deze week kosten, met de aanbiedingen erbij, en zet de ingrediënten met één tik op je lijst.</p>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6">Geen idee wat je eet? Vraag het Radar: hij stelt gewone gerechten voor met wat deze week in de aanbieding is.</p>
-</div>
-<div style="flex: 0 1 300px; margin: 0 auto">
-<div style="width: 280px; background: #1d1c22; border-radius: 42px; padding: 10px"><img src="img/koken.jpg" alt="Een eigen recept met de prijs per ingrediënt" style="display: block; width: 100%; border-radius: 33px"></div>
-</div>
-</section>
+<section class="mist"><div class="b vak ook">
+<h2>Ook in de app</h2>
+<dl><div><dt>Budget</dt><dd>Vul in wat je te besteden hebt en zie wat er over is.</dd></div><div><dt>Allergieën en dieet</dt><dd>Je krijgt een waarschuwing bij producten en recepten die niet passen.</dd></div><div><dt>Planning</dt><dd>Maak alvast een briefje voor een andere dag.</dd></div><div><dt>Delen</dt><dd>Stuur je lijst naar wie de boodschappen doet.</dd></div></dl>
+</div></section>
+<section class="hulp" id="hulp"><div class="b"><h2>Krap bij kas?</h2><p>Vul je postcode in en de app laat zien welke hulp er in de buurt is: regelingen van je gemeente, de voedselbank, de gratis hulplijn van Geldfit en regelingen voor kinderen.</p></div></section>
 
-<section id="radar" style="background: #dcf0f6">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 0 1 300px; margin: 0 auto">
-<div style="width: 280px; background: #1d1c22; border-radius: 42px; padding: 10px"><img src="img/radar.jpg" alt="Gesprek met Radar, de hulprobot" style="display: block; width: 100%; border-radius: 33px"></div>
-</div>
-<div style="flex: 1 1 420px">
-<svg width="72" height="72" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#f2754a" stroke-width="2.5" stroke-linecap="round"><path d="M50 9a10 10 0 0 1 8 8"></path><path d="M52 3a16 16 0 0 1 12 12"></path></g><path d="M40 22v-8" stroke="#5a6b78" stroke-width="2.5" stroke-linecap="round"></path><path d="M32 15a9 7 0 0 1 17-4z" fill="#f2754a"></path><rect x="12" y="22" width="56" height="42" rx="20" fill="#a9daea"></rect><rect x="19" y="29" width="42" height="27" rx="13.5" fill="#ffffff"></rect><circle cx="32" cy="41" r="4.5" fill="#34323f"></circle><circle cx="48" cy="41" r="4.5" fill="#34323f"></circle><ellipse cx="25.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"></ellipse><ellipse cx="54.5" cy="48" rx="3.2" ry="2" fill="#ffb3a1"></ellipse><path d="M36 48.5q4 3.5 8 0" stroke="#34323f" stroke-width="2" fill="none" stroke-linecap="round"></path><rect x="29" y="63" width="22" height="9" rx="4.5" fill="#8fc6d9"></rect></svg>
-<h2 style="margin: 12px 0 0; font-size: 40px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.1">Maak kennis met Radar</h2>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6">Radar is het robotje in de app. Hij geeft korte tips en beantwoordt je vragen over je boodschappen. "Is koffie in de bonus?" "Zet melk en eieren op mijn lijst." Typen of inspreken mag allebei.</p>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6">Radar kan je lijst ook hardop voorlezen. Handig als lezen niet zo makkelijk gaat, of als je handen vol zijn.</p>
-</div>
-</div>
-</section>
+<section id="adverteren"><div class="b vak twee">
+<div class="tekst"><h2>Adverteren in Actieradar</h2><p>Heb je een winkel, een eetzaak of een ander bedrijf? Je advertentie komt in de app onder Pasjes te staan, met het label Advertentie erboven.</p>
+<ul class="lijst"><li>Je levert een foto, een titel, een korte tekst en een link aan.</li><li>Je kiest een begindatum en een einddatum.</li><li>Wij bekijken elke advertentie voordat die online komt.</li><li>Advertenties voor alcohol en tabak plaatsen we niet.</li></ul>
+<p>Mail ons wat je wilt laten zien en wanneer. Dan hoor je wat er kan.</p>
+<div><a class="knop" href="mailto:actieradar@proton.me?subject=Adverteren%20in%20Actieradar">Mail over adverteren</a></div><p>Of mail naar <a href="mailto:actieradar@proton.me?subject=Adverteren%20in%20Actieradar">actieradar@proton.me</a>.</p></div>
+<div class="adv" role="img" aria-label="Voorbeeld van een advertentie met foto, bedrijfsnaam, korte tekst en link"><div class="advl">Advertentie</div><div class="advf"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"/></svg></div><b>De naam van je bedrijf</b><div class="g">Wat je verkoopt en waar mensen je vinden</div><div class="k">Bekijk de website →</div></div>
+</div></section>
 
-<section style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
-<h2 style="margin: 0 0 32px; font-size: 40px; font-weight: 900; letter-spacing: -0.8px">En verder</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 40px">
-<div><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800">Budget per week of maand</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4857">Vul in wat je te besteden hebt en zie wat er nog over is.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800">Allergieën en dieet</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4857">Geef aan waar je rekening mee houdt. De app waarschuwt bij producten op je lijst.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800">Spaarteller</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4857">Zie hoeveel je in totaal hebt bespaard.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800">Delen via WhatsApp</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4857">Stuur je lijstje naar wie er boodschappen gaat doen.</p></div>
-</div>
-</section>
+<section class="mist" id="vragen"><div class="b vak ook"><h2>Vragen</h2><div>
+<details><summary>Is Actieradar gratis?</summary><p>Ja. Je hebt ook geen account nodig. Onder Pasjes staan advertenties, met het label Advertentie erboven.</p></details><details class="app-dicht-tekst" hidden><summary>Waarom kan ik de app nu niet openen?</summary><p>De app is tijdelijk gesloten. Op deze website zie je wanneer hij weer open is.</p></details><details><summary>Kloppen de prijzen altijd?</summary><p>Meestal wel, maar een aanbieding kan per filiaal verschillen en sommige prijzen zijn een schatting. De prijs in de winkel geldt.</p></details><details><summary>Wat gebeurt er met mijn gegevens?</summary><p>Je lijst, je pasjes en je recepten blijven op je eigen telefoon. Alleen losse woorden van je lijst, zoals "melk", gaan naar onze server om aanbiedingen te zoeken. We verkopen je gegevens niet. Lees ook de <a href="privacy.html">privacyverklaring</a>.</p></details><details><summary>Werkt het ook op een computer?</summary><p>De app is gemaakt voor je telefoon, omdat je hem in de winkel gebruikt.</p></details><details><summary>Hoort Actieradar bij een supermarkt?</summary><p>Nee. Actieradar is niet verbonden aan de supermarkten.</p></details>
+</div></div></section>
 
-<section id="hulp" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 88px">
-<div style="background: #fff1b8; border-radius: 24px; padding: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 1 1 520px">
-<h2 style="margin: 0; font-size: 34px; font-weight: 900; line-height: 1.15">Regelingen en hulp in de buurt</h2>
-<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6">Vul je postcode in en de app laat zien waar je terecht kunt: regelingen van je gemeente, de voedselbank, de gratis hulplijn van Geldfit en regelingen voor kinderen.</p>
-</div>
-<a class="dl" href="app/" style="flex: 0 0 auto; background: #34323f; color: #ffffff; font-weight: 800; font-size: 17px; padding: 16px 24px; border-radius: 14px">Bekijk het in de app</a>
-</div>
-</section>
-
-<section id="vragen" style="background: #ffffff; border-top: 1px solid #eee8de">
-<div style="max-width: 820px; margin: 0 auto; padding: 88px 24px">
-<h2 style="margin: 0 0 32px; font-size: 40px; font-weight: 900; letter-spacing: -0.8px">Vragen</h2>
-<div style="border-top: 1px solid #eee8de; padding: 24px 0"><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">Is Actieradar gratis?</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4c4857">Ja. Alles wat je hier leest, is gratis. Er is geen account nodig. Onder Kaarten staat één kleine advertentie.</p></div>
-<div style="border-top: 1px solid #eee8de; padding: 24px 0"><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">Waarom alleen op je telefoon?</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4c4857">Omdat je hem in de winkel gebruikt: lijstje erbij, afvinken, klantenkaart laten scannen. Daar is een telefoon voor gemaakt.</p></div>
-<div style="border-top: 1px solid #eee8de; padding: 24px 0"><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">Kloppen de prijzen altijd?</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4c4857">We doen ons best, maar acties verschillen soms per filiaal. Twijfel je, kijk dan even in de folder van de winkel.</p></div>
-<div style="border-top: 1px solid #eee8de; border-bottom: 1px solid #eee8de; padding: 24px 0"><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">Wat gebeurt er met mijn gegevens?</h3><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4c4857">Je lijst, je klantenkaarten en je recepten blijven op je eigen telefoon. Alleen losse woorden van je lijst, zoals "melk", gaan naar onze server om aanbiedingen te zoeken. We verkopen je gegevens niet en gebruiken ze niet voor reclame. Alcohol en tabak staan bewust niet in de app. Lees ook de <a href="privacy.html">privacyverklaring</a>.</p></div>
-</div>
-</section>
-
-<section id="download" style="background: #34323f; color: #ffffff">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 480px">
-<h2 style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.1">Zet Actieradar op je telefoon</h2>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6; color: #dedbe6">Open de app in je browser en kies "Zet op beginscherm". Dan staat hij als app op je telefoon. Zit je achter de computer? Scan de code met de camera van je telefoon.</p>
-<div style="margin-top: 28px"><a class="dl" href="app/" style="display: inline-block; background: #f2754a; color: #ffffff; font-weight: 800; font-size: 18px; padding: 16px 26px; border-radius: 14px; box-shadow: 0 4px 0 #c75a33">Open Actieradar</a></div>
-<p style="margin: 16px 0 0; font-size: 15px; color: #b9b5c4">Binnenkort ook in Google Play en de App Store</p>
-</div>
-<a href="app/" style="display: block; background: #ffffff; color: #34323f; border-radius: 16px; padding: 14px 14px 12px; text-align: center; text-decoration: none"><img src="img/qr-app.svg" alt="QR-code naar actieradar.online/app" width="180" height="180" style="display: block; width: 180px; height: 180px"><span style="display: block; margin-top: 6px; font-weight: 900; font-size: 17px">actieradar.online/app</span></a>
-</div>
-</section>
-
-<footer style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 15px; color: #5f5b6b">
-<span>© 2026 Actieradar · Niet verbonden aan de supermarkten</span>
-<span style="display: flex; gap: 24px"><a href="privacy.html">Privacy</a><a href="mailto:actieradar@proton.me">Contact</a></span>
-</footer>
-</div>
-
+<section class="slot"><div class="b vak">
+<div class="tekst"><h2>Zet Actieradar op je telefoon</h2><p class="app-open">Open de app in je browser en kies "Zet op beginscherm". Zit je achter een computer? Scan dan de code met je telefoon.</p><p class="app-dicht-tekst" hidden>De app is nu tijdelijk gesloten. Kom later terug om hem op je beginscherm te zetten.</p><div><a class="knop" href="app/">Open Actieradar</a></div></div>
+<a class="qr app-open" href="app/"><img src="img/qr-app.svg" alt="QR-code naar de app" width="170" height="170">actieradar.online/app</a>
+</div></section>
+</main>
+<footer><div class="b"><span>© 2026 Actieradar, een app van Solissa Works</span><span><a href="privacy.html">Privacy</a><a href="mailto:actieradar@proton.me">Contact</a></span></div></footer>
+<script>
+(function(){var l=document.getElementById('briefje'),s=document.getElementById('stand');l.addEventListener('change',function(){var o=l.querySelectorAll('input:not(:checked)').length;s.textContent=o===6?'Voorbeeld van 28 december 2026. Tik om af te vinken.':o?'Nog '+o+' te halen.':'Alles binnen. Je briefje is klaar.'})})();
+</script>
 </body>
 </html>
