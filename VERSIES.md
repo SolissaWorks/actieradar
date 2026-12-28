@@ -5,6 +5,8 @@ In de app staat het versienummer onderaan de instellingen. In de Claude-versie h
 
 | Versie | Datum | Wat is er nieuw | Commit |
 | --- | --- | --- | --- |
+| 3.0 | 29 december 2026 | Nieuw uiterlijk: Mijn briefje, Waar haal ik dit?, Besparen, Pasjes en een nieuwe Radar (was proefversie 3) | zie app/index.html |
+| 2.88 | 28 december 2026 | Laatste versie met het oude uiterlijk. Bewaard in de branch `versie-2.88` en op `/app/versie-2-88.html` | 603abce |
 | 2.9 | 22 december 2026 | Winkel uit je route overslaan (naar links vegen, kruisje); tips van Radar over je route | fc0b23e |
 | 2.8 | 22 december 2026 | Bij Bonussen staan de knoppen Goedkoopst per product en Alles in één winkel bovenaan, de winkels onderaan | 5730141 |
 | 2.7 | 22 december 2026 | De knop "in de bonus" bij je lijst laat zien bij welke winkels elk product in de bonus is | 603dde9 |
