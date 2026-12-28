@@ -12,8 +12,8 @@ if (process.argv[2] === 'voor') {
 }
 const U = `https://actieradar-bonus.${sub.v.subdomain}.workers.dev`, vraag = (pad, h) => fetch(U + pad, { method: 'POST', body: 'melk', headers: h });
 let goed = false;
-for (let k = 0; k < 12 && !goed; k++) { // een nieuw adres is soms pas na een minuut bereikbaar
-  try { const r = await vraag('/zoek', { origin: 'https://actieradar.online' }), v = r.ok ? await r.json() : null; goed = !!v && v.producten.length > 3 && Date.now() - new Date(v.tijd) < 36e5 } catch (e) { console.log(e.message) }
+for (let k = 0; k < 48 && !goed; k++) { // een nieuw adres is soms pas na een minuut bereikbaar
+  try { const r = await vraag('/zoek', { origin: 'https://actieradar.online' }), v = r.ok ? await r.json() : null; goed = !!v && v.producten.length > 3 && Date.now() - new Date(v.tijd) < 36e5 } catch (e) { console.log(e.message, e.cause && (e.cause.code || e.cause.message) || "") }
   if (!goed) await new Promise(r => setTimeout(r, 10000));
 }
 if (!goed) throw new Error('De server geeft nog geen goede aanbiedingen');
