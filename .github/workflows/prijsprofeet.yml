@@ -28,6 +28,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
+          SLEUTEL=$(node server/sleutel.mjs)
+          echo "::add-mask::$SLEUTEL"
+          export CLOUDFLARE_API_TOKEN="$SLEUTEL"
           node server/maak.mjs
           node server/klaar.mjs voor
           npx --yes wrangler@4 deploy --config server/wrangler.toml
