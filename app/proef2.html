@@ -1306,8 +1306,10 @@ function pOk0(q,pn){const Rg=pRegel(q);if(Rg)return pMeet(Rg,pn)<=Rg.u;const qw=
  if(cq==='Fruit & groenten'&&qw.length===1&&pw.includes('en'))return false;
  return true}
 
+const pHW=/^(ah|albert heijn|jumbo|lidl|aldi|plus|spar|coop|dirk)\s+(\S.*)$/;function pHuisW(n){const m=pHW.exec(norm(n).trim());return m?{c:m[1]==='albert heijn'?'ah':m[1],r:m[2]}:null}
+function pVol(n,p,m){const W=words(n).filter(w=>w.length>1);if(W.length<(m||3))return true;const N=words(p.n);let k=0;W.forEach(w=>{const s=stem(w);if(N.some(x=>x===w||(s.length>3&&stem(x)===s)))k++});return k/W.length>=.66}
 function match(n){const key=norm(n);if(mcache.has(key))return mcache.get(key);ppWoord(n);let res;const k=keuze[key];
- if(k==='-')res=[];else{const p=k&&P.find(p=>p.n===k);if(p)res=[p];else if(pRegel(n)){const R=pRegel(n),mx=R.u>3?R.u:R.u>=2?1:.5;Z=pZoekR(R);res=P.filter(p=>Z.test(p._nn||(p._nn=norm(p.n)))&&pMeet(R,p.n)<=mx);if(pBlok.size)res=res.map(p=>p.o.some(o=>pBl(n,o.c,p.n))?{...p,o:p.o.filter(o=>!pBl(n,o.c,p.n))}:p).filter(p=>p.o.length)}else{const r=ranked(n).filter(x=>pOk(n,x.p.n));if(!r.length)res=[];else{const top=r[0].s;res=r.filter(x=>x.s>=top-0.01).map(x=>x.p)}}}
+ if(k==='-')res=[];else{const p=k&&P.find(p=>p.n===k);if(p)res=[p];else if(pHuisW(n)&&!pRegel(n)){const h=pHuisW(n),ex=P.filter(p=>norm(p.n).trim()===key.trim());res=(ex.length?ex:match(h.r).filter(p=>pVol(h.r,p,2))).map(p=>({...p,o:p.o.filter(o=>o.c===h.c)})).filter(p=>p.o.length)}else if(pRegel(n)){const R=pRegel(n),mx=R.u>3?R.u:R.u>=2?1:.5;Z=pZoekR(R);res=P.filter(p=>Z.test(p._nn||(p._nn=norm(p.n)))&&pMeet(R,p.n)<=mx);if(pBlok.size)res=res.map(p=>p.o.some(o=>pBl(n,o.c,p.n))?{...p,o:p.o.filter(o=>!pBl(n,o.c,p.n))}:p).filter(p=>p.o.length)}else{const r=ranked(n).filter(x=>pOk(n,x.p.n)&&pVol(n,x.p));if(!r.length)res=[];else{const top=r[0].s;res=r.filter(x=>x.s>=top-0.01).map(x=>x.p)}}}
  mcache.set(key,res);return res}
 // lijkt het op iets? voor "bedoel je misschien"
 function lookalikes(n){const ws=words(n);if(!ws.length)return[];
@@ -2256,7 +2258,7 @@ function asPrices(n,mk){if(!AS)return null;{const Rg=pRegel(n);if(Rg){const k='R
 const DROGW='shampoo toothpaste nicotine conditioner douche tandpasta tandenborstel deo deodorant zeep scheer mascara makeup make-up nagellak lotion creme zonnebrand pleister paracetamol ibuprofen vitamine luier billendoekjes maandverband tampon inlegkruis parfum haarlak haargel bodylotion watten condoom mondwater flosdraad oogdruppel neusspray hoestdrank keelpastille handzeep wasmiddel wasverzachter afwasmiddel toiletpapier keukenrol scheermes lenzen dagcreme nachtcreme reiniging verzorging cosmetica'.split(' ');
 // drogisterij doet alleen mee bij duidelijke drogisterijwaar; bij twijfel niet
 function drogOk(n){const t=norm(n);if(DROGW.some(w=>wm(t,w)))return true;const k=catOf(n);return k==='Baby'||k==='Huishouden'}
-function prijsBij(r,c){if(CH[c]&&CH[c].drog&&!drogOk(r.i.n))return null;let bo=null;r.m.forEach(p=>p.o.forEach(o=>{if(o.c===c&&mkOk(o,r.i.mk)&&(!bo||beter({p:o.p,d:o.d},{p:bo.o.p,d:bo.o.d},r.i.n)))bo={p,o}}));
+function prijsBij(r,c){{const h=pHuisW(r.i.n);if(h&&h.c!==c)return null}if(CH[c]&&CH[c].drog&&!drogOk(r.i.n))return null;let bo=null;r.m.forEach(p=>p.o.forEach(o=>{if(o.c===c&&mkOk(o,r.i.mk)&&(!bo||beter({p:o.p,d:o.d},{p:bo.o.p,d:bo.o.d},r.i.n)))bo={p,o}}));
  if(bo)return{p:bo.o.p,src:'bonus',d:bo.o.d,k:bo.o.k,m:bo.o.m,pn:bo.p.n,reg:bo.p.reg,re:bo.p.re};
  if(r.i.a&&r.i.a.c===c)return{p:r.i.a.p,src:'normaal',pn:r.i.n};
  const a=asPrices(r.i.n,r.i.mk);if(a&&a[c])return{p:a[c].p,src:'normaal',pn:a[c].pn};return null}
