@@ -2,3 +2,5 @@ server/data.json
 node_modules/
 donker.png
 res.json
+adverteren/wrangler.nu.toml
+.wrangler/

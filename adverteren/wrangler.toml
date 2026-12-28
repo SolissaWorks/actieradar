@@ -1,0 +1,25 @@
+name = "actieradar-adverteren"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# De geheimen BEHEERDER, TEAM en AUD staan niet hier: de workflow zet ze vanuit GitHub in Cloudflare.
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "actieradar-adverteren"
+database_id = "wordt-ingevuld-door-klaar.mjs"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "FOTOS"
+bucket_name = "actieradar-advertenties"
+
+[[ratelimits]]
+name = "REM"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }

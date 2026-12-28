@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertenties · Actieradar</title>
+<style nonce="__NONCE__">
+@font-face{font-family:"Nunito Sans";src:url(https://actieradar.online/app/fonts/nunitosans.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--bg:#fbf8f3;--card:#fff;--ink:#34323f;--soft:#6d6978;--line:#e4dccf;--ok:#23734a;--fout:#b3261e;--btn:#c2491f;--vlak:#dcf0f6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f1f22;--card:#2b2b2f;--ink:#ececee;--soft:#b0b0b6;--line:#46464c;--ok:#86d3a4;--fout:#ff9c92;--btn:#a8421f;--vlak:#333338}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;padding-bottom:80px}
+main,header{max-width:560px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}header b{font-size:20px;font-weight:900;margin-right:auto}
+h1{font-size:24px;line-height:1.2;margin:14px 0 8px}h2{font-size:18px;line-height:1.25;margin:26px 0 8px}
+p{margin:0 0 10px}a{color:inherit}.zacht{color:var(--soft);font-size:15px}.breek{overflow-wrap:anywhere}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button,.knop{min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-weight:700;cursor:pointer}
+button.hoofd{background:var(--btn);border-color:var(--btn);color:#fff}button.weg{color:var(--fout)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #4a9bbb;outline-offset:2px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.rij>*{flex:1 1 auto}
+nav{display:flex;gap:6px;margin-bottom:6px;overflow-x:auto}nav button{flex:1 0 auto;padding:0 9px;font-size:15px}nav [aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-weight:700;margin:14px 0 0}label small{font-weight:400;color:var(--soft);font-size:14px;display:block}
+input,textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:1px solid var(--soft);border-radius:12px;background:var(--card);font-weight:400}
+textarea{resize:vertical;min-height:76px}input[type=file]{padding:9px}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:340px){.twee{grid-template-columns:1fr}}
+.vak{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.vak>:first-child{margin-top:0}
+.stand{border-radius:12px;background:var(--vlak);padding:10px 14px;margin:10px 0}.stand p{margin:0}.stand p+p{margin-top:4px}
+.regel{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:16px;padding:12px 14px;margin:8px 0;font-weight:400}.regel span{flex:1}.regel b,.regel small{display:block}.regel small{color:var(--soft);font-size:14px}
+.log{list-style:none;margin:0;padding:0}.log li{border-bottom:1px solid var(--line);padding:10px 0}.log small{display:block;color:var(--soft);font-size:14px}
+#melding{position:fixed;left:16px;right:16px;bottom:16px;max-width:528px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-weight:700;z-index:5}
+/* de advertentie, zoals in de app */
+.adv{margin:8px 0;border:1px dashed var(--line);border-radius:16px;padding:10px 14px 14px;background:var(--card)}
+.advl{display:block;margin:14px auto 6px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.advs{display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.advimg{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block;background:var(--vlak)}
+.adv b{font-size:18px}.adv .advs span{font-size:15px;color:var(--soft)}.adv .advs .advg{margin-top:8px;color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<header><b>Actieradar</b><a href="/cdn-cgi/access/logout">Uitloggen</a></header>
+<main id="m"><p>Laden…</p></main>
+<div id="melding" role="status" hidden></div>
+<script nonce="__NONCE__">
+'use strict';
+const M = document.getElementById('m'), MAX = 2 * 1024 * 1024;
+let S = null, tab = 'keuren', open = 0, mt = 0;
+// alles wat iemand invoert gaat als gewone tekst op de pagina, nooit als HTML
+function el(soort, eig, ...kind) { const e = document.createElement(soort); for (const k in eig || {}) { const v = eig[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v) } e.append(...kind.flat().filter(x => x != null && x !== false)); return e }
+function meld(t) { const b = document.getElementById('melding'); b.textContent = t; b.hidden = false; clearTimeout(mt); mt = setTimeout(() => b.hidden = true, 6000) }
+async function api(pad, body) {
+  let r; const vorm = body instanceof FormData;
+  try { r = await fetch('/beheer/api/' + pad, { method: body ? 'POST' : 'GET', body: vorm || !body ? body : JSON.stringify(body), headers: body && !vorm ? { 'content-type': 'application/json' } : {}, redirect: 'manual' }) } catch (e) { throw new Error('Geen verbinding. Probeer het opnieuw.') }
+  if (r.type === 'opaqueredirect' || r.status === 401) throw new Error('Je bent uitgelogd. Vernieuw de pagina om weer in te loggen.');
+  const v = await r.json().catch(() => null);
+  if (!r.ok || !v) throw new Error(v && v.fout || 'Er ging iets mis. Probeer het opnieuw.');
+  return v;
+}
+// knop die wacht tot het klaar is en een fout laat zien
+const doe = f => async e => { const k = e.currentTarget; k.disabled = true; try { await f() } catch (x) { meld(x.message) } finally { k.disabled = false } };
+const dag = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : 'geen einddatum';
+const tijd = t => new Date(t).toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
+const vind = (a, id) => a.versies.find(v => v.id === id), live = a => vind(a, a.live), wacht = a => a.versies.find(v => v.status === 'wacht');
+const afgekeurd = a => { const v = a.versies.find(v => v.status !== 'ingetrokken'); return v && v.status === 'af' && v.id > (a.live || 0) ? v : null };
+function stand(a) {
+  const v = live(a);
+  if (a.geblokkeerd) return 'Geblokkeerd, niet zichtbaar in de app';
+  if (!v) return 'Nog geen advertentie online';
+  if (v.begin > S.vandaag) return 'Goedgekeurd, online vanaf ' + dag(v.begin);
+  if (v.eind && v.eind < S.vandaag) return 'Verlopen op ' + dag(v.eind);
+  return v.eind ? 'Online tot en met ' + dag(v.eind) : 'Online, zonder einddatum';
+}
+const knop = l => { try { return /(^|\.)instagram\.com$/.test(new URL(l).hostname) ? 'Bekijken →' : 'Bekijk de website →' } catch (e) { return 'Bekijk de website →' } };
+const fotoUrl = v => '/beheer/foto/' + v.foto;
+const kaart = (v, src) => el('aside', { className: 'adv', 'aria-label': 'Voorbeeld van de advertentie' }, el('span', { className: 'advl' }, 'Advertentie'), el('div', { className: 'advs' }, src ? el('img', { className: 'advimg', src, alt: 'Foto bij de advertentie' }) : el('div', { className: 'advimg' }), el('b', {}, v.titel || 'Titel'), el('span', {}, v.tekst || 'Tekst'), el('span', { className: 'advg' }, knop(v.link))));
+const feiten = v => el('p', { className: 'zacht breek' }, 'Link: ', el('a', { href: v.link, target: '_blank', rel: 'noopener noreferrer' }, v.link), el('br'), dag(v.begin) + ' tot en met ' + dag(v.eind));
+
+// foto verkleinen op het toestel; daarmee verdwijnen ook locatie en andere gegevens uit de foto
+async function klein(f) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) throw new Error('Kies een foto in JPG, PNG of WebP.');
+  let b; try { b = await createImageBitmap(f, { imageOrientation: 'from-image' }) } catch (e) { throw new Error('Deze foto kan niet worden geopend.') }
+  for (const [maat, q] of [[1440, .86], [1440, .7], [1000, .7]]) {
+    const s = Math.min(1, maat / Math.max(b.width, b.height)), c = el('canvas', { width: Math.max(1, Math.round(b.width * s)), height: Math.max(1, Math.round(b.height * s)) }), x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+    const uit = await new Promise(k => c.toBlob(k, 'image/jpeg', q));
+    if (uit && uit.size <= MAX) return uit;
+  }
+  throw new Error('De foto is te groot. Kies een andere.');
+}
+function formulier(a) {
+  const v = wacht(a) || afgekeurd(a) || live(a) || {}; let foto = null, src = v.foto ? fotoUrl(v) : '', bezig = false;
+  const veld = (naam, t, uitleg, eig, s = 'input') => { const i = el(s, { name: naam, required: true, value: v[naam] || '', oninput: () => toon(), ...eig }); return [el('label', {}, t, uitleg && el('small', {}, uitleg), i), i] };
+  const [l1, titel] = veld('titel', 'Titel', '', { maxLength: 40 }), [l2, tekst] = veld('tekst', 'Tekst', 'Hooguit 100 tekens', { maxLength: 100 }, 'textarea'),
+    [l3, link] = veld('link', 'Link', 'Begint met https://', { type: 'url', maxLength: 500, placeholder: 'https://', autocapitalize: 'none' }),
+    [l4, begin] = veld('begin', 'Begindatum', '', { type: 'date', value: v.begin || S.vandaag }), [l5, eind] = veld('eind', 'Einddatum', '', { type: 'date', min: S.vandaag });
+  const kies = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', onchange: async () => {
+    const f = kies.files[0]; if (!f) return; bezig = true;
+    try { foto = await klein(f); if (src.startsWith('blob:')) URL.revokeObjectURL(src); src = URL.createObjectURL(foto); toon() } catch (e) { kies.value = ''; meld(e.message) } finally { bezig = false }
+  } });
+  const vb = el('div'), toon = () => vb.replaceChildren(kaart({ titel: titel.value.trim(), tekst: tekst.value.trim(), link: link.value.trim() }, src));
+  const stuur = el('button', { className: 'hoofd', type: 'submit' }, 'Ter goedkeuring insturen');
+  const form = el('form', { onsubmit: async e => {
+    e.preventDefault(); if (bezig) return meld('De foto wordt nog verkleind.');
+    if (!src) return meld('Kies een foto.');
+    const f = new FormData(); for (const i of [titel, tekst, link, begin, eind]) f.append(i.name, i.value); f.append('basis', v.id || 0); if (foto) f.append('foto', foto, 'foto.jpg');
+    stuur.disabled = true; try { await api(`adverteerder/${a.id}/wijziging`, f); await laad(); meld('Ingestuurd. De wijziging komt online na goedkeuring.'); scrollTo(0, 0) } catch (x) { meld(x.message) } finally { stuur.disabled = false }
+  } }, el('label', {}, 'Foto', el('small', {}, 'JPG, PNG of WebP. Grote foto\'s worden verkleind.'), kies), l1, l2, l3, el('div', { className: 'twee' }, l4, l5), el('h2', {}, 'Voorbeeld'), vb, el('div', { className: 'rij' }, stuur));
+  toon(); return form;
+}
+const toestand = a => { const w = wacht(a), af = afgekeurd(a); return el('div', { className: 'stand' }, el('p', {}, el('b', {}, stand(a))), w && el('p', {}, 'Je wijziging van ' + tijd(w.gemaakt) + ' wacht op goedkeuring. Tot dan verandert er niets in de app.'), !w && af && el('p', {}, 'Je laatste wijziging is afgekeurd. Reden: ' + af.reden)) };
+
+// ---- beheerder
+const vervang = a => { S.adverteerders = S.adverteerders.map(x => x.id === a.id ? a : x) };
+const klaar = (a, t) => { vervang(a); teken(); meld(t) };
+function keuren() {
+  const L = S.adverteerders.filter(wacht); if (!L.length) return [el('h1', {}, 'Te keuren'), el('p', {}, 'Er zijn geen wijzigingen die op goedkeuring wachten.')];
+  return [el('h1', {}, 'Te keuren'), L.map(a => {
+    const w = wacht(a), o = live(a), reden = el('input', { maxLength: 300 }), afk = el('div', { hidden: true }, el('label', {}, 'Reden voor de adverteerder', reden), el('div', { className: 'rij' }, el('button', { className: 'weg', onclick: doe(async () => klaar(await api(`versie/${w.id}/af`, { reden: reden.value }), 'Afgekeurd. De oude advertentie blijft staan.')) }, 'Afkeuring versturen')));
+    return el('section', { className: 'vak' }, el('h2', {}, a.naam), el('p', { className: 'zacht' }, 'Ingestuurd op ' + tijd(w.gemaakt)), w.eind && w.eind < S.vandaag && el('p', {}, el('b', {}, 'Let op: de einddatum is al voorbij.')), a.geblokkeerd && el('p', {}, el('b', {}, 'Let op: deze adverteerder is geblokkeerd.')),
+      el('b', {}, 'Nieuw'), kaart(w, fotoUrl(w)), feiten(w),
+      el('div', { className: 'rij' }, el('button', { className: 'hoofd', onclick: doe(async () => klaar(await api(`versie/${w.id}/goed`, {}), 'Goedgekeurd.')) }, 'Goedkeuren'), el('button', { onclick: () => { afk.hidden = !afk.hidden; if (!afk.hidden) reden.focus() } }, 'Afkeuren')), afk,
+      el('details', {}, el('summary', {}, o ? 'Nu in gebruik' : 'Er is nog geen eerdere versie'), o && kaart(o, fotoUrl(o)), o && feiten(o)));
+  })];
+}
+function gegevens(a) {
+  const naam = el('input', { value: a ? a.naam : '', required: true, maxLength: 60 }), mail = el('input', { type: 'email', value: a && a.email || '', required: !a, autocapitalize: 'none' });
+  const k = el('button', { className: a ? '' : 'hoofd', type: 'submit' }, a ? 'Gegevens opslaan' : 'Toevoegen');
+  return el('form', { onsubmit: async e => { e.preventDefault(); k.disabled = true; try { const r = await api('adverteerder' + (a ? '/' + a.id : ''), { naam: naam.value, email: mail.value }); if (a) klaar(r, 'Opgeslagen.'); else { S.adverteerders.push(r); open = r.id; teken(); meld('Toegevoegd.') } } catch (x) { meld(x.message) } finally { k.disabled = false } } },
+    el('label', {}, 'Naam', naam), el('label', {}, 'E-mailadres om in te loggen', el('small', {}, 'Zet dit adres ook in Cloudflare Access.'), mail), el('div', { className: 'rij' }, k));
+}
+function adverteerders() {
+  const a = S.adverteerders.find(x => x.id === open);
+  if (!a) return [el('h1', {}, 'Adverteerders'), S.adverteerders.map(x => el('button', { className: 'regel', onclick: () => { open = x.id; teken(); scrollTo(0, 0) } }, el('span', {}, el('b', {}, x.naam), el('small', {}, stand(x)), !x.email && el('small', {}, 'Nog geen e-mailadres'), wacht(x) && el('small', {}, 'Wijziging wacht op goedkeuring')), '›')), el('h2', {}, 'Adverteerder toevoegen'), el('div', { className: 'vak' }, gegevens())];
+  const V = a.versies.filter(v => v.status === 'goed');
+  return [el('div', { className: 'rij' }, el('button', { onclick: () => { open = 0; teken() } }, '‹ Alle adverteerders')), el('h1', {}, a.naam), toestand(a),
+    el('div', { className: 'rij' }, el('button', { className: a.geblokkeerd ? '' : 'weg', onclick: doe(async () => { if (!a.geblokkeerd && !confirm(`${a.naam} blokkeren? De advertentie verdwijnt uit de app en inloggen kan niet meer.`)) return; klaar(await api(`adverteerder/${a.id}/blokkeren`, { aan: !a.geblokkeerd }), a.geblokkeerd ? 'Blokkade opgeheven.' : 'Geblokkeerd.') }) }, a.geblokkeerd ? 'Blokkade opheffen' : 'Blokkeren')),
+    el('h2', {}, 'Goedgekeurde versies'), V.length ? V.map(v => el('details', { className: 'vak' }, el('summary', {}, el('b', {}, v.titel), v.id === a.live ? ' (in gebruik)' : '', el('span', { className: 'zacht' }, ' · ' + tijd(v.gemaakt))), kaart(v, fotoUrl(v)), feiten(v), v.id !== a.live && v.eind && v.eind < S.vandaag && el('p', {}, 'De einddatum van deze versie is voorbij. Na terugzetten is er niets zichtbaar.'), v.id !== a.live && el('div', { className: 'rij' }, el('button', { onclick: doe(async () => klaar(await api(`versie/${v.id}/terug`, {}), 'Deze versie is teruggezet.')) }, 'Deze versie terugzetten')))) : el('p', {}, 'Nog geen goedgekeurde versie.'),
+    el('h2', {}, 'Gegevens'), el('div', { className: 'vak' }, gegevens(a)), el('details', { className: 'vak' }, el('summary', {}, el('b', {}, 'Advertentie zelf wijzigen')), formulier(a))];
+}
+function logboek() {
+  const ul = el('ul', { className: 'log' }), meer = el('button', { hidden: true }, 'Meer laden'); let voor = '';
+  const haal = async () => { const { regels } = await api('logboek' + voor); regels.forEach(r => ul.append(el('li', { className: 'breek' }, el('b', {}, (r.naam ? r.naam + ': ' : '') + r.wat), r.details && el('div', {}, r.details), el('small', {}, tijd(r.tijd) + ' · ' + r.door)))); if (regels.length) voor = '?voor=' + regels[regels.length - 1].id; meer.hidden = regels.length < 50 };
+  meer.addEventListener('click', doe(haal)); haal().catch(e => meld(e.message));
+  return [el('h1', {}, 'Logboek'), ul, el('div', { className: 'rij' }, meer)];
+}
+function teken() {
+  if (S.rol !== 'beheerder') { const a = S.adverteerder; return M.replaceChildren(el('h1', {}, 'Advertentie van ' + a.naam), toestand(a), el('h2', {}, 'Wijzigen'), formulier(a)) }
+  const n = S.adverteerders.filter(wacht).length;
+  M.replaceChildren(el('nav', { 'aria-label': 'Beheer' }, [['keuren', 'Te keuren' + (n ? ` (${n})` : '')], ['adverteerders', 'Adverteerders'], ['logboek', 'Logboek']].map(([k, t]) => el('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => { tab = k; open = 0; laad().catch(e => meld(e.message)) } }, t))), ...({ keuren, adverteerders, logboek })[tab]().flat().filter(Boolean));
+}
+async function laad() { S = await api('ik'); teken() }
+laad().catch(e => M.replaceChildren(el('h1', {}, 'Dat lukt nu niet'), el('p', {}, e.message), el('button', { onclick: () => location.reload() }, 'Vernieuwen')));
+</script>
+</body>
+</html>
