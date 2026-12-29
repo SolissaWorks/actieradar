@@ -70,6 +70,7 @@ a.app-dicht,a.app-dicht:hover{background:var(--diep);cursor:not-allowed}
 /* twee kolommen */
 .twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,96px);align-items:center}.twee .tel{margin:0 auto}
 .mist{background:var(--mist)}
+.film{width:100%;max-width:320px;margin:0 auto;border:9px solid var(--diep);border-radius:42px;overflow:hidden;background:var(--diep);aspect-ratio:9/16}.film video{display:block;width:100%;height:100%;object-fit:cover}
 .zinnen{display:grid;gap:10px}.zinnen li{background:#fff;border:1px solid var(--lijn);border-radius:18px 18px 18px 4px;padding:11px 18px;width:fit-content;font-weight:600}
 .ook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px clamp(36px,7vw,96px)}
 .ook dl{display:grid;grid-template-columns:1fr 1fr;gap:30px 44px}.ook dt{font-weight:750;font-size:20px}.ook dd{color:var(--grijs)}
@@ -130,6 +131,11 @@ a.removeAttribute('href');a.classList.add('app-dicht');a.setAttribute('role','li
 </ul><p class="stand" id="stand" role="status">Voorbeeld van 28 december 2026. Tik om af te vinken.</p></div></div>
 </div></section>
 <div class="winkels"><p class="b">Elke dag bijgewerkt voor <b>Albert Heijn, Jumbo, Lidl, Aldi, PLUS, Dirk, Vomar, Hoogvliet, DekaMarkt, Poiesz, Coop en SPAR</b>.</p></div>
+
+<section class="mist" id="filmpje"><div class="b vak twee">
+<div class="tekst"><h2>Kijk hoe het werkt</h2><p>In dit korte filmpje zie je Actieradar in de supermarkt: je schrijft je briefje en ziet meteen waar je product in de aanbieding is.</p><p>Het filmpje duurt 17 seconden. Druk op afspelen om het te bekijken, met geluid.</p></div>
+<div class="film"><video src="video/actieradar.mp4" poster="video/actieradar-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Filmpje: zo werkt Actieradar"></video></div>
+</div></section>
 
 <section class="b vak" id="hoe">
 <h2>Van briefje naar kassa</h2>
