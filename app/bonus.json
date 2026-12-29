@@ -1,18 +1,16 @@
 {
- "bijgewerkt": "28 december 2026, 07:45",
- "geldig": "Drogisterijen op maandag 28 december: alleen Etos heeft vandaag geldige acties (folder week 53, 28 december t/m 3 januari; luier-, billendoekjes- en opvolgmelkacties op etos.nl gecontroleerd; deodorant via Folderz; Therme-douchegel t/m 10 januari). Kruidvat (nieuwe folder 29 december t/m 10 januari), Trekpleister (week 53, 29 december t/m 3 januari) en DA (nieuwe folder nog niet online) hebben vandaag geen geldige folder; hun acties worden morgen toegevoegd. Supermarktaanbiedingen komen via PrijsProfeet (bijgewerkt 28 december 2026 om 06:43).",
+ "bijgewerkt": "29 december 2026, 07:55",
+ "geldig": "Drogisterijen op dinsdag 29 december: Etos folder week 53 (28 december t/m 3 januari; luier-, billendoekjes- en opvolgmelkacties op etos.nl gecontroleerd; deodorant via Folderz; Therme-douchegel t/m 10 januari). Kruidvat folder 29 december t/m 10 januari (Colgate en HG via Folderz; NewBorn-luiers 1+1 gratis is een persoonlijke Clubactie die je in de app activeert, einddatum niet vermeld). Trekpleister folder week 53 (29 december t/m 3 januari; luiers 1+1 gratis op trekpleister.nl, Swiffer/Antikal via Folderz). DA folder week 53 (28 december t/m 3 januari) toont geen acties met duidelijke actievorm voor de gevolgde producten. Supermarktaanbiedingen komen via PrijsProfeet.",
  "bronnen": [
   "https://www.etos.nl/aanbiedingen/baby/luiers/",
   "https://www.etos.nl/aanbiedingen/baby/",
-  "https://www.etos.nl/aanbiedingen/baby/etos/",
-  "https://www.folderz.nl/winkels/etos/folders-aanbiedingen",
-  "https://www.folderz.nl/bekijk/aanbiedingen/etos-magazine-3935181",
-  "https://www.folderz.nl/winkels/kruidvat/folders-aanbiedingen",
+  "https://www.folderz.nl/bekijk/aanbiedingen/etos-folder-3981457",
+  "https://www.kruidvat.nl/a/3820291/kruidvat-luiers-midpack-11-gratis",
   "https://www.folderz.nl/bekijk/aanbiedingen/kruidvat-folder-3980238",
+  "https://www.trekpleister.nl/baby/luiers/luiers-maat-4",
+  "https://www.folderz.nl/bekijk/aanbiedingen/trekpleister-folder-3980169",
   "https://www.folderz.nl/winkels/trekpleister/folders-aanbiedingen",
-  "https://www.trekpleister.nl/dagacties",
-  "https://www.folderz.nl/winkels/da/folders-aanbiedingen",
-  "https://www.da.nl/aanbiedingen"
+  "https://www.folderz.nl/bekijk/aanbiedingen/da-folder-3984661"
  ],
  "producten": [
   [
@@ -22,9 +20,15 @@
    null,
    [
     [
+     "kruidvat",
+     "Kruidvat NewBorn Small midpack 1 + 1 gratis, persoonlijke Clubactie (activeren in app; 2x 48 stuks, €7,49 per pak)",
+     3.75,
+     1
+    ],
+    [
      "etos",
      "Etos Newborn trial pack 1 + 1 gratis (2x 20 stuks, €1,99 per pak)",
-     1.0,
+     1,
      0
     ],
     [
@@ -36,13 +40,13 @@
     [
      "etos",
      "Pampers Premium Protection 1 + 1 gratis (2x 41 stuks, €15,99 per pak)",
-     8.0,
+     8,
      0
     ],
     [
      "etos",
      "Pampers Harmonie 1 + 1 gratis (2x 22 stuks, €9,99 per pak)",
-     5.0,
+     5,
      0
     ]
    ]
@@ -54,6 +58,12 @@
    null,
    [
     [
+     "kruidvat",
+     "Kruidvat NewBorn Mini midpack 1 + 1 gratis, persoonlijke Clubactie (activeren in app; 2x 48 stuks, €7,49 per pak)",
+     3.75,
+     1
+    ],
+    [
      "etos",
      "Etos Mini mid pack 4 stuks 20% korting (48 stuks, €6,99)",
      5.59,
@@ -62,13 +72,19 @@
     [
      "etos",
      "Pampers Premium Protection 1 + 1 gratis (2x 36 stuks, €15,99 per pak)",
-     8.0,
+     8,
      0
     ],
     [
      "etos",
      "Pampers Harmonie 1 + 1 gratis (2x 30 stuks, €15,99 per pak)",
-     8.0,
+     8,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Premium Protection voordeelbox 1 + 1 gratis (2x 150 stuks + 10 billendoekjes, €63,79 per box)",
+     31.9,
      0
     ]
    ]
@@ -81,8 +97,20 @@
    [
     [
      "etos",
+     "Pampers Premium Protection 1 + 1 gratis (2x 31 stuks, €15,99 per pak)",
+     8,
+     0
+    ],
+    [
+     "etos",
      "Pampers Premium Protection voordeelbox 1 + 1 gratis (2x 148 stuks, €72,99 per box)",
      36.5,
+     0
+    ],
+    [
+     "etos",
+     "Etos Midi value pack 3 voor €26 (3x 58 stuks)",
+     8.67,
      0
     ]
    ]
@@ -94,6 +122,12 @@
    null,
    [
     [
+     "trekpleister",
+     "Trekpleister Maxi valuepack 1 + 1 gratis (2x 52 stuks, €11,95 per pak)",
+     5.98,
+     0
+    ],
+    [
      "etos",
      "Etos Maxi maandbox 2 voor €65 (240 stuks)",
      32.5,
@@ -103,6 +137,12 @@
      "etos",
      "Pampers Premium Protection voordeelbox 1 + 1 gratis (2x 120 stuks + 4 luierbroekjes, €70,65 per box)",
      35.33,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Premium Protection 1 + 1 gratis (2x 26 stuks, €15,99 per pak)",
+     8,
      0
     ]
    ]
@@ -136,13 +176,19 @@
     [
      "etos",
      "Pampers Premium Protection 1 + 1 gratis (2x 23 stuks, €15,99 per pak)",
-     8.0,
+     8,
      0
     ],
     [
      "etos",
      "Pampers Premium Protection voordeelbox 1 + 1 gratis (2x 102 stuks + 4 luierbroekjes, €67,79 per box)",
      33.9,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Baby Dry voordeelbox 1 + 1 gratis (2x 112 stuks, €58,29 per box)",
+     29.15,
      0
     ]
    ]
@@ -176,7 +222,19 @@
     [
      "etos",
      "Pampers Premium Protection 1 + 1 gratis (2x 20 stuks, €15,99 per pak)",
-     8.0,
+     8,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Premium Protection Maxi economy pack 1 + 1 gratis (2x 70 stuks, €53,79 per pak)",
+     26.9,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Baby Dry voordeelbox 1 + 1 gratis (2x 94 stuks, €57,29 per box)",
+     28.65,
      0
     ]
    ]
@@ -197,6 +255,24 @@
      "etos",
      "Etos XXL mid pack 4 stuks 20% korting (20 stuks, €6,99)",
      5.59,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Premium Protection 1 + 1 gratis (2x 17 stuks, €15,99 per pak)",
+     8,
+     0
+    ],
+    [
+     "etos",
+     "Etos XXL value pack 3 voor €26 (3x 28 stuks)",
+     8.67,
+     0
+    ],
+    [
+     "etos",
+     "Pampers Baby Dry voordeelbox 1 + 1 gratis (2x 86 stuks, €57,49 per box)",
+     28.75,
      0
     ]
    ]
@@ -266,7 +342,13 @@
     [
      "etos",
      "WaterWipes 1 + 1 gratis (2x 12x60 stuks, €53,99 per pak)",
-     27.0,
+     27,
+     0
+    ],
+    [
+     "etos",
+     "Pampers 99% Water Peppa Pig 1 + 1 gratis (2x 20x60 stuks, €78,99 per pak)",
+     39.5,
      0
     ]
    ]
@@ -308,7 +390,69 @@
     [
      "etos",
      "Therme Men Oriental Hammam foaming douchegel 1 + 1 gratis (2x 200 ml voor €9,99, t/m 10 januari)",
-     5.0,
+     5,
+     0
+    ]
+   ]
+  ],
+  [
+   "Vochtige washandjes",
+   "20 stuks",
+   "washandjes washandje vochtige washandjes zwitsal etos baby",
+   null,
+   [
+    [
+     "etos",
+     "Etos Baby & Kids vochtige washandjes 2e halve prijs (€2,39 per pak)",
+     1.79,
+     0
+    ],
+    [
+     "etos",
+     "Zwitsal Goedemorgen vochtige washandjes 2e halve prijs (€4,35 per pak)",
+     3.26,
+     0
+    ]
+   ]
+  ],
+  [
+   "Tandpasta",
+   "75 ml",
+   "tandpasta tandpasta's colgate gebit tanden",
+   null,
+   [
+    [
+     "kruidvat",
+     "Colgate tandpasta in tube 5 voor €5 (5x 75 ml)",
+     1.0,
+     0
+    ]
+   ]
+  ],
+  [
+   "Schimmelreiniger",
+   "500 ml",
+   "schimmelreiniger schimmel hg schoonmaak schoonmaakmiddel schoonmaakmiddelen badkamer",
+   11.59,
+   [
+    [
+     "kruidvat",
+     "HG schimmelreiniger 2 voor €11,59 (2x 500 ml)",
+     5.8,
+     0
+    ]
+   ]
+  ],
+  [
+   "Antikal / Swiffer / Ambi Pur",
+   "per stuk",
+   "antikal kalkreiniger swiffer ambi pur ambipur luchtverfrisser schoonmaak schoonmaakmiddel schoonmaakmiddelen",
+   5.99,
+   [
+    [
+     "trekpleister",
+     "Swiffer, Ambi Pur en Antikal 55% korting (prijsvoorbeeld €2,70, was €5,99; t/m 3 januari)",
+     2.7,
      0
     ]
    ]
