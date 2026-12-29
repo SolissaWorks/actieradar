@@ -124,7 +124,6 @@ st.versie = versie;
 // ---- zijn de prijzen vers? elke waarschuwing komt één keer, tot het weer goed is
 const letop = [], als = (naam, fout, tekst) => { if (!fout) { delete st.meld[naam]; return } if (st.meld[naam]) return; st.meld[naam] = dag; letop.push(tekst) };
 const oud = f => { const t = lees(APP + '/' + f, {}).tijd; return t ? (NU - new Date(t)) / DAG : 99 };
-als('auto', oud('bonus-auto.json') > 2, 'De aanbiedingen van de winkelsites zijn al meer dan 2 dagen niet bijgewerkt.');
 als('pp', oud('bonus-pp.json') > 2, 'De aanbiedingen van PrijsProfeet zijn al meer dan 2 dagen niet bijgewerkt.');
 try {
   const r = await fetch('https://api.github.com/repos/supermarkt/checkjebon/commits?path=data/supermarkets.json&per_page=1', { headers: TOKEN ? { Authorization: 'Bearer ' + TOKEN } : {} });
