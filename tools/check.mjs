@@ -9,8 +9,8 @@ import crypto from 'node:crypto';
 const APP = process.env.CHECK_APP || 'app', STAND = process.env.CHECK_STAND || 'tools/check-stand.json', UIT = APP + '/check.json';
 const REPO = process.env.GITHUB_REPOSITORY || '', TOKEN = process.env.GITHUB_TOKEN || '', BAAS = REPO.split('/')[0];
 const lees = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) { return d } };
-// goed = goedgekeurd (met prijs), open = wacht op jou, laatst = laatste gewone prijs, meld = waarschuwing al gegeven
-const st = Object.assign({ goed: {}, open: {}, laatst: {}, meld: {}, aantal: {}, test: false }, lees(STAND, {}));
+// goed = goedgekeurd (met prijs), fout = afgekeurd (blijft altijd overgeslagen), open = wacht op jou, laatst = laatste gewone prijs, meld = waarschuwing al gegeven
+const st = Object.assign({ goed: {}, fout: {}, open: {}, laatst: {}, meld: {}, aantal: {}, test: false }, lees(STAND, {}));
 const NU = new Date(process.env.CHECK_NU || Date.now()), dag = NU.toISOString().slice(0, 10), DAG = 864e5;
 const euro = n => '€' + Number(n).toFixed(2).replace('.', ',');
 const WINKEL = { ah: 'Albert Heijn', jumbo: 'Jumbo', lidl: 'Lidl', aldi: 'Aldi', plus: 'PLUS', dirk: 'Dirk', coop: 'Coop', vomar: 'Vomar', hoog: 'Hoogvliet', deka: 'DekaMarkt', poiesz: 'Poiesz', spar: 'SPAR' };
@@ -19,8 +19,8 @@ const schoon = t => String(t).replace(/https?:\S*/g, ' ').replace(/[\u0000-\u001
 function bewaar() {
   // na 60 dagen zonder antwoord vraagt de check het opnieuw, als het dan nog speelt
   for (const id in st.open) if (NU - new Date(st.open[id].dag) > 60 * DAG) delete st.open[id];
-  fs.writeFileSync(STAND, JSON.stringify(st).replace(/,"(open|laatst|meld|aantal|test|versie)":/g, ',\n"$1":') + '\n');
-  fs.writeFileSync(UIT, JSON.stringify({ blok: Object.values(st.open).flatMap(x => x.w.map(w => [w, x.c, x.pn])) }) + '\n');
+  fs.writeFileSync(STAND, JSON.stringify(st).replace(/,"(fout|open|laatst|meld|aantal|test|versie)":/g, ',\n"$1":') + '\n');
+  fs.writeFileSync(UIT, JSON.stringify({ blok: Object.values(st.open).flatMap(x => x.w.map(w => [w, x.c, x.pn])).concat(Object.values(st.fout)) }) + '\n');
 }
 async function gh(m, pad, b) {
   const r = await fetch('https://api.github.com/repos/' + REPO + pad, { method: m, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json' }, body: b && JSON.stringify(b) });
@@ -96,7 +96,7 @@ const eerste = !Object.keys(st.laatst).length || st.versie !== versie, nieuw = [
 let R = [];
 // na elk twijfelgeval kiest de app het volgende product: ook dat wordt weer bekeken
 for (let ronde = 0; ronde < 6; ronde++) {
-  R = await haal(Object.values(st.open).flatMap(x => x.w.map(w => w + '|' + x.c + '|' + x.pn)));
+  R = await haal(Object.values(st.open).flatMap(x => x.w.map(w => w + '|' + x.c + '|' + x.pn)).concat(Object.keys(st.fout)));
   if (R.length < 500) throw new Error('Te weinig producten gelezen: ' + R.length);
   const pw = {}; R.forEach(x => { if (x.pk > 0) (pw[x.w + x.eh] = pw[x.w + x.eh] || []).push(x.pk) });
   let n = 0;
