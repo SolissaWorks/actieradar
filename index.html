@@ -22,6 +22,8 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -93,12 +95,22 @@ footer .b{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwee
  .stappen{grid-template-columns:minmax(0,1fr);max-width:460px;margin-left:auto;margin-right:auto}.tel.kort{height:410px}.twee .tekst{order:-1}
 }
 @media (max-width:520px){body{font-size:17px}.b{padding-left:20px;padding-right:20px}.top nav{gap:0 18px}.top nav a{font-size:16px}.ook dl{grid-template-columns:minmax(0,1fr);gap:20px}.begin .tekst p{font-size:18px}}
+/* downloaden */
+.dl{display:flex;flex-wrap:wrap;gap:12px}
+.dlk{display:inline-flex;align-items:center;gap:10px;background:var(--diep);color:#fff;border:0;font:inherit;font-weight:750;font-size:17px;line-height:1.2;padding:12px 20px;border-radius:14px;cursor:pointer;text-decoration:none;text-align:left}.dlk:hover{background:#1c2c63}
+.dlk svg{width:24px;height:24px;flex:none;fill:currentColor}.dlk small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.begin .dlk{background:#fff;color:var(--diep)}.begin .dlk:hover{background:var(--lucht)}
+.slot .dlk{background:#fff;color:var(--diep)}.slot .dlk:hover{background:var(--lucht)}
+.dlh{position:fixed;inset:0;background:rgba(11,26,69,.55);display:grid;place-items:end center;padding:16px;z-index:50}
+.dlp{background:#fff;color:var(--diep);border-radius:22px;padding:26px 24px 22px;max-width:440px;width:100%;box-shadow:0 30px 60px -20px rgba(3,24,78,.6)}
+.dlp h3{margin-bottom:12px}.dlp ol{list-style:decimal;padding-left:22px;display:grid;gap:8px;margin-bottom:18px}.dlp .knop{border:0;cursor:pointer;font-family:inherit}
+@media (min-width:700px){.dlh{place-items:center}}
 [hidden]{display:none!important}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c226ee4afced4aada274e3e0fa560210"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- APP DICHT: zet APP_DICHT op false om "Open Actieradar" op de website weer aan te zetten -->
 <script>
-(function(){var APP_DICHT=true;if(!APP_DICHT)return;
+(function(){var APP_DICHT=false;if(!APP_DICHT)return;
 document.addEventListener('DOMContentLoaded',function(){
 document.querySelectorAll('.app-open').forEach(function(e){e.hidden=true});
 document.querySelectorAll('.app-dicht-tekst').forEach(function(e){e.hidden=false});
@@ -118,6 +130,7 @@ a.removeAttribute('href');a.classList.add('app-dicht');a.setAttribute('role','li
 <h1>Schrijf je briefje. Wij zoeken de aanbiedingen.</h1>
 <p>Actieradar is een gratis boodschappenlijst voor op je telefoon. Is een product in de aanbieding, dan zie je meteen bij welke supermarkt.</p>
 <div><a class="knop" href="app/">Open Actieradar</a></div>
+<div class="dl"><button type="button" class="dlk" data-dl="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>Download voor</small>Android</span></button><button type="button" class="dlk" data-dl="apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79a4.43 4.43 0 0 0-3.74 2.27c-1.6 2.77-.41 6.87 1.15 9.12.76 1.1 1.67 2.33 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22a9.9 9.9 0 0 0 1.25-2.57 3.98 3.98 0 0 1-2.4-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg><span><small>Download voor</small>iPhone</span></button></div>
 <p class="klein">Je hebt geen account nodig. <a href="#hoe">Bekijk hoe het werkt</a></p>
 </div>
 <div class="blok"><div class="robot"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="waves" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M50 9a10 10 0 0 1 8 8"/><path d="M52 3a16 16 0 0 1 12 12"/></g><path d="M40 22v-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="12" r="5" fill="#ffd34d"/><circle cx="38.500" cy="10.500" r="1.500" fill="#fff"/><rect x="12" y="22" width="56" height="42" rx="19" fill="#fff" stroke="#c9d6ea" stroke-width="1.4"/><rect x="18.500" y="28.500" width="43" height="29" rx="12.500" fill="#0b1638"/><g class="eyes" fill="none" stroke="#35e0f5" stroke-width="3" stroke-linecap="round"><path d="M27.500 42.500a4.600 4.600 0 0 1 9 0"/><path d="M43.500 42.500a4.600 4.600 0 0 1 9 0"/></g><path d="M35.500 48.500q4.500 4 9 0" stroke="#35e0f5" stroke-width="2.600" fill="none" stroke-linecap="round"/><rect x="5" y="35" width="8" height="16" rx="4" fill="#0a47ad"/><rect x="67" y="35" width="8" height="16" rx="4" fill="#0a47ad"/><rect x="29" y="63" width="22" height="9" rx="4.500" fill="#dfe8f6"/></svg></div>
@@ -177,13 +190,36 @@ a.removeAttribute('href');a.classList.add('app-dicht');a.setAttribute('role','li
 </div></div></section>
 
 <section class="slot"><div class="b vak">
-<div class="tekst"><h2>Zet Actieradar op je telefoon</h2><p class="app-open">Open de app in je browser en kies "Zet op beginscherm". Zit je achter een computer? Scan dan de code met je telefoon.</p><p class="app-dicht-tekst" hidden>De app is nu tijdelijk gesloten. Kom later terug om hem op je beginscherm te zetten.</p><div><a class="knop" href="app/">Open Actieradar</a></div></div>
+<div class="tekst"><h2>Zet Actieradar op je telefoon</h2><p class="app-open">Tik op de knop voor jouw telefoon. Dan staat Actieradar met een eigen icoon op je beginscherm, net als een gewone app. Zit je achter een computer? Scan dan de code met je telefoon.</p><p class="app-dicht-tekst" hidden>De app is nu tijdelijk gesloten. Kom later terug om hem op je beginscherm te zetten.</p><div><a class="knop" href="app/">Open Actieradar</a></div><div class="dl"><button type="button" class="dlk" data-dl="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>Download voor</small>Android</span></button><button type="button" class="dlk" data-dl="apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79a4.43 4.43 0 0 0-3.74 2.27c-1.6 2.77-.41 6.87 1.15 9.12.76 1.1 1.67 2.33 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22a9.9 9.9 0 0 0 1.25-2.57 3.98 3.98 0 0 1-2.4-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg><span><small>Download voor</small>iPhone</span></button></div></div>
 <a class="qr app-open" href="app/"><img src="img/qr-app.svg" alt="QR-code naar de app" width="170" height="170">actieradar.online/app</a>
 </div></section>
 </main>
 <footer><div class="b"><span>© 2026 Actieradar, een app van Solissa Works</span><span><a href="privacy.html">Privacy</a><a href="mailto:info@solissaworks.nl">Contact</a></span></div></footer>
 <script>
 (function(){var l=document.getElementById('briefje'),s=document.getElementById('stand');l.addEventListener('change',function(){var o=l.querySelectorAll('input:not(:checked)').length;s.textContent=o===6?'Voorbeeld van 28 december 2026. Tik om af te vinken.':o?'Nog '+o+' te halen.':'Alles binnen. Je briefje is klaar.'})})();
+</script>
+<div class="dlh" id="dlh" hidden role="dialog" aria-modal="true" aria-labelledby="dlt"><div class="dlp"><h3 id="dlt"></h3><ol id="dls"></ol><button type="button" class="knop" id="dlx">Begrepen</button></div></div>
+<script>
+(function(){var vraag=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();vraag=e;});
+window.addEventListener('appinstalled',function(){vraag=null;toon('Gelukt!',['Actieradar staat nu op je beginscherm.','Tik op het icoon om de app te openen.']);});
+function toon(t,stappen){document.getElementById('dlt').textContent=t;var ol=document.getElementById('dls');ol.innerHTML='';stappen.forEach(function(s){var li=document.createElement('li');li.textContent=s;ol.appendChild(li)});document.getElementById('dlh').hidden=false;document.getElementById('dlx').focus();}
+function dicht(){document.getElementById('dlh').hidden=true;}
+var ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua),
+ alGeinstalleerd=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches;
+document.addEventListener('click',function(e){
+ if(e.target.closest('#dlx')||e.target.id==='dlh'){dicht();return}
+ var k=e.target.closest('[data-dl]');if(!k)return;var soort=k.getAttribute('data-dl');
+ if(alGeinstalleerd){location.href='/app/';return}
+ if(soort==='android'){
+  if(vraag){vraag.prompt();vraag.userChoice.then(function(){vraag=null}).catch(function(){});return}
+  if(!isAndroid){toon('Actieradar op je Android-telefoon',['Open actieradar.online op je Android-telefoon, of scan de QR-code onderaan deze pagina.','Tik daar op de knop Android.','Tik op Installeren.']);return}
+  toon('Actieradar op je Android-telefoon',['Tik in Chrome rechtsboven op de drie puntjes.','Kies App installeren of Toevoegen aan startscherm.','Tik op Installeren.']);return}
+ if(!isIOS){toon('Actieradar op je iPhone',['Open actieradar.online op je iPhone in Safari, of scan de QR-code onderaan deze pagina.','Tik daar op de knop iPhone en volg de stappen.']);return}
+ toon('Actieradar op je iPhone',['Tik onderaan in Safari op het deelknopje (het vierkantje met een pijl omhoog).','Scroll naar beneden en kies Zet op beginscherm.','Tik rechtsboven op Voeg toe.']);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')dicht()});
+})();
 </script>
 </body>
 </html>
