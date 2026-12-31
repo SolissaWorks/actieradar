@@ -5,6 +5,7 @@ In de app staat het versienummer onderaan de instellingen. In de Claude-versie h
 
 | Versie | Datum | Wat is er nieuw | Commit |
 | --- | --- | --- | --- |
+| 3.7 | 31 december 2026 | Tips altijd bij Radar (wolkje bij de robot), niet meer in de lijst gedockt | zie app/index.html |
 | 3.6 | 31 december 2026 | Ergens anders gehaald?: altijd alle 12 supermarkten als keuze | zie app/index.html |
 | 3.5 | 31 december 2026 | Ergens anders gehaald?: per product aanvinken welke ergens anders zijn gehaald | zie app/index.html |
 | 3.4 | 31 december 2026 | Eigen foto bij een product (IndexedDB op het toestel); knop Ergens anders gehaald? bij afgevinkte producten | zie app/index.html |
