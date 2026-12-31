@@ -5,6 +5,7 @@ In de app staat het versienummer onderaan de instellingen. In de Claude-versie h
 
 | Versie | Datum | Wat is er nieuw | Commit |
 | --- | --- | --- | --- |
+| 3.5 | 31 december 2026 | Ergens anders gehaald?: per product aanvinken welke ergens anders zijn gehaald | zie app/index.html |
 | 3.4 | 31 december 2026 | Eigen foto bij een product (IndexedDB op het toestel); knop Ergens anders gehaald? bij afgevinkte producten | zie app/index.html |
 | 3.3 | 31 december 2026 | Camera-knop bij de lijst en "Van screenshot of foto" bij recepten verborgen (CSS #scr,#efoto) | zie app/index.html |
 | 3.2 | 31 december 2026 | Advertenties tijdelijk uit (in app/index.html: hidden op aside#advc) | zie app/index.html |
