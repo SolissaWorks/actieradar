@@ -5,6 +5,7 @@ In de app staat het versienummer onderaan de instellingen. In de Claude-versie h
 
 | Versie | Datum | Wat is er nieuw | Commit |
 | --- | --- | --- | --- |
+| 3.3 | 31 december 2026 | Camera-knop bij de lijst en "Van screenshot of foto" bij recepten verborgen (CSS #scr,#efoto) | zie app/index.html |
 | 3.2 | 31 december 2026 | Advertenties tijdelijk uit (in app/index.html: hidden op aside#advc) | zie app/index.html |
 | 3.1 | 30 december 2026 | Geen plaatjes meer bij de producten op je lijst; de instelling "Plaatjes bij producten" is weg | zie app/index.html |
 | 3.0 | 29 december 2026 | Nieuw uiterlijk: Mijn briefje, Waar haal ik dit?, Besparen, Pasjes en een nieuwe Radar (was proefversie 3) | zie app/index.html |
