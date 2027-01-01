@@ -5,6 +5,7 @@ In de app staat het versienummer onderaan de instellingen. In de Claude-versie h
 
 | Versie | Datum | Wat is er nieuw | Commit |
 | --- | --- | --- | --- |
+| 3.11 | 1 januari 2027 | Radar haalt producten van je lijst op verzoek ("haal kaas van mijn lijst"), met Maak ongedaan | zie app/index.html |
 | 3.10 | 31 december 2026 | Radar-knop niet meer verborgen op het lijstje als het totaal met prijzen zichtbaar is | zie app/index.html |
 | 3.9 | 31 december 2026 | Feestcadeautje van Radar (10 punten) op oud en nieuw, Pasen, Koningsdag, Bevrijdingsdag, Sinterklaas en kerst | zie app/index.html |
 | 3.8 | 31 december 2026 | Radar-knop op het lijstje helemaal zichtbaar (niet meer half achter de rand) | zie app/index.html |
