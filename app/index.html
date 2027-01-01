@@ -1368,6 +1368,10 @@ function winkelOrde(g){const cs=Object.keys(g).filter(k=>WNAAM[k]).map(k=>WNAAM[
 const qOf=i=>Math.max(1,Math.min(99,+i.q||1));let aantOpen=null;
 function actTxt(d){d=String(d||'').trim();if(!d||/^€?\s*\d+([.,]\d{1,2})?\s*$/.test(d)||/^bonus$/i.test(d))return'';{const m=d.match(/\d+\s*\+\s*\d+\s*gratis|\d+\s*voor\s*€\s*\d+(?:[.,]\d{1,2})?|2e\s+(?:halve\s+prijs|gratis|voor\s*€\s*\d+(?:[.,]\d{1,2})?)|\d+\s*%\s*korting/i);if(m)return m[0].replace(/\s+/g,' ')}return d.length>22?d.slice(0,21)+'…':d}
 const TELW={een:1,één:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10};
+// "Eieren" en "6 eieren" zijn hetzelfde product; "6 eieren" en "10 eieren" blijven aparte regels
+const eiNaam=n=>norm(n).trim().replace(/^(\d+ )?(ei|eieren|eitjes)$/,(_,a)=>(a||'')+'eieren');
+function zelfdeItem(a,b){const x=eiNaam(a),y=eiNaam(b);return x===y||(/^(\d+ )?eieren$/.test(x)&&/^(\d+ )?eieren$/.test(y)&&(x==='eieren'||y==='eieren'))}
+function alOpLijst(n){const o=items.filter(i=>!i.done);return o.find(i=>norm(i.n)===norm(n))||o.find(i=>zelfdeItem(i.n,n))}
 function qSplit(n){const m=String(n).match(/^(\d{1,2}|een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien)\s*(x|×|keer|stuks?|pakken|pak|flessen|fles|zakken|zak|blikken|blik|potten|pot|bakjes|bakje|dozen|doos|rollen|rol|bossen|bos|netten|net)?\s+(.+)$/i);
  if(!m)return{n,q:1};const rest=m[3];if(!m[2]&&/^(liter|l|kilo|kg|gram|gr|g|ml|cl|pond|ons|procent|%)\b/i.test(rest))return{n,q:1};if(!m[2]&&/^(ei|eieren|eitjes)\b/i.test(rest))return{n,q:1};const q=/^\d/.test(m[1])?+m[1]:TELW[m[1].toLowerCase()];if(!q||q>99)return{n,q:1};
  return{n:rest[0].toUpperCase()+rest.slice(1),q}}
@@ -1598,7 +1602,7 @@ function addText(t){
  let ns=parse(t); if(!ns.length) return;setTimeout(()=>eerste('toevoegen'),600);const gedraaid=[];
  ns=ns.map(n=>{const o=omgedraaid(n);if(o){gedraaid.push([n,o]);return o}return n});ns=ns.map(arLuier);
  if(!ls.get('br-named',false)&&!ls.get('br-naamvraag',false)&&items.length>=2)setTimeout(arNaamVraag,1800);if(!pcVal()&&items.length>=3)setTimeout(arPcVraag,4500);
- const dub=[];ns=ns.map(n=>{const z=qSplit(n);const al=items.find(i=>!i.done&&norm(i.n)===norm(z.n));if(al){al.q=Math.min(99,qOf(al)+(z.q||1));dub.push(al.n+', nu '+al.q+'×');return null}const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:z.n,done:false};if(z.q>1)it.q=z.q;items.unshift(it);return z.q>1?z.q+'× '+z.n:z.n}).filter(Boolean);
+ const dub=[];ns=ns.map(n=>{const z=qSplit(n);const al=alOpLijst(z.n);if(al){al.q=Math.min(99,qOf(al)+(z.q||1));dub.push(al.n+', nu '+al.q+'×');return null}const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:z.n,done:false};if(z.q>1)it.q=z.q;items.unshift(it);return z.q>1?z.q+'× '+z.n:z.n}).filter(Boolean);
  const bjV=ns.map(n=>{const z=qSplit(n);return[z.n,bedoelJe(z.n)]}).filter(x=>x[1]);
  {const h=ls.get('br-hist',[]);ns.forEach(n=>{if(!h.some(x=>norm(x)===norm(n)))h.unshift(n)});ls.set('br-hist',h.slice(0,80));VOC=null}
  persist();renderList();if(ns.length)watch('add',ns);if(dub.length)meld('Stond er al op: '+dub.join(', '));else{for(const [nm,v] of bjV){const it=items.find(i=>!i.done&&i.n===nm);if(it){setTimeout(()=>meld('Bedoel je '+v.toLowerCase()+'?',['Ja, maak er '+v.toLowerCase()+' van',()=>{const h=ls.get('br-hist',[]).filter(x=>norm(x)!==norm(nm));ls.set('br-hist',h);VOC=null;it.n=v;persist();renderList()}],8000),400);break}}}
@@ -3076,7 +3080,7 @@ document.addEventListener('click',e=>{if(!speakOn||leesBezig)return;const el=e.t
 // gereedschap voor Radar
 const T={
  lijst(){return items.filter(i=>!i.done).map(i=>{const b=bestFor(i.n,i.mk);return{item:i.n,categorie:catOf(i.n),merkvoorkeur:i.mk||'geen',bonus:b?{winkel:CH[b.o.c].n,actie:b.o.d,prijs:b.o.p,product:b.p.n}:null}})},
- voeg_toe({items:ns}){const add=(ns||[]).map(n=>String(n).trim()).filter(Boolean).slice(0,30);const uit=add.map(n=>{const z=qSplit(n),al=items.find(i=>!i.done&&norm(i.n)===norm(z.n));if(al){al.q=Math.min(99,qOf(al)+(z.q||1));return{item:al.n,aantal:al.q,stond_er_al:true,categorie:catOf(al.n)}}const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:z.n.slice(0,60),done:false};if(z.q>1)it.q=z.q;items.unshift(it);return{item:it.n,aantal:qOf(it),categorie:catOf(it.n)}});persist();renderList();watch('add',uit.map(x=>x.item));return uit},
+ voeg_toe({items:ns}){const add=(ns||[]).map(n=>String(n).trim()).filter(Boolean).slice(0,30);const uit=add.map(n=>{const z=qSplit(n),al=alOpLijst(z.n);if(al){al.q=Math.min(99,qOf(al)+(z.q||1));return{item:al.n,aantal:al.q,stond_er_al:true,categorie:catOf(al.n)}}const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:z.n.slice(0,60),done:false};if(z.q>1)it.q=z.q;items.unshift(it);return{item:it.n,aantal:qOf(it),categorie:catOf(it.n)}});persist();renderList();watch('add',uit.map(x=>x.item));return uit},
  verwijder({naam}){const t=norm(String(naam||''));const before=items.length;items=items.filter(i=>!norm(i.n).includes(t));persist();renderList();return{verwijderd:before-items.length}},
  afvinken({naam}){const t=norm(String(naam||''));let n=0;items.forEach(i=>{if(norm(i.n).includes(t)){i.done=true;n++}});persist();renderList();return{afgevinkt:n}},
  zoek_bonus({product}){return match(String(product||'')).map(p=>({product:p.n,inhoud:p.sz,aanbiedingen:p.o.filter(o=>on.has(o.c)).sort((a,b)=>a.p-b.p).map(o=>({winkel:CH[o.c].n,actie:o.d,merk:o.m||null,prijs:o.p,kaart_nodig:o.k}))})).slice(0,5)},
@@ -3119,7 +3123,7 @@ function wegVraag(t){
 function wegZoek(n){
  const kaal=i=>norm(qSplit(i.n).n).trim(),W=x=>x.split(/[^a-z0-9]+/).filter(Boolean).map(wegStam),q=W(n),qs=q.join(' ');if(!qs)return{it:[]};
  for(const L of [items.filter(i=>!i.done),items.filter(i=>i.done)]){
-  let r=L.filter(i=>kaal(i)===n);if(!r.length)r=L.filter(i=>W(kaal(i)).join(' ')===qs);if(r.length)return{it:r};
+  let r=L.filter(i=>kaal(i)===n);if(!r.length)r=L.filter(i=>W(kaal(i)).join(' ')===qs||zelfdeItem(kaal(i),n));if(r.length)return{it:r};
   r=L.filter(i=>{const w=W(kaal(i));return q.every(x=>w.includes(x))});if(r.length)return new Set(r.map(kaal)).size>1?{it:[],keus:r}:{it:r}}
  return{it:[]}}
 function wegAntwoord(t){
