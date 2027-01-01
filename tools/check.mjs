@@ -61,7 +61,7 @@ const srv = http.createServer((q, r) => {
 await new Promise(k => srv.listen(0, '127.0.0.1', k));
 const P = 'http://127.0.0.1:' + srv.address().port;
 const br = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
-const ctx = await br.newContext({ serviceWorkers: 'block' }), pg = await ctx.newPage();
+const ctx = await br.newContext({ serviceWorkers: 'block', bypassCSP: true }), pg = await ctx.newPage();
 await pg.route('**/*', r => r.request().url().startsWith(P) ? r.continue() : r.abort());
 await pg.goto(P + '/' + PAG);
 await pg.waitForFunction(() => window.__app && window.__app('()=>typeof PREG')() === 'object');

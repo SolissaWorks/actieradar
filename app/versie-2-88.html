@@ -2,6 +2,8 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<!-- Alleen code van deze site en de bezoekersteller mag draaien. Nieuw extern adres (script of fetch)? Zet het hier erbij, anders blokkeert de browser het. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com https://actieradar-bonus.actieradar.workers.dev https://hooks.zapier.com; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{if(!window.claude)document.documentElement.classList.add('web');if(localStorage.getItem('br-groot')==='true')document.documentElement.classList.add('groot')}catch(e){}</script>
@@ -1489,10 +1491,10 @@ function scrToast(t){const el=$('#toast');el.className='toast';el.hidden=false;e
 // tekst lezen op het toestel zelf (tesseract.js), zonder AI
 let OCRW=null;
 function laadScript(u){return new Promise((ok,nee)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=nee;document.head.appendChild(s)})}
-async function ocrLees(fs){if(!window.Tesseract)await laadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+async function ocrLees(fs){if(!window.Tesseract)await laadScript('js/ocr/tesseract.min.js');
  return (await ocrLos(fs)).map(x=>x.t).join('\n')}
-async function ocrLos(fs){if(!window.Tesseract)await laadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
- if(!OCRW)OCRW=await Tesseract.createWorker('nld');const uit=[];for(const f of fs){const r=await OCRW.recognize(await ocrVoor(f));const t=r.data.text||'';uit.push({f,t,n:(t.match(/[a-zà-ü]{3,}/gi)||[]).length})}return uit}
+async function ocrLos(fs){if(!window.Tesseract)await laadScript('js/ocr/tesseract.min.js');
+ if(!OCRW)OCRW=await Tesseract.createWorker('nld',1,{workerPath:'js/ocr/worker.min.js',corePath:'js/ocr',langPath:'js/ocr',workerBlobURL:false});const uit=[];for(const f of fs){const r=await OCRW.recognize(await ocrVoor(f));const t=r.data.text||'';uit.push({f,t,n:(t.match(/[a-zà-ü]{3,}/gi)||[]).length})}return uit}
 // waar staat de foto op een screenshot? zwarte balken en de statusbalk overslaan
 function fotoVak(f){return new Promise(ok=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const W=60,H=Math.max(40,Math.round(im.height*W/im.width)),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
  const goed=[];for(let y=0;y<H;y++){let s=0,s2=0;for(let i=0;i<W;i++){const k=(y*W+i)*4,l=.3*d[k]+.59*d[k+1]+.11*d[k+2];s+=l;s2+=l*l}const m=s/W,sd=Math.sqrt(Math.max(0,s2/W-m*m));goed.push(y>H*.06&&y<H*.93&&m>28&&sd>12)}
@@ -3225,7 +3227,7 @@ setTimeout(()=>{if(!items.filter(i=>!i.done).length)watch('tab','lijst');else if
 /* vangnet: scrollen nooit blijven blokkeren */
 (function(){const OVL='.bon,#zorg';function scrollFix(){let open=false;document.querySelectorAll(OVL).forEach(e=>{if(!e.hidden&&getComputedStyle(e).display!=='none')open=true});if(!open){if(document.body.style.overflow)document.body.style.overflow='';document.documentElement.style.overflow=''}}let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;scrollFix()})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',scrollFix);window.addEventListener('pageshow',scrollFix);setTimeout(scrollFix,300)})();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="js/jsbarcode-3.11.6.min.js"></script>
 </body>
 </html>
 

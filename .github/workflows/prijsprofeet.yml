@@ -33,7 +33,7 @@ jobs:
           export CLOUDFLARE_API_TOKEN="$SLEUTEL"
           node server/maak.mjs
           node server/klaar.mjs voor
-          npx --yes wrangler@4 deploy --config server/wrangler.toml
+          npx --yes wrangler@4.177.0 deploy --config server/wrangler.toml
           node server/klaar.mjs na
           rm -f server/data.json
       - run: |
