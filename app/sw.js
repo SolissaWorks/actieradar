@@ -1,7 +1,9 @@
 // Actieradar: werkt ook zonder internet. Altijd eerst het netwerk (dus altijd de nieuwste versie),
 // en alleen als dat niet lukt de laatst bewaarde kopie.
 const C='actieradar-v1';
-self.addEventListener('install',()=>self.skipWaiting());
+// bij de installatie al bewaren: de app zelf en het streepjescodeprogramma, zodat pasjes ook zonder internet werken
+const VAST=['./','js/jsbarcode-3.11.6.min.js'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(VAST.map(u=>c.add(new Request(u,{cache:'no-cache'}))))))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
